@@ -50,6 +50,7 @@ export function buildConfig(bundle, logic, deps = {}) {
     dashboardHref: manifest.dashboardHref,
     tracks: manifest.tracks ?? {},
     units: manifest.units,
+    plan: manifest.plan ?? null,
     groups: manifest.groups ?? [],
     klassen: manifest.catalog?.klassen ?? [],
     resources: manifest.resources ?? [],

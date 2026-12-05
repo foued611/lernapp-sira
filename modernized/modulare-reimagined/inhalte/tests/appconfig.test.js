@@ -15,6 +15,8 @@ test('INHALTE-KONFIG: jedes echte Paket ergibt eine Konfiguration mit allen Seit
     const config = buildConfig(bundle, { diagrams: stubDiagrams(bundle) });
     assert.equal(config.id, bundle.manifest.id, id);
     assert.equal(config.units.length, bundle.manifest.units.length, id);
+    // Ein Tagesplan hat keine Lektionen, seine Tage stehen in manifest.plan.
+    if (bundle.manifest.plan) continue;
     for (const unit of config.units) {
       assert.ok(config.lessons[unit.id], `${id}: Lektion fehlt für ${unit.id}`);
     }

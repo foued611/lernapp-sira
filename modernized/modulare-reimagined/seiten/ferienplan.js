@@ -1,0 +1,177 @@
+// Ansicht eines Tagesplans (Ferienplan): zwölf Tage mit Datum, je Tag vier Schritte zum Abhaken. Die Entscheidungen
+// (Tag geschafft, nächster Tag, Sterne) stehen in regeln/src/plan.js, hier wird nur gezeichnet und gespeichert.
+import { createElement, useEffect, useReducer, useState } from 'react';
+import { AMPEL_COLORS, allDaysDone, applyPlan, dateState, doneDays, isPlanDayDone, nextPlanDay, setAmpel, toggleStep } from '../regeln/index.js';
+import { Heldin } from '../komponenten/heldin.js';
+import { Icon } from '../komponenten/icons.js';
+import { ProgressBar } from '../komponenten/ui.js';
+import { ThemeToggle } from './thema.js';
+import { NO_STORAGE } from './name.js';
+import { searchOf } from './adresse.js';
+import { appDefaults } from './ablauf.js';
+
+const h = createElement;
+
+const AMPEL_ICON = Object.freeze({ green: 'check', yellow: 'star', red: 'flame' });
+
+/** Beschriftung am Tag: heute, noch offen (Tag liegt zurück) oder geschafft. Immer Text, nie nur Farbe. */
+export function dayLabel(done, state) {
+  if (done) return 'Geschafft';
+  if (state === 'today') return 'Heute';
+  return state === 'past' ? 'Noch offen' : 'Kommt noch';
+}
+
+/** Ein Tag als Daten für die Ansicht. Rein, damit er ohne Browser prüfbar ist. */
+export function dayModel({ unit, entry, plan, steps, today, state }) {
+  const done = isPlanDayDone(state, unit.id);
+  const saved = state && Object.hasOwn(state, unit.id) ? state[unit.id] : { done: [], ampel: null };
+  return {
+    unit,
+    entry,
+    done,
+    label: dayLabel(done, dateState(entry.date, today)),
+    isToday: dateState(entry.date, today) === 'today',
+    checked: new Set(saved.done),
+    ampel: saved.ampel,
+    steps,
+    plan
+  };
+}
+
+// Ein abhakbarer Schritt: ein Kästchen mit Titel, Dauer und Text. Das ganze Feld ist klickbar (mindestens 44 px).
+function CheckStep({ step, text, checked, onToggle, children }) {
+  return h(
+    'li',
+    { className: `plan-step${checked ? ' done' : ''}`, 'data-step': step.id },
+    h(
+      'label',
+      { className: 'plan-check' },
+      h('input', { type: 'checkbox', checked, onChange: onToggle }),
+      h('span', { className: 'plan-text' },
+        h('b', null, step.title, h('small', null, ` · ca. ${step.minutes} Min`)),
+        h('span', null, text))
+    ),
+    children
+  );
+}
+
+// Die Ampel: eine Farbe wählen. Der Text nennt die Bedeutung, das Symbol ist zusätzlich, die Farbe nie allein.
+function AmpelStep({ step, ampel, value, onChoose }) {
+  return h(
+    'li',
+    { className: `plan-step${value ? ' done' : ''}`, 'data-step': step.id },
+    h(
+      'div',
+      { className: 'plan-text' },
+      h('b', null, step.title, h('small', null, ` · ca. ${step.minutes} Min`)),
+      h('span', null, ampel.question)
+    ),
+    h(
+      'div',
+      { className: 'chips', role: 'group', 'aria-label': ampel.question },
+      ...AMPEL_COLORS.map((color) => h(
+        'button',
+        { key: color, type: 'button', className: `chip ampel ${color}`, 'data-ampel': color, 'aria-pressed': value === color, onClick: () => onChoose(value === color ? null : color) },
+        h(Icon, { name: AMPEL_ICON[color] }),
+        ampel[color]
+      ))
+    )
+  );
+}
+
+function MissionLinks({ links }) {
+  if (!links.length) return null;
+  return h('p', { className: 'plan-links' }, ...links.map((link) => h('a', { key: `${link.app}/${link.unit}`, className: 'btn ghost', href: searchOf(link.app, link.unit) }, link.label)));
+}
+
+// Ein Tag als aufklappbare Karte. Der nächste offene Tag und ein Tag aus der Adresse sind aufgeklappt.
+function Tag({ model, open, onToggle, onChoose }) {
+  const { unit, entry, done, label, isToday, checked, ampel, steps, plan } = model;
+  const stepOf = (id) => steps.find((s) => s.id === id);
+  return h(
+    'details',
+    { className: `card plan-day${done ? ' done' : ''}${isToday ? ' today' : ''}`, 'data-unit': unit.id, id: unit.id, open: open || undefined, style: { '--lc': unit.color } },
+    h('summary', null,
+      h('span', { className: 'circ' }, unit.ic),
+      h('span', { className: 'plan-head' },
+        h('span', { className: 'stitle' }, unit.title),
+        h('small', null, unit.de)),
+      h('span', { className: `state s-${done ? 'gemeistert' : 'offen'}` }, done ? h(Icon, { name: 'check' }) : h('span', { className: 'dot', 'aria-hidden': 'true' }), label)),
+    h('ol', { className: 'plan-steps' },
+      h(CheckStep, { step: stepOf('move'), text: entry.move, checked: checked.has('move'), onToggle: () => onToggle(unit.id, 'move') }),
+      h(CheckStep, { step: stepOf('mission'), text: entry.mission.text, checked: checked.has('mission'), onToggle: () => onToggle(unit.id, 'mission') }, h(MissionLinks, { links: entry.mission.links })),
+      h(CheckStep, { step: stepOf('paint'), text: entry.paint, checked: checked.has('paint'), onToggle: () => onToggle(unit.id, 'paint') }),
+      h(AmpelStep, { step: stepOf('ampel'), ampel: plan.ampel, value: ampel, onChoose: (color) => onChoose(unit.id, color) }))
+  );
+}
+
+/**
+ * Die Seite eines Tagesplans. app.config.plan hat die Tage, app.appStore den Stand (Schlüssel plan in app.state).
+ * Ohne Speicher gilt der Stand nur für diesen Besuch, die Seite sagt das.
+ */
+export function Ferienplan({ app, day, storage, startUnit = null }) {
+  const { config, appStore } = app;
+  const plan = config.plan;
+  const [memoryApp] = useState(appDefaults);
+  const appState = appStore ? appStore.state : memoryApp;
+  const [note, setNote] = useState(null);
+  const [, bump] = useReducer((n) => n + 1, 0);
+  const unitIds = config.units.map((u) => u.id);
+  const state = appState.plan || {};
+  const badgeId = config.badges.find((b) => b.rule.type === 'units')?.id ?? null;
+  const next = nextPlanDay(state, plan.days);
+  const openId = (config.units.some((u) => u.id === startUnit) ? startUnit : next?.unit) ?? null;
+  const finished = allDaysDone(state, unitIds);
+
+  // Eine Adresse mit &seite=<Tag> bringt den Tag in den Blick. Sonst beginnt die Seite oben.
+  useEffect(() => {
+    const target = startUnit && typeof document !== 'undefined' ? document.getElementById(startUnit) : null;
+    if (target) target.scrollIntoView({ block: 'start' });
+  }, [startUnit]);
+
+  async function save(nextPlan) {
+    applyPlan(appState, nextPlan, unitIds, badgeId);
+    bump();
+    if (!appStore) {
+      setNote(NO_STORAGE);
+      return;
+    }
+    const saved = await appStore.save();
+    setNote(saved.ok ? null : saved.error || 'Das konnte nicht gespeichert werden.');
+  }
+  const onToggle = (unitId, step) => save(toggleStep(state, unitId, step));
+  const onChoose = (unitId, color) => save(setAmpel(state, unitId, color));
+
+  const message = note || (storage.status === 'memory' ? storage.message : null);
+  return h(
+    'div',
+    { className: 'shell seiten ferienplan' },
+    h('div', { className: 'dashtop' }, h('a', { className: 'link back', href: './' }, '← Zur Startseite'), h(ThemeToggle)),
+    h('section', { className: 'card hero plan-hero' },
+      h('div', { className: 'row1' },
+        h(Heldin, { size: 110 }),
+        h('div', null,
+          h('h1', null, config.title),
+          h('div', { className: 'bubble', style: { marginTop: '10px' } }, plan.intro))),
+      h(ProgressBar, { done: doneDays(state, unitIds), total: unitIds.length, label: 'Geschaffte Tage', noun: 'Tage' })),
+    next
+      ? h('p', { className: 'plan-next' }, 'Als Nächstes: ', h('a', { href: `#${next.unit}` }, config.units.find((u) => u.id === next.unit).title))
+      : null,
+    message ? h('p', { className: 'notice', role: 'status' }, message) : null,
+    h('section', { className: 'plan-days', 'aria-label': 'Die Lerntage' },
+      ...config.units.map((unit) => {
+        const entry = plan.days.find((d) => d.unit === unit.id);
+        return h(Tag, {
+          key: unit.id,
+          model: dayModel({ unit, entry, plan, steps: plan.steps, today: day, state }),
+          open: unit.id === openId,
+          onToggle,
+          onChoose
+        });
+      })),
+    finished
+      ? h('section', { className: 'card plan-reward', role: 'status' }, h('h2', null, plan.reward.title), h('p', null, plan.reward.text))
+      : null
+  );
+}
+

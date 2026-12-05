@@ -106,3 +106,12 @@ test('SCHEMA: Stufen und Bestwerte der Kapitel haben feste Typen', () => {
   assert.equal(firstBadField(key, { chapters: 'x' }), 'chapters');
   assert.equal(firstBadField(key, { chapters: { g: { acc: 2, day: '2026-10-30' } } }), 'chapters');
 });
+
+test('SCHEMA: Der Stand des Tagesplans hat feste Typen für Schritte und Ampel', () => {
+  const key = 'lernwerkstatt:app:ferien-2026';
+  assert.equal(firstBadField(key, { plan: { 'tag-01': { done: ['move', 'paint'], ampel: 'green' }, 'tag-02': { done: [], ampel: null } } }), null);
+  assert.equal(firstBadField(key, { plan: { 'tag-01': { done: ['ampel'], ampel: null } } }), 'plan');
+  assert.equal(firstBadField(key, { plan: { 'tag-01': { done: [], ampel: 'blau' } } }), 'plan');
+  assert.equal(firstBadField(key, { plan: { 'tag-01': { done: 'move', ampel: null } } }), 'plan');
+  assert.equal(firstBadField(key, { plan: 'x' }), 'plan');
+});

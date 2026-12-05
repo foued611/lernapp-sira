@@ -37,7 +37,7 @@ export function Button({ variant = 'primary', small = false, className = '', typ
 }
 
 /** Fortschrittsbalken. Der Prozentwert steht als Text daneben, nicht nur als Balkenlänge. */
-export function ProgressBar({ done, total, label = 'Fortschritt' }) {
+export function ProgressBar({ done, total, label = 'Fortschritt', noun = 'Seiten' }) {
   const pct = progressOf(done, total);
   return h(
     'div',
@@ -55,7 +55,7 @@ export function ProgressBar({ done, total, label = 'Fortschritt' }) {
       // Die Breite ist ein berechneter Wert, deshalb ein Inline-Stil. Farben bleiben in der CSS-Klasse.
       h('div', { className: 'progress-fill', style: { width: `${pct}%` } })
     ),
-    h('p', { className: 'progress-text' }, `${done} von ${total} Seiten erledigt (${pct} %)`)
+    h('p', { className: 'progress-text' }, `${done} von ${total} ${noun} erledigt (${pct} %)`)
   );
 }
 

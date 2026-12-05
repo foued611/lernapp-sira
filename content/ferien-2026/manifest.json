@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "id": "ferien-2026",
+  "title": "Weihnachtsferien 2026",
+  "catalog": {
+    "fach": "ferienplan",
+    "klassen": [
+      7
+    ],
+    "subject": "Ferienplan",
+    "desc": "Zwölf kurze Lerntage in den Weihnachtsferien: Französisch, Mathe und Englisch mit Bewegung, Mal-Moment und Ampel zum Abhaken.",
+    "order": 13
+  },
+  "greeting": "Los geht die Reise",
+  "intro": "Zwölf Tage, jeden Tag ungefähr eine halbe Stunde. Du hakst die vier Schritte eines Tages ab, dann ist der Tag geschafft. Verpasste Tage holst du einfach später nach.",
+  "groups": [
+    {
+      "id": "frankreich-express",
+      "title": "Frankreich-Express"
+    },
+    {
+      "id": "zahlenland",
+      "title": "Zahlenland"
+    },
+    {
+      "id": "verben-insel",
+      "title": "Verben-Insel"
+    }
+  ],
+  "units": [
+    {
+      "id": "tag-01",
+      "group": "frankreich-express",
+      "color": "#9B7BFF",
+      "ic": "1",
+      "title": "Tag 1 · Mi 23.12.: Artikel",
+      "de": "Le, la, les · un, une, des",
+      "card": {
+        "name": "Le, la, les",
+        "fact": "Vor einem männlichen Wort steht le, vor einem weiblichen la und vor der Mehrzahl les."
+      }
+    },
+    {
+      "id": "tag-02",
+      "group": "frankreich-express",
+      "color": "#9B7BFF",
+      "ic": "2",
+      "title": "Tag 2 · Fr 25.12.: Es gibt und das ist",
+      "de": "Il y a, c'est, voilà",
+      "card": {
+        "name": "Il y a",
+        "fact": "Il y a heißt es gibt und gilt für Einzahl und Mehrzahl: il y a un but, il y a deux buts."
+      }
+    },
+    {
+      "id": "tag-03",
+      "group": "frankreich-express",
+      "color": "#9B7BFF",
+      "ic": "3",
+      "title": "Tag 3 · Sa 26.12.: Verneinung",
+      "de": "Ne … pas",
+      "card": {
+        "name": "Ne … pas",
+        "fact": "Die Verneinung steht um das Verb herum: je joue wird zu je ne joue pas."
+      }
+    },
+    {
+      "id": "tag-04",
+      "group": "frankreich-express",
+      "color": "#9B7BFF",
+      "ic": "4",
+      "title": "Tag 4 · Do 31.12.: Fragen stellen",
+      "de": "Satzmelodie, est-ce que, Fragewörter",
+      "card": {
+        "name": "Est-ce que",
+        "fact": "Mit est-ce que machst du aus einem Aussagesatz eine Frage, ohne die Wörter umzustellen."
+      }
+    },
+    {
+      "id": "tag-05",
+      "group": "frankreich-express",
+      "color": "#9B7BFF",
+      "ic": "5",
+      "title": "Tag 5 · Fr 1.1.: mon, ma, mes",
+      "de": "Besitz ausdrücken",
+      "card": {
+        "name": "Mon, ma, mes",
+        "fact": "Das Besitzwort richtet sich nach dem Wort, das es begleitet: mon ballon, ma maison, mes chaussures."
+      }
+    },
+    {
+      "id": "tag-06",
+      "group": "zahlenland",
+      "color": "#4CC3F5",
+      "ic": "6",
+      "title": "Tag 6 · Sa 2.1.: Vorzeichen",
+      "de": "Rechnen mit Plus und Minus",
+      "card": {
+        "name": "Vorzeichen",
+        "fact": "Minus mal Minus ergibt Plus, und Minus mal Plus ergibt Minus."
+      }
+    },
+    {
+      "id": "tag-07",
+      "group": "zahlenland",
+      "color": "#4CC3F5",
+      "ic": "7",
+      "title": "Tag 7 · Mo 4.1.: Terme",
+      "de": "Vereinfachen, ausmultiplizieren, ausklammern",
+      "card": {
+        "name": "Terme",
+        "fact": "Beim Ausmultiplizieren wird jede Zahl in der Klammer mit dem Faktor davor multipliziert: 3 · (x + 4) = 3x + 12."
+      }
+    },
+    {
+      "id": "tag-08",
+      "group": "zahlenland",
+      "color": "#4CC3F5",
+      "ic": "8",
+      "title": "Tag 8 · Di 5.1.: Gleichungen",
+      "de": "Äquivalenzumformungen",
+      "card": {
+        "name": "Gleichungen",
+        "fact": "Bei einer Gleichung machst du auf beiden Seiten dasselbe, dann bleibt sie wahr."
+      }
+    },
+    {
+      "id": "tag-09",
+      "group": "zahlenland",
+      "color": "#4CC3F5",
+      "ic": "9",
+      "title": "Tag 9 · Mi 6.1.: Prozent",
+      "de": "Prozentsatz, Prozentwert, Grundwert",
+      "card": {
+        "name": "Prozent",
+        "fact": "Ein Prozent ist ein Hundertstel. 25 Prozent von 80 sind 20."
+      }
+    },
+    {
+      "id": "tag-10",
+      "group": "zahlenland",
+      "color": "#4CC3F5",
+      "ic": "10",
+      "title": "Tag 10 · Do 7.1.: Zuordnungen",
+      "de": "Proportional und antiproportional",
+      "card": {
+        "name": "Zuordnungen",
+        "fact": "Bei einer proportionalen Zuordnung wächst das Doppelte mit: zwei Hefte kosten 3 Euro, vier Hefte kosten 6 Euro."
+      }
+    },
+    {
+      "id": "tag-11",
+      "group": "verben-insel",
+      "color": "#3DD6B0",
+      "ic": "11",
+      "title": "Tag 11 · Fr 8.1.: Simple Past",
+      "de": "Erzählen, was passiert ist",
+      "card": {
+        "name": "Simple Past",
+        "fact": "Das Simple Past erzählt, was früher passiert ist: I went to the match."
+      }
+    },
+    {
+      "id": "tag-12",
+      "group": "verben-insel",
+      "color": "#3DD6B0",
+      "ic": "12",
+      "title": "Tag 12 · Sa 9.1.: Present Perfect",
+      "de": "have oder has und die dritte Form",
+      "card": {
+        "name": "Present Perfect",
+        "fact": "Das Present Perfect bildest du mit have oder has und der dritten Verbform: I have won."
+      }
+    }
+  ],
+  "plan": {
+    "intro": "Jeder Lerntag hat vier Schritte. Hake sie ab, sobald du sie gemacht hast. Nach 30 Minuten Lernen kommt eine Pause von 15 Minuten.",
+    "heroine": "Deine Heldin",
+    "steps": [
+      {
+        "id": "move",
+        "title": "Bewegungs-Start",
+        "minutes": 3,
+        "short": "Bewegung gemacht"
+      },
+      {
+        "id": "mission",
+        "title": "Hauptmission",
+        "minutes": 15,
+        "short": "Hauptmission geschafft"
+      },
+      {
+        "id": "paint",
+        "title": "Mal-Moment",
+        "minutes": 5,
+        "short": "Gemalt"
+      },
+      {
+        "id": "ampel",
+        "title": "Ampel",
+        "minutes": 1,
+        "short": "Ampel gewählt"
+      }
+    ],
+    "ampel": {
+      "question": "Wie sicher fühlst du dich beim heutigen Thema?",
+      "green": "Grün: Das sitzt",
+      "yellow": "Gelb: Fast",
+      "red": "Rot: Das üben wir noch einmal"
+    },
+    "days": [
+      {
+        "unit": "tag-01",
+        "date": "2026-12-23",
+        "move": "Dribble einen Ball durchs Zimmer oder hüpfe. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Artikel und Mehrzahl in der Französisch-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "decouvertes-1",
+              "unit": "g-artikel",
+              "label": "Artikel und Mehrzahl öffnen"
+            }
+          ]
+        },
+        "paint": "Male drei bunte Karteikarten: le ballon, la maison, les chaussures. Zeichne zu jedem Wort ein kleines Bild und male le, la und les in drei verschiedenen Farben."
+      },
+      {
+        "unit": "tag-02",
+        "date": "2026-12-25",
+        "move": "Mache einen Wandpass mit dem Ball oder gehe auf der Stelle. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Es gibt, das ist, da ist. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "decouvertes-1",
+              "unit": "g-ilya",
+              "label": "Es gibt, das ist, da ist öffnen"
+            }
+          ]
+        },
+        "paint": "Male ein Fußballfeld und beschrifte es mit französischen Sätzen, zum Beispiel Il y a un ballon. Schreibe jeden Satz auf eine eigene Karteikarte."
+      },
+      {
+        "unit": "tag-03",
+        "date": "2026-12-26",
+        "move": "Mache Torschüsse im Wohnzimmer mit einem weichen Ball oder Sprünge auf der Stelle. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Verneinung mit ne … pas. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "decouvertes-1",
+              "unit": "g-verneinung",
+              "label": "Verneinung öffnen"
+            }
+          ]
+        },
+        "paint": "Male zwei Bilder nebeneinander: Je joue au foot und Je ne joue pas au foot. Zeichne das Verb in einer Farbe und das ne und pas in einer anderen."
+      },
+      {
+        "unit": "tag-04",
+        "date": "2026-12-31",
+        "move": "Mache Hampelmänner und stelle dir bei jedem einen Mitspieler vor, den du etwas fragst. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Fragen stellen. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "decouvertes-1",
+              "unit": "g-fragen",
+              "label": "Fragen stellen öffnen"
+            }
+          ]
+        },
+        "paint": "Male eine Sprechblase mit Est-ce que tu joues au foot ? und eine mit der Antwort. Zeichne eine Karteikarte mit den Fragewörtern aus der Lektion."
+      },
+      {
+        "unit": "tag-05",
+        "date": "2027-01-01",
+        "move": "Tippe im Stehen abwechselnd mit dem linken und dem rechten Fuß auf den Boden. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Besitz: mon, ma, mes. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "decouvertes-1",
+              "unit": "g-possessiv",
+              "label": "Besitz öffnen"
+            }
+          ]
+        },
+        "paint": "Male dein Zimmer oder deinen Fußballschrank und beschrifte vier Dinge mit mon, ma oder mes."
+      },
+      {
+        "unit": "tag-06",
+        "date": "2027-01-02",
+        "move": "Lege einen Zahlenstrahl mit Klebeband oder Schuhen auf den Boden. Gehe Plus nach rechts und Minus nach links. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Rechnen mit Vorzeichen in der Mathe-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "mathe",
+              "unit": "vorzeichen",
+              "label": "Rechnen mit Vorzeichen öffnen"
+            }
+          ]
+        },
+        "paint": "Male einen Zahlenstrahl in zwei Farben: Plus in Rot, Minus in Blau. Schreibe drei Aufgaben mit Vorzeichen darunter und male den Weg als Pfeile."
+      },
+      {
+        "unit": "tag-07",
+        "date": "2027-01-04",
+        "move": "Steige eine Treppe hoch und löse oben im Kopf eine Rechenaufgabe aus deiner Mathe-Seite. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Terme vereinfachen in der Mathe-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "mathe",
+              "unit": "terme",
+              "label": "Terme vereinfachen öffnen"
+            }
+          ]
+        },
+        "paint": "Male ein Rechteck, das in zwei Teile geteilt ist, und zeige damit 3 · (x + 4) = 3x + 12. Male jeden Teil in einer eigenen Farbe."
+      },
+      {
+        "unit": "tag-08",
+        "date": "2027-01-05",
+        "move": "Halte dich auf einem Bein im Gleichgewicht und wechsle dann das Bein, so wie eine Waage beide Seiten braucht. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Gleichungen lösen in der Mathe-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "mathe",
+              "unit": "gleichungen",
+              "label": "Gleichungen lösen öffnen"
+            }
+          ]
+        },
+        "paint": "Male eine Waage mit x + 5 = 12. Zeichne auf beiden Seiten 5 weg und schreibe darunter x = 7."
+      },
+      {
+        "unit": "tag-09",
+        "date": "2027-01-06",
+        "move": "Mache zehn Kniebeugen und zähle in Prozentschritten bis 100: zehn, zwanzig, dreißig. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Prozentrechnung in der Mathe-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "mathe",
+              "unit": "prozent",
+              "label": "Prozentrechnung öffnen"
+            }
+          ]
+        },
+        "paint": "Male eine Pizza oder einen Kreis in vier gleiche Stücke und male eines davon aus. Schreibe daneben 25 Prozent von 80 sind 20."
+      },
+      {
+        "unit": "tag-10",
+        "date": "2027-01-07",
+        "move": "Gehe schnell und dann doppelt so langsam durch den Raum und merke: halbes Tempo, doppelte Zeit. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Zuordnungen und Dreisatz in der Mathe-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "mathe",
+              "unit": "zuordnungen",
+              "label": "Zuordnungen und Dreisatz öffnen"
+            }
+          ]
+        },
+        "paint": "Male zwei Karteikarten mit je einem Beispiel: eine für proportional (mehr Hefte, mehr Euro) und eine für antiproportional (mehr Helfer, weniger Stunden)."
+      },
+      {
+        "unit": "tag-11",
+        "date": "2027-01-08",
+        "move": "Spiele eine Szene aus deinem letzten Fußballspiel nach und sage laut, was du getan hast: I ran, I kicked, I scored. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Simple Past in der Englisch-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "englisch",
+              "unit": "simple-past",
+              "label": "Simple Past öffnen"
+            }
+          ]
+        },
+        "paint": "Male einen kleinen Comic mit drei Bildern: Yesterday I went to the match. I saw a goal. I won the game."
+      },
+      {
+        "unit": "tag-12",
+        "date": "2027-01-09",
+        "move": "Verben-Finale: Hüpfe die ganze Verbenliste im Kopf durch, bei jedem Verb ein Sprung für die erste, zweite und dritte Form. Verben-Zeit: Sage dabei 5 unregelmäßige Verben aus der Liste in deinem Englischbuch auf, jedes mit drei Formen, zum Beispiel go, went, gone. Nimm jeden Tag die nächsten fünf. Kannst du eines noch nicht, kommt es morgen noch einmal dran.",
+        "mission": {
+          "text": "Öffne die Seite Present Perfect in der Englisch-Werkstatt. Lies die Lektion und spiele eine Runde.",
+          "links": [
+            {
+              "app": "englisch",
+              "unit": "present-perfect",
+              "label": "Present Perfect öffnen"
+            }
+          ]
+        },
+        "paint": "Male dein Verben-Plakat: die zehn Verben, bei denen du am meisten üben musstest, mit je einem Bild. Hänge es über deinen Schreibtisch."
+      }
+    ],
+    "reward": {
+      "title": "Alles geschafft",
+      "text": "Du hast alle zwölf Tage durchgearbeitet. Jetzt gibt es den Filmabend, den du dir ausgesucht hast."
+    }
+  }
+}

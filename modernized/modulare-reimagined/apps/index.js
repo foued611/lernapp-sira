@@ -13,7 +13,8 @@ const LOGIC = {
   physik: () => import('./physik/logic.js'),
   geographie: () => import('./geographie/logic.js'),
   biologie: () => import('./biologie/logic.js'),
-  musik: () => import('./musik/logic.js')
+  musik: () => import('./musik/logic.js'),
+  'ferien-2026': () => import('./ferien-2026/logic.js')
 };
 
 // Eigene Optik der Apps mit Spielzeugen. Vite löst den Import auf, node:test ruft ihn nie auf.

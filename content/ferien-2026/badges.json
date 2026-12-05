@@ -1,0 +1,24 @@
+[
+  {
+    "id": "ferien-fertig",
+    "n": "Ferien-Profi",
+    "d": "Alle zwölf Lerntage der Weihnachtsferien geschafft",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "tag-01",
+        "tag-02",
+        "tag-03",
+        "tag-04",
+        "tag-05",
+        "tag-06",
+        "tag-07",
+        "tag-08",
+        "tag-09",
+        "tag-10",
+        "tag-11",
+        "tag-12"
+      ]
+    }
+  }
+]

@@ -7,9 +7,9 @@ import { createRng } from '../../helfer/index.js';
 import { answerAndNext, correctResponse } from '../../runde/tests/helpers.js';
 import { appDefaults, bossOpen, profileDefaults, startRound } from '../../seiten/ablauf.js';
 import { LIVE } from '../../seiten/registry.js';
-import { APPS, logicFor, paketVon } from './laden.js';
+import { FRAGEN_APPS, logicFor, paketVon } from './laden.js';
 
-for (const entry of APPS.filter((e) => e.status === LIVE)) {
+for (const entry of FRAGEN_APPS.filter((e) => e.status === LIVE)) {
   test(`RULE-206: ${entry.id} öffnet den Endgegner erst, wenn jede Seite einen Stern hat`, () => {
     const config = buildConfig(paketVon(entry.id), logicFor(entry.id));
     const ids = config.units.map((u) => u.id);
@@ -24,7 +24,7 @@ for (const entry of APPS.filter((e) => e.status === LIVE)) {
 // Zu welcher Seite gehört eine Frage? Die Erklärung (why) steht je Aufgabe im Inhalt.
 const seiteVon = (items) => new Map(Object.entries(items).flatMap(([unit, list]) => list.map((item) => [item.why, unit])));
 
-for (const entry of APPS.filter((e) => e.status === LIVE && paketVon(e.id).data.items)) {
+for (const entry of FRAGEN_APPS.filter((e) => e.status === LIVE && paketVon(e.id).data.items)) {
   test(`ENDGEGNER: ${entry.id} fragt über mehrere Runden jede Seite ab`, () => {
     const config = buildConfig(paketVon(entry.id), logicFor(entry.id));
     const items = paketVon(entry.id).data.items;
@@ -74,7 +74,7 @@ for (const id of ['mathe', 'geometrie', 'info-zahlen']) {
   });
 }
 
-for (const entry of APPS.filter((e) => e.status === LIVE)) {
+for (const entry of FRAGEN_APPS.filter((e) => e.status === LIVE)) {
   test(`BLITZ: ${entry.id} liefert aus jeder einzelnen Seite Auswahlfragen`, () => {
     const config = buildConfig(paketVon(entry.id), logicFor(entry.id));
     for (const unit of config.units) {

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createRng } from '../../helfer/index.js';
 import { buildConfig } from '../../inhalte/index.js';
 import { LIVE } from '../../seiten/registry.js';
-import { APPS, logicFor, paketVon } from './laden.js';
+import { FRAGEN_APPS, logicFor, paketVon } from './laden.js';
 
 // Ein anderes Paket derselben App: Seiten und alle Listen in den Daten stehen umgekehrt.
 const umgekehrt = (wert) => {
@@ -27,7 +27,7 @@ function runden(config) {
   ]);
 }
 
-for (const { id, status } of APPS) {
+for (const { id, status } of FRAGEN_APPS) {
   if (status !== LIVE) continue;
   test(`INSTANZEN: ${id} bleibt unverändert, wenn dieselbe Logik ein zweites Paket bekommt`, () => {
     const logic = logicFor(id);

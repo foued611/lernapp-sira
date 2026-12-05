@@ -7,7 +7,7 @@ import { buildConfig } from '../../inhalte/index.js';
 import { skillOf } from '../../runde/index.js';
 import { appDefaults, knownOf, profileDefaults, rememberRight, startRound } from '../../seiten/ablauf.js';
 import { LIVE } from '../../seiten/registry.js';
-import { APPS, logicFor, paketVon } from './laden.js';
+import { FRAGEN_APPS, logicFor, paketVon } from './laden.js';
 
 const RUNDEN = 10;
 const SEEDS = 3;
@@ -46,7 +46,7 @@ function zehnRunden(config, unit, seed) {
   });
 }
 
-for (const entry of APPS.filter((e) => e.status === LIVE)) {
+for (const entry of FRAGEN_APPS.filter((e) => e.status === LIVE)) {
   const paket = paketVon(entry.id);
   const config = buildConfig(paket, logicFor(entry.id));
   if (!config.rounds?.lesson) continue;

@@ -9,10 +9,10 @@ import { createRng } from '../../helfer/index.js';
 import { appDefaults, profileDefaults, startRound } from '../../seiten/ablauf.js';
 import { TheoryScreen } from '../../seiten/rahmen.js';
 import { LIVE } from '../../seiten/registry.js';
-import { APPS, logicFor, paketVon } from './laden.js';
+import { FRAGEN_APPS, logicFor, paketVon } from './laden.js';
 
 const h = createElement;
-const live = APPS.filter((entry) => entry.status === LIVE);
+const live = FRAGEN_APPS.filter((entry) => entry.status === LIVE);
 
 for (const entry of live) {
   test(`SMOKE: ${entry.id} lädt, zeichnet jede Seite und startet alle Rundenarten`, () => {

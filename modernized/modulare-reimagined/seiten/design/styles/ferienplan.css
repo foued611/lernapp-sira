@@ -1,0 +1,50 @@
+/* Ferienplan (seiten/ferienplan.js): Tage zum Aufklappen, vier Schritte zum Abhaken. Nur Tokens, keine festen Farben.
+   Wichtige Information steht immer auch als Text, nie nur in einer Farbe (AGENTS.md, Design). */
+.ferienplan .plan-hero .row1{align-items:center}
+.ferienplan .plan-hero .heldin{flex:none;height:auto}
+.ferienplan .plan-hero h1{overflow-wrap:anywhere}
+.ferienplan .plan-next{margin:14px 0 4px;font-weight:600}
+.ferienplan .plan-next a{color:var(--ink);overflow-wrap:anywhere}
+.ferienplan .plan-days{display:grid;gap:14px;margin-top:14px}
+
+.plan-day{padding:0;border-left:8px solid var(--lc)}
+.plan-day.today{border-width:4px;border-left-width:8px}
+.plan-day>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 14px;min-height:var(--touch-min)}
+.plan-day>summary::-webkit-details-marker{display:none}
+.plan-day>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.plan-day .circ{width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);background:var(--lc);color:var(--on-accent);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:16px;line-height:1;transform:rotate(-4deg)}
+.plan-day .plan-head{display:block;min-width:0}
+.plan-day .stitle{display:block;font-family:var(--f-head);color:var(--ink);font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.plan-day .plan-head small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.plan-day .state{grid-column:2;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted);justify-self:start}
+.plan-day .state svg.ic{width:16px;height:16px}
+.plan-day .state .dot{width:10px;height:10px;border:2px solid var(--muted);border-radius:50%}
+.plan-day .s-gemeistert{color:var(--ink)}
+.plan-day .s-gemeistert svg.ic{fill:var(--ok)}
+.plan-day.today .state{background:var(--marker);color:var(--text);border-radius:8px;padding:1px 8px}
+
+.plan-steps{list-style:none;margin:0;padding:0 14px 14px;display:grid;gap:10px}
+.plan-step{border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+.plan-step.done{border-color:var(--ok);background:var(--ok-bg)}
+.plan-check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;min-height:var(--touch-min);padding:6px 0;cursor:pointer}
+.plan-check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
+.plan-check input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.plan-text{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;color:var(--text)}
+.plan-text b{color:var(--ink)}
+.plan-text small{color:var(--muted);font-weight:500}
+.plan-step.done .plan-text>span{color:var(--text)}
+.plan-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px 38px}
+.plan-step>.chips{margin:6px 0 4px}
+
+/* Ampel: gewählt = gefüllt, dazu Symbol und Text. Die Farbe allein sagt nichts. */
+.chip.ampel{display:inline-flex;align-items:center;gap:6px;text-align:left}
+.chip.ampel svg.ic{width:16px;height:16px}
+.chip.ampel.green[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok);color:var(--text)}
+.chip.ampel.yellow[aria-pressed="true"]{background:var(--marker);border-color:var(--star);color:var(--text)}
+.chip.ampel.red[aria-pressed="true"]{background:var(--pen-bg);border-color:var(--pen);color:var(--text)}
+.chip.ampel.green svg.ic{fill:var(--ok)}
+.chip.ampel.yellow svg.ic{fill:var(--star)}
+.chip.ampel.red svg.ic{fill:var(--pen)}
+
+.plan-reward{margin-top:18px;background:var(--ok-bg);border-color:var(--ok)}
+.plan-reward h2{margin-top:0}

@@ -10,7 +10,7 @@ import { choiceQuestion, taskKey, typedQuestion } from '../../runde/index.js';
 import { AppHome } from '../apphome.js';
 import { appDefaults, chapterMissing, chapterQuestions, hasChapterTest, profileDefaults, ROUND_SIZE, startRound, stationAfter } from '../ablauf.js';
 import { resultModel, wordsFor } from '../ergebnis.js';
-import { APPS, logicFor, paketVon } from '../../apps/tests/laden.js';
+import { FRAGEN_APPS, logicFor, paketVon } from '../../apps/tests/laden.js';
 import { LIVE } from '../registry.js';
 import { configOf, DAY, questions } from './helpers.js';
 
@@ -28,7 +28,7 @@ test('SEITE-KAPITELTEST Die Aufgaben kommen abwechselnd aus allen Seiten und nen
 
 // Jeder Platz gehört einer Seite. Hat ein Kapitel mehr Seiten als Plätze, kommen die letzten nie dran.
 test('SEITE-KAPITELTEST Kein Kapitel hat mehr Seiten als der Test Plätze', () => {
-  const zuGroß = APPS.filter((entry) => entry.status === LIVE).flatMap((entry) => {
+  const zuGroß = FRAGEN_APPS.filter((entry) => entry.status === LIVE).flatMap((entry) => {
     const zahl = new Map();
     for (const { group } of paketVon(entry.id).manifest.units) if (group) zahl.set(group, (zahl.get(group) || 0) + 1);
     return [...zahl].filter(([, seiten]) => seiten > ROUND_SIZE.chapter).map(([id, seiten]) => `${entry.id}/${id}: ${seiten}`);
@@ -137,7 +137,7 @@ test('SEITE-KAPITELTEST Der Lernpfad nennt gesperrt, was fehlt, offen Knopf und 
   assert.doesNotMatch(render({}, zwei.slice(0, 1)), /Kapitel-Test/);
 });
 
-for (const entry of APPS) {
+for (const entry of FRAGEN_APPS) {
   test(`SEITE-KAPITELTEST ${entry.id} liefert für jedes Kapitel ab zwei Seiten 10 Aufgaben`, () => {
     const config = buildConfig(paketVon(entry.id), logicFor(entry.id));
     const app = { stars: Object.fromEntries(config.units.map((u) => [u.id, 1])) };

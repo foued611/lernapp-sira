@@ -25,7 +25,7 @@ export function bundleErrors(bundle) {
   if (bundle.data !== undefined && !isObj(bundle.data)) errors.push('data muss ein Objekt sein');
   const manifest = manifestErrors(bundle.manifest);
   errors.push(...manifest.errors);
-  errors.push(...lessonErrors(bundle.lessons, manifest.unitIds));
+  errors.push(...lessonErrors(bundle.lessons, manifest.unitIds, isObj(bundle.manifest) && bundle.manifest.plan !== undefined));
   errors.push(...badgeErrors(bundle.badges, manifest.unitIds));
   errors.push(...bundleMarkupErrors(bundle));
   return errors;
@@ -57,6 +57,7 @@ function manifestErrors(manifest) {
   });
   errors.push(...resourceErrors(manifest.resources, isObj(tracks) ? tracks : {}));
   errors.push(...notesErrors(manifest.notes, unitIds));
+  if (manifest.plan !== undefined) errors.push(...planErrors(manifest.plan, unitIds));
   return { errors, unitIds: unitIds.filter(isId) };
 }
 
@@ -82,6 +83,45 @@ function groupErrors(groups, units) {
     if (u.group !== undefined && !ids.includes(u.group)) errors.push(`Seite ${u.id}: Kapitel "${u.group}" ist in groups nicht definiert`);
   });
   ids.filter((id) => !used.includes(id)).forEach((id) => errors.push(`groups: Kapitel "${id}" hat keine Seite`));
+  return errors;
+}
+
+const PLAN_STEPS = ['move', 'mission', 'paint', 'ampel'];
+const isCalendarDay = (v) => {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const [year, month, day] = v.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10) === v;
+};
+
+/**
+ * Tagesplan (manifest.plan): vier feste Schritte, zu jeder Seite genau ein Tag, Tage in zeitlicher Reihenfolge.
+ * Ob die verlinkten Seiten anderer Apps existieren, prüft der Test apps/tests/ferienplan.test.js, denn dieses Paket kennt nur sich selbst.
+ */
+function planErrors(plan, unitIds) {
+  if (!isObj(plan)) return ['manifest.plan muss ein Objekt sein'];
+  const errors = [];
+  if (!isText(plan.intro)) errors.push('plan.intro fehlt');
+  const stepIds = Array.isArray(plan.steps) ? plan.steps.map((s) => (isObj(s) ? s.id : undefined)) : [];
+  if (stepIds.join() !== PLAN_STEPS.join()) errors.push(`plan.steps: erwartet ${PLAN_STEPS.join(', ')} in dieser Reihenfolge`);
+  (Array.isArray(plan.steps) ? plan.steps : []).forEach((s, i) => {
+    if (!isObj(s) || !isText(s.title) || !isText(s.short) || !Number.isInteger(s.minutes) || s.minutes < 1) errors.push(`plan.steps[${i}]: title, short und minutes fehlen oder sind ungültig`);
+  });
+  if (!isObj(plan.ampel) || !['question', 'green', 'yellow', 'red'].every((k) => isText(plan.ampel[k]))) errors.push('plan.ampel: question, green, yellow und red fehlen');
+  if (!isObj(plan.reward) || !isText(plan.reward.title) || !isText(plan.reward.text)) errors.push('plan.reward: title und text fehlen');
+  if (!Array.isArray(plan.days) || !plan.days.length) return [...errors, 'plan.days fehlt'];
+  const days = plan.days.filter(isObj);
+  const planned = days.map((d) => d.unit);
+  if (hasDuplicates(planned)) errors.push('plan.days: eine Seite kommt doppelt vor');
+  unitIds.filter((id) => !planned.includes(id)).forEach((id) => errors.push(`plan.days: Seite "${id}" hat keinen Tag`));
+  planned.filter((id) => !unitIds.includes(id)).forEach((id) => errors.push(`plan.days: Seite "${id}" gibt es nicht`));
+  days.forEach((d, i) => {
+    const name = d.unit ?? `#${i}`;
+    if (!isCalendarDay(d.date)) errors.push(`plan.days ${name}: date ist kein Kalendertag (JJJJ-MM-TT)`);
+    if (i > 0 && isCalendarDay(d.date) && isCalendarDay(days[i - 1].date) && d.date <= days[i - 1].date) errors.push(`plan.days ${name}: Tage müssen aufsteigend nach Datum stehen`);
+    if (!isText(d.move) || !isText(d.paint)) errors.push(`plan.days ${name}: move und paint fehlen`);
+    if (!isObj(d.mission) || !isText(d.mission.text) || !Array.isArray(d.mission.links)) errors.push(`plan.days ${name}: mission mit text und links fehlt`);
+    else d.mission.links.forEach((l, j) => { if (!isObj(l) || !isId(l.app) || !isId(l.unit) || !isText(l.label)) errors.push(`plan.days ${name}: links[${j}] braucht app, unit und label`); });
+  });
   return errors;
 }
 
@@ -114,8 +154,10 @@ function notesErrors(notes, unitIds) {
   });
 }
 
-function lessonErrors(lessons, unitIds) {
+function lessonErrors(lessons, unitIds, isPlan = false) {
   if (!isObj(lessons)) return ['lessons fehlt'];
+  // Ein Tagesplan hat keine Lektionen, seine Tage stehen in manifest.plan.
+  if (isPlan) return [];
   return unitIds.flatMap((id) => {
     const lesson = lessons[id];
     if (!isObj(lesson)) return [`Lektion fehlt: ${id}`];

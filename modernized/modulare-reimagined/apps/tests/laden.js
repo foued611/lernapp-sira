@@ -25,6 +25,9 @@ export const APPS = buildCatalog(
   readdirSync(CONTENT, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => lese(e.name, 'manifest.json'))
 );
 
+/** Apps mit Fragenrunden. Ein Tagesplan (manifest.plan, z. B. ferien-2026) hat keine Lektionen, Runden oder Endgegner. */
+export const FRAGEN_APPS = APPS.filter((entry) => !paketVon(entry.id).manifest.plan);
+
 // Tests greifen synchron auf die Logik zu. Sie wird hier einmal vorab geladen.
 const LOGIK = Object.fromEntries(await Promise.all(logicIds().map(async (id) => [id, await loadLogic(id)])));
 

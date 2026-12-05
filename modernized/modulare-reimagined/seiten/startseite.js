@@ -7,6 +7,7 @@ import { progressOf, doneUnits } from '../komponenten/ui.js';
 import { Mascot } from '../komponenten/mascot.js';
 import { Icon } from '../komponenten/icons.js';
 import { AppFrame } from './rahmen.js';
+import { Ferienplan } from './ferienplan.js';
 import { NAME_MAX, NO_STORAGE, greetingOf, maskName, saveName } from './name.js';
 import { Sicherung } from './sicherung.js';
 import { ThemeToggle } from './thema.js';
@@ -373,6 +374,8 @@ export function Seiten({ boot }) {
     const app = state.apps.find((item) => item.entry.id === state.route.appId);
     if (!app || app.entry.status !== LIVE) return h(Notice, { title: 'Diese App gibt es nicht.', message: 'Wähle eine App auf der Startseite.' });
     if (app.error) return h(Notice, { title: 'Das hat nicht geklappt', message: app.error });
+    // Ein Tagesplan (z. B. der Ferienplan) hat keine Fragenrunden und eine eigene Ansicht.
+    if (app.config.plan) return h(Ferienplan, { app, day: state.day, storage: state.storage, startUnit: state.route.unitId });
     return h(AppFrame, { app, profileStore: state.profileStore, day: state.day, storage: state.storage, startUnit: state.route.unitId });
   }
   return h(Startseite, { state });

@@ -16,7 +16,8 @@ export const SUBJECT_COLORS = Object.freeze({
   physik: '#8BD450',
   geographie: '#E0A82E',
   biologie: '#2E9E5B',
-  musik: '#C97B3A'
+  musik: '#C97B3A',
+  ferienplan: '#E85DA0'
 });
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';

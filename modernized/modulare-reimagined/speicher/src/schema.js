@@ -41,6 +41,12 @@ const PROFILE_TYPES = {
   week: isWeekBlock
 };
 
+// Ein Tag des Tagesplans (regeln/src/plan.js): abgehakte Schritte und die gewählte Ampelfarbe. Die Namen stehen hier noch einmal,
+// weil speicher/ nichts aus regeln/ importiert.
+const PLAN_STEPS = ['move', 'mission', 'paint'];
+const isPlanDay = (value) => isPlain(value) && Array.isArray(value.done) && value.done.every((step) => PLAN_STEPS.includes(step))
+  && (value.ampel === null || ['green', 'yellow', 'red'].includes(value.ampel));
+
 const APP_TYPES = {
   xp: isInt,
   stars: mapOf(isStars),
@@ -51,7 +57,8 @@ const APP_TYPES = {
   chapters: mapOf((value) => isPlain(value) && isUnit(value.acc) && isDate(value.day)),
   acc: mapOf(isUnit),
   refreshes: isInt,
-  missed: mapOf(isTextList)
+  missed: mapOf(isTextList),
+  plan: mapOf(isPlanDay)
 };
 
 /** Liefert das Schema für einen Schlüssel oder null, wenn der Schlüssel kein bekanntes Dokument ist. */

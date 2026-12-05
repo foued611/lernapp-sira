@@ -132,6 +132,10 @@ Regeln für Texte und Bilder:
 
 Im Neubau: `apps/_template/` nach `apps/<id>/` kopieren, `content/vorlage/` nach `content/<id>/`, Feld `catalog` im Manifest setzen (`subject`, `desc`, `order`), Logik in `LOGIC` in `apps/index.js` eintragen, eigenes CSS in `STYLE` dort. Steht der Stoff ganz im Inhalt, bleibt `logic.js` beim `poolApp()` der Vorlage. `apps/tests/smoke.test.js` und `apps/tests/endgegner.test.js` prüfen die App automatisch.
 
+### Tagesplan-Apps (Ferienplan)
+
+Eine App mit `manifest.plan` ist ein Tagesplan statt einer Fragen-App, Beispiel `content/ferien-2026/`. Sie hat keine Lektionen (`lessons.json` ist `{}`), keine Runden und keinen Endgegner. Jede Seite (`units`) ist ein Tag, `plan.days` ordnet jedem Tag ein Datum, die vier Schritte (Bewegung, Hauptmission, Mal-Moment, Ampel) und Links auf Seiten anderer Apps zu. Die Ansicht ist `seiten/ferienplan.js`, die Entscheidungen stehen in `regeln/src/plan.js`, der Stand in `app.plan[tag] = { done, ampel }` (Typen in `speicher/src/schema.js`). Ein abgehakter Tag setzt drei Sterne, die Trophäe vom Typ `units` hängt daran. Neue Tagesplan-Apps brauchen eine leere `apps/<id>/logic.js` und einen Eintrag in `LOGIC`. `FRAGEN_APPS` in `apps/tests/laden.js` nimmt sie aus den Runden-Tests heraus, `apps/tests/ferienplan.test.js` prüft Links, Daten und Wochentage.
+
 Der bisherige Code ist aus `main` entfernt (Branch `legacy`). Neue Apps nur im Neubau anlegen.
 
 ## Neue Seite, Trophäe oder Fragetyp
