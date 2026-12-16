@@ -13,7 +13,7 @@ const ATTEMPTS_FOR_SOLUTION = 2;
 
 /** Zeichenblatt: Siras Linien, das Ziel gestrichelt, die Schildkröte als Pfeil. Mathematische y-Achse nach oben. */
 export function Zeichenblatt({ result, target, accent }) {
-  const b = boundsOf(result, target || { segments: [], dots: [] });
+  const b = boundsOf(result, target || { segments: [], dots: [], fills: [] });
   const k = b.size / 260;
   const p = (x, y) => [Math.round(x * 100) / 100, Math.round(-y * 100) / 100];
   const lines = (list, props) => list.map((s, i) => {
@@ -29,6 +29,8 @@ export function Zeichenblatt({ result, target, accent }) {
     { className: 'pw-sheet', viewBox: `${b.x} ${-(b.y + b.size)} ${b.size} ${b.size}`, role: 'img', 'aria-label': label },
     h('line', { className: 'pw-axis', x1: b.x, y1: 0, x2: b.x + b.size, y2: 0, strokeWidth: k }),
     h('line', { className: 'pw-axis', x1: 0, y1: -(b.y + b.size), x2: 0, y2: -b.y, strokeWidth: k }),
+    target ? (target.fills || []).map((f, i) => h('polygon', { key: `gf${i}`, className: 'pw-ghost-fill', points: f.points.map((q) => p(q.x, q.y).join(',')).join(' '), fill: f.color })) : null,
+    (result.fills || []).map((f, i) => h('polygon', { key: `f${i}`, points: f.points.map((q) => p(q.x, q.y).join(',')).join(' '), fill: f.color })),
     target ? lines(target.segments, () => ({ className: 'pw-ghost', strokeWidth: 3 * k, strokeDasharray: `${6 * k} ${6 * k}` })) : null,
     target ? target.dots.map((d, i) => h('circle', { key: `gd${i}`, className: 'pw-ghost-dot', cx: d.x, cy: -d.y, r: d.r })) : null,
     lines(result.segments, (s) => ({ stroke: s.color, strokeWidth: s.width * k * 1.6, strokeLinecap: 'round' })),

@@ -120,7 +120,7 @@ test('Quadrat-Frage: nur die richtige Antwort zeichnet ein Quadrat', () => {
 
 const config = buildConfig(paket, logic);
 
-for (const unit of config.units) {
+for (const unit of config.units.filter((u) => !paket.data.labor[u.id]?.none)) {
   test(`Theorie ${unit.id}: Kopf, Lektion, Code-Labor, Merkzettel und Übungsknopf`, () => {
     const html = renderToString(h(Theory, { unit, config, onStart: () => {} }));
     assert.ok(html.includes(unit.title));
@@ -155,4 +155,40 @@ test('Katalog-Eintrag: Informatik, Klasse 7, nach der Zahlenwerkstatt', () => {
   assert.equal(c.fach, 'informatik');
   assert.deepEqual(c.klassen, [7]);
   assert.ok(c.order > paketVon('info-zahlen').manifest.catalog.order);
+});
+
+test('Theorie ohne Code-Labor (Zahlen umrechnen): Lektion, Merkzettel und Übungsknopf, aber kein Labor', () => {
+  const unit = config.units.find((u) => u.id === 'arbeit-zahlen');
+  const html = renderToString(h(Theory, { unit, config, onStart: () => {} }));
+  assert.ok(html.includes(unit.title));
+  assert.ok(html.includes('Merkzettel'));
+  assert.ok(html.includes('Übung starten · 8 Aufgaben'));
+  assert.ok(!html.includes('Code-Labor'));
+  assert.ok(!html.includes('<textarea'));
+});
+
+// Umrechnungsaufgaben werden aus der Frage unabhängig nachgerechnet, damit keine Antwort von Hand falsch getippt sein kann.
+test('Zahlensysteme: jede Umrechnung stimmt und keine falsche Antwort ist richtig', () => {
+  const bin = (n) => n.toString(2);
+  const nib = (s) => s.padStart(Math.ceil(s.length / 4) * 4, '0').match(/.{4}/g).join(' ');
+  const rules = [
+    [/^Wie lautet die Binärzahl ([01 ]+) als Dezimalzahl\?$/, (x) => String(parseInt(x.replace(/ /g, ''), 2))],
+    [/^Wie lautet die Dezimalzahl (\d+) als Binärzahl\?$/, (x) => bin(Number(x))],
+    [/^Wie lautet die Hexadezimalzahl ([0-9A-F]+) als Dezimalzahl\?$/, (x) => String(parseInt(x, 16))],
+    [/^Wie lautet die Dezimalzahl (\d+) als Hexadezimalzahl\?$/, (x) => Number(x).toString(16).toUpperCase()],
+    [/^Wie lautet die Binärzahl ([01 ]+) als Hexadezimalzahl\?$/, (x) => { const r = x.replace(/ /g, ''); return parseInt(r, 2).toString(16).toUpperCase().padStart(r.length / 4, '0'); }],
+    [/^Wie lautet die Hexadezimalzahl ([0-9A-F]+) als Binärzahl\?$/, (x) => nib(bin(parseInt(x, 16)).padStart(x.length * 4, '0'))]
+  ];
+  let geprueft = 0;
+  for (const item of paket.data.items['arbeit-zahlen']) {
+    for (const [re, fn] of rules) {
+      const m = item.q.match(re);
+      if (!m) continue;
+      geprueft++;
+      assert.equal(item.a, fn(m[1]), item.q);
+      assert.ok(!item.wrong.includes(item.a), `${item.q}: richtige Antwort steht auch bei den falschen`);
+      assert.equal(new Set([item.a, ...item.wrong]).size, 4, `${item.q}: Antworten nicht verschieden`);
+    }
+  }
+  assert.ok(geprueft >= 20, `nur ${geprueft} Umrechnungen geprüft`);
 });

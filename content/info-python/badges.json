@@ -42,6 +42,27 @@
     }
   },
   {
+    "id": "arbeit-fit",
+    "n": "Arbeit-Profi",
+    "d": "Beide Seiten des Klassenarbeit-Trainings geschafft",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "arbeit-befehle",
+        "arbeit-zahlen"
+      ]
+    }
+  },
+  {
+    "id": "farbkuenstler",
+    "n": "Farbkünstler",
+    "d": "Die Seite zu Farben und Füllen geschafft",
+    "rule": {
+      "type": "unit",
+      "id": "farben"
+    }
+  },
+  {
     "id": "entscheider",
     "n": "Entscheider",
     "d": "Die Seite zu if und else geschafft",

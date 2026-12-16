@@ -18,15 +18,25 @@ Stand: 2026-11-21. App: `info-python` (Python-Werkstatt).
 | schleifen | Wiederholung | for, range, Einrückung |
 | muster | Wiederholung | Vielecke und Muster mit Schleife |
 | entscheiden | Verzweigung | if, elif, else, Vergleiche |
+| farben | Sequenz | from turtle import *, pencolor, fillcolor, begin_fill, end_fill, Figuren ohne Verbindungslinie |
+| arbeit-befehle | Sequenz | Klassenarbeit-Training: Dreieck, Viereck und Farben von Hand aufschreiben, englische Bedeutung der Befehle |
+| arbeit-zahlen | (Zahlensysteme) | Klassenarbeit-Training: Dezimal, Binär, Hexadezimal umrechnen, ohne Code-Labor |
+
+## Klassenarbeit-Training
+
+- Die Seiten `arbeit-befehle` und `arbeit-zahlen` stehen in der Gruppe "Klassenarbeit-Training". Grundlage ist der Lernzettel der Klassenarbeit (Dreieck und Viereck programmieren, Dezimal, Hex und Binär umrechnen, pencolor und fillcolor). Der Zettel stammt von der Schülerin, nicht von der Lehrkraft.
+- Die Umrechnungsaufgaben werden im Test aus der Frage unabhängig nachgerechnet (`apps/info-python/tests/inhalt.test.js`).
+- Nicht belegt: ob die Schule die Befehle genau so schreibt wie der Zettel, und welche Zahlenbereiche in der Arbeit vorkommen.
 
 ## Aufbau
 
 - Gruppen: Grundlagen, Turtle, Denken.
 - Jede Seite hat eine Lektion, Übungsaufgaben und ein Code-Labor. Das Labor führt Python-Code in einem eigenen kleinen Interpreter aus (kein `eval`, kein echtes Python). Es versteht nur die Teilmenge, die die Seiten brauchen.
-- Missionen vergleichen das gezeichnete Bild mit dem Zielbild der Musterlösung (Raster, kein Pixelvergleich). Bei Schleifen-Missionen muss das Wort `for` im Code stehen.
+- Missionen vergleichen das gezeichnete Bild mit dem Zielbild der Musterlösung (Raster, kein Pixelvergleich). Bei Schleifen-Missionen muss das Wort `for` im Code stehen. Gefüllte Flächen (begin_fill bis end_fill) werden nach Farbe, Größe und Lage verglichen. Weiße Linien zählen im Vergleich nicht, weil sie auf dem weißen Blatt unsichtbar sind. Seiten mit `labor.none` in `data.json` zeigen kein Code-Labor.
 
 ## Nicht enthalten
 
+- Füllen mit begin_fill gilt nur für geschlossene Linienzüge, die Füllfarbe wird beim Aufruf von end_fill gelesen.
 - while-Schleifen, Funktionen (def), input, Listen, Zufall, Dateien.
 - Stoff ab Klasse 8.
 - Fortschritt der Missionen wird nicht gespeichert, es gibt dafür keine XP.

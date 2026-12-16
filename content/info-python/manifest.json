@@ -9,7 +9,7 @@
     ],
     "subject": "Informatik",
     "order": 6,
-    "desc": "Extra-Thema: Python-Grundlagen spielerisch mit der Schildkröte. Schreibe kleine Programme und sieh sofort, was passiert: print, Variablen, Schleifen und Entscheidungen."
+    "desc": "Extra-Thema: Python-Grundlagen spielerisch mit der Schildkröte. Schreibe kleine Programme und sieh sofort, was passiert: print, Variablen, Schleifen, Farben und Entscheidungen."
   },
   "greeting": "Hallo",
   "intro": "Python lernst du am besten durch Ausprobieren. Auf jeder Seite gibt es erst die Theorie, dann ein Code-Labor mit kleinen Missionen von leicht nach schwer, und danach die Übung mit Fragen.",
@@ -40,6 +40,10 @@
   },
   "groups": [
     {
+      "id": "arbeit",
+      "title": "Klassenarbeit-Training"
+    },
+    {
       "id": "grundlagen",
       "title": "Python-Grundlagen"
     },
@@ -53,6 +57,30 @@
     }
   ],
   "units": [
+    {
+      "id": "arbeit-befehle",
+      "group": "arbeit",
+      "color": "#FF7A59",
+      "ic": "ab",
+      "title": "Befehle aufschreiben",
+      "de": "Dreieck, Viereck und Farben von Hand",
+      "card": {
+        "name": "Englisch hilft",
+        "fact": "Die Turtle-Befehle sind englische Wörter. Wer forward, left und pen kennt, versteht sie sofort und muss sie nicht auswendig lernen."
+      }
+    },
+    {
+      "id": "arbeit-zahlen",
+      "group": "arbeit",
+      "color": "#5B8DEF",
+      "ic": "0x",
+      "title": "Zahlensysteme umrechnen",
+      "de": "Dezimal, Binär und Hexadezimal",
+      "card": {
+        "name": "Computerfarben",
+        "fact": "Ein Farbcode wie #FF0000 besteht aus drei Hex-Zahlen für Rot, Grün und Blau. FF ist 255, das ist die volle Stärke."
+      }
+    },
     {
       "id": "python-start",
       "group": "grundlagen",
@@ -108,6 +136,21 @@
       "card": {
         "name": "Die Einrückung",
         "fact": "In Python entscheidet die Einrückung, welche Zeilen zu einer Schleife gehören. Üblich sind vier Leerzeichen."
+      }
+    },
+    {
+      "id": "farben",
+      "group": "turtle",
+      "needs": [
+        "turtle-start"
+      ],
+      "color": "#FFA94D",
+      "ic": "rgb",
+      "title": "Farben und Füllen",
+      "de": "pencolor, fillcolor, begin_fill und end_fill",
+      "card": {
+        "name": "Zwei Farben",
+        "fact": "Die Schildkröte merkt sich Stiftfarbe und Füllfarbe getrennt. Nur color(\"red\") setzt beide auf einmal."
       }
     },
     {
@@ -196,6 +239,76 @@
       [
         "Start",
         "Die Schildkröte startet in der Mitte und schaut nach rechts."
+      ]
+    ],
+    "arbeit-befehle": [
+      [
+        "Start",
+        "from turtle import * steht ganz am Anfang."
+      ],
+      [
+        "Quadrat",
+        "4 mal forward(Seite) und left(90)."
+      ],
+      [
+        "Dreieck",
+        "3 mal forward(Seite) und left(120)."
+      ],
+      [
+        "Farben",
+        "pencolor(\"red\") für die Linien, fillcolor(\"red\") für die Fläche."
+      ],
+      [
+        "Füllen",
+        "fillcolor, begin_fill(), Figur zeichnen, end_fill()."
+      ],
+      [
+        "Zwischen Figuren",
+        "penup(), forward(…), pendown(). Weiß auf weißem Blatt (pencolor(\"white\")) sieht man nicht, es überdeckt aber Linien."
+      ]
+    ],
+    "arbeit-zahlen": [
+      [
+        "Stellenwerte",
+        "Binär von rechts: 1, 2, 4, 8, 16. Hex von rechts: 1, 16."
+      ],
+      [
+        "A bis F",
+        "A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."
+      ],
+      [
+        "Vier Bits",
+        "Mit vier Binärstellen gibt es 16 Zahlen: 0 bis 15 (0000 bis 1111). Eine Hex-Ziffer deckt genau diese 16 ab."
+      ],
+      [
+        "Hex nach Dezimal",
+        "2B = 2 mal 16 plus 11 = 43."
+      ],
+      [
+        "Binär nach Hex",
+        "Von rechts in Vierergruppen teilen: 1010 1100 ist A und C, also AC."
+      ],
+      [
+        "Farbcode",
+        "#FF0000: Rot FF = 255, Grün 00, Blau 00. Das ist volles Rot."
+      ]
+    ],
+    "farben": [
+      [
+        "Import",
+        "from turtle import * steht ganz am Anfang. Danach kennt Python forward, left, pencolor und alle anderen Turtle-Befehle."
+      ],
+      [
+        "Stiftfarbe",
+        "pencolor(\"red\") färbt die Linien. Die Farbe steht als Text in Anführungszeichen."
+      ],
+      [
+        "Füllen",
+        "fillcolor(\"red\"), dann begin_fill(), die Figur zeichnen, dann end_fill(). Gefüllt wird nur dazwischen."
+      ],
+      [
+        "Zwei Figuren",
+        "Zwischen zwei Figuren den Stift heben: penup(), forward(…), pendown(). Sonst entsteht eine Verbindungslinie."
       ]
     ],
     "schleifen": [

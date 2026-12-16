@@ -26,7 +26,7 @@ export function Theory({ unit, config, onStart }) {
       lesson: config.lessons ? config.lessons[unit.id] : undefined,
       unitId: unit.id,
       diagrams,
-      toy: h(Labor, { unit, accent: unit.color, data: config.data })
+      toy: config.data?.labor?.[unit.id]?.none ? undefined : h(Labor, { unit, accent: unit.color, data: config.data })
     }),
     h(Notes, { notes: config.notes ? config.notes[unit.id] : undefined }),
     h('div', null, h(Button, { onClick: () => onStart() }, 'Übung starten · 8 Aufgaben'))

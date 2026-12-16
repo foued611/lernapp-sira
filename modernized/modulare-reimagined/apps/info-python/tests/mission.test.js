@@ -10,8 +10,9 @@ const paket = paketVon('info-python');
 const MISSIONS = paket.data.missions;
 const UNITS = paket.manifest.units;
 
+// Seiten ohne Code-Labor (labor.none, etwa das Umrechnen von Zahlensystemen) haben bewusst keine Missionen.
 test('Jede Seite hat mindestens vier Missionen mit Stufen von leicht nach schwer', () => {
-  for (const unit of UNITS) {
+  for (const unit of UNITS.filter((u) => !paket.data.labor[u.id]?.none)) {
     const list = missionsOf(paket.data, unit.id);
     assert.ok(list.length >= 4, `${unit.id}: ${list.length} Missionen`);
     const levels = list.map((m) => m.level);
@@ -62,4 +63,44 @@ test('Rückmeldungen: Ausgabe, zu wenig, zu viel', () => {
   assert.equal(checkMission(linie, 'forward(50)').status, 'fehlt');
   assert.equal(checkMission(linie, 'forward(100)\nforward(50)').status, 'zuviel');
   assert.equal(checkMission(linie, 'penup()\nforward(100)').status, 'leer');
+});
+
+const farbMission = (id) => missionsOf(paket.data, 'farben').find((m) => m.id.endsWith(id));
+const SQ = 'forward(80)\nleft(90)\nforward(80)\nleft(90)\nforward(80)\nleft(90)\nforward(80)\nleft(90)';
+
+test('Füllen: richtige Farbe und Fläche besteht, andere Füllfarbe nicht', () => {
+  const m = farbMission('rotes-quadrat');
+  assert.equal(checkMission(m, `fillcolor("red")\nbegin_fill()\n${SQ}\nend_fill()`).ok, true);
+  const blau = checkMission(m, `fillcolor("blue")\nbegin_fill()\n${SQ}\nend_fill()`);
+  assert.equal(blau.ok, false);
+  assert.equal(blau.status, 'fuellung');
+});
+
+test('Füllen: nur Rand ohne Füllung und fehlendes end_fill werden erkannt', () => {
+  const m = farbMission('rotes-quadrat');
+  assert.equal(checkMission(m, SQ).status, 'fuellung');
+  const offen = checkMission(m, `fillcolor("red")\nbegin_fill()\n${SQ}`);
+  assert.equal(offen.status, 'fuellung');
+  assert.match(offen.text, /end_fill/);
+});
+
+test('Füllen: zwei Figuren mit penup bestehen, mit Verbindungslinie nicht, mit weißem Stift schon', () => {
+  const m = farbMission('zwei-figuren');
+  const quadrat = 'fillcolor("red")\nbegin_fill()\nfor i in range(4):\n    forward(60)\n    left(90)\nend_fill()\n';
+  const dreieck = 'fillcolor("blue")\nbegin_fill()\nfor i in range(3):\n    forward(60)\n    left(120)\nend_fill()';
+  assert.equal(checkMission(m, `${quadrat}penup()\nforward(100)\npendown()\n${dreieck}`).ok, true);
+  assert.equal(checkMission(m, `${quadrat}forward(100)\n${dreieck}`).ok, false);
+  assert.equal(checkMission(m, `${quadrat}pencolor("white")\nforward(100)\npencolor("black")\n${dreieck}`).ok, true);
+});
+
+test('Stiftfarbe: Missionen mit farbe-Flag prüfen die Linienfarbe, andere nicht', () => {
+  const rot = farbMission('stiftfarbe');
+  assert.equal(checkMission(rot, 'pencolor("red")\nforward(100)').ok, true);
+  assert.equal(checkMission(rot, 'forward(100)').status, 'farbe');
+  const linie = missionsOf(paket.data, 'turtle-start').find((m) => m.id.endsWith('linie'));
+  assert.equal(checkMission(linie, 'pencolor("red")\nforward(100)').ok, true);
+});
+
+test('Seiten ohne Code-Labor haben keine Missionen', () => {
+  for (const unit of UNITS.filter((u) => paket.data.labor[u.id]?.none)) assert.equal(missionsOf(paket.data, unit.id).length, 0, unit.id);
 });

@@ -2,7 +2,7 @@
 // Die Missionen stehen als Daten in content/info-python/data.json (data.missions). Das Ziel wird nie von Hand gezeichnet,
 // sondern aus der Musterlösung berechnet. So kann Ziel und Aufgabentext nicht auseinanderlaufen (ein Test prüft jede Lösung).
 import { runProgram } from './python-mini.js';
-import { compareDrawings } from './zeichnung.js';
+import { compareDrawings, compareFills } from './zeichnung.js';
 
 /** Missionen einer Seite in Datenreihenfolge (leicht nach schwer ist die Reihenfolge im Inhalt). */
 export const missionsOf = (data, unitId) => (data?.missions || []).filter((m) => m.unit === unitId);
@@ -21,7 +21,7 @@ export const targetOf = (mission) => runProgram(mission.solution);
  * @param {object} mission
  * @param {string} code  Siras Quelltext
  * @param {object} [result]  Ergebnis von runProgram(code), falls schon vorhanden
- * @returns {{ ok: boolean, status: string, text: string }} status: ok, fehler, leer, ausgabe, fehlt, zuviel, regel
+ * @returns {{ ok: boolean, status: string, text: string }} status: ok, fehler, leer, ausgabe, fehlt, zuviel, farbe, fuellung, regel
  */
 export function checkMission(mission, code, result = runProgram(code)) {
   if (result.error) return { ok: false, status: 'fehler', text: 'Dein Programm hat noch einen Fehler. Lies die Meldung und verbessere die Zeile.' };
@@ -37,6 +37,19 @@ export function checkMission(mission, code, result = runProgram(code)) {
     if (verdict.empty) return { ok: false, status: 'leer', text: 'Noch nichts gezeichnet. Die Schildkröte zeichnet nur, wenn der Stift unten ist.' };
     if (verdict.cover < 0.97) return { ok: false, status: 'fehlt', text: 'Es fehlt noch ein Stück vom Ziel (das gestrichelte Bild).' };
     if (!verdict.ok) return { ok: false, status: 'zuviel', text: 'Du hast etwas gezeichnet, das nicht zum Ziel gehört.' };
+    const target = targetOf(mission);
+    if (mission.farbe) {
+      const colorsOf = (d) => [...new Set(d.segments.filter((x) => x.color !== '#FFFFFF').map((x) => x.color))].sort().join();
+      if (colorsOf(target) !== colorsOf(result)) return { ok: false, status: 'farbe', text: 'Die Linien haben noch nicht die verlangte Farbe. Die Stiftfarbe stellst du mit pencolor(…) ein.' };
+    }
+    if (result.fillOpen) return { ok: false, status: 'fuellung', text: 'Es fehlt end_fill(). Erst damit wird die Fläche gefüllt.' };
+    const fill = compareFills(target, result);
+    if (!fill.ok) {
+      const text = fill.wrongColor ? 'Die Fläche ist gefüllt, aber in der falschen Farbe. Die Füllfarbe stellst du mit fillcolor(…) ein.'
+        : fill.missing ? 'Die Fläche ist noch nicht gefüllt. Du brauchst fillcolor(…), begin_fill() vor dem Zeichnen und end_fill() danach.'
+          : 'Es wurde mehr gefüllt als verlangt.';
+      return { ok: false, status: 'fuellung', text };
+    }
   }
   if (missing.length) return { ok: false, status: 'regel', text: `Das Bild stimmt. Die Aufgabe will aber, dass du es mit ${missing.join(' und ')} löst.` };
   return { ok: true, status: 'ok', text: 'Geschafft! Dein Programm macht genau das, was verlangt war.' };
