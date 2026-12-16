@@ -32,7 +32,7 @@ Stand: 2026-11-21. App: `info-python` (Python-Werkstatt).
 
 - Gruppen: Grundlagen, Turtle, Denken.
 - Jede Seite hat eine Lektion, Übungsaufgaben und ein Code-Labor. Das Labor führt Python-Code in einem eigenen kleinen Interpreter aus (kein `eval`, kein echtes Python). Es versteht nur die Teilmenge, die die Seiten brauchen.
-- Missionen vergleichen das gezeichnete Bild mit dem Zielbild der Musterlösung (Raster, kein Pixelvergleich). Bei Schleifen-Missionen muss das Wort `for` im Code stehen. Gefüllte Flächen (begin_fill bis end_fill) werden nach Farbe, Größe und Lage verglichen. Weiße Linien zählen im Vergleich nicht, weil sie auf dem weißen Blatt unsichtbar sind. Seiten mit `labor.none` in `data.json` zeigen kein Code-Labor.
+- Missionen vergleichen das gezeichnete Bild mit dem Zielbild der Musterlösung (Raster, kein Pixelvergleich). Bei Schleifen-Missionen muss das Wort `for` im Code stehen. Gefüllte Flächen (begin_fill bis end_fill) werden nach Farbe, Größe und Lage verglichen. Ohne Richtungsangabe in der Aufgabe gilt auch das gespiegelte Bild (right statt left); Aufgaben mit Richtung (Treppe, Haus, Winkel) prüfen streng. In den Aufgaben des Klassenarbeit-Trainings muss `from turtle import *` oben stehen. Weiße Linien zählen im Vergleich nicht, weil sie auf dem weißen Blatt unsichtbar sind. Seiten mit `labor.none` in `data.json` zeigen kein Code-Labor.
 
 ## Nicht enthalten
 

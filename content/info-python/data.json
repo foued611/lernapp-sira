@@ -1320,6 +1320,18 @@
         "skill": "Anführungszeichen"
       },
       {
+        "q": "Was ändert sich im Programm, wenn du statt eines Quadrats ein Rechteck zeichnest?",
+        "a": "Die Seitenlängen wechseln sich ab, gedreht wird weiter um 90 Grad",
+        "wrong": [
+          "Der Drehwinkel wird 120 Grad",
+          "Es werden nur drei Seiten gezeichnet",
+          "Man braucht begin_fill()"
+        ],
+        "why": "Bei einem Rechteck sind gegenüberliegende Seiten gleich lang, zum Beispiel 120 und 60. Alle vier Ecken sind rechte Winkel, also wird immer um 90 Grad gedreht.",
+        "level": 2,
+        "skill": "Rechteck"
+      },
+      {
         "q": "Was zeichnet dieses Programm?",
         "s": "pencolor(\"red\") | forward(100) | left(90) | forward(100)",
         "a": "Zwei rote Linien im rechten Winkel",
@@ -1945,7 +1957,8 @@
       "task": "Zeichne zwei Linien mit einem rechten Winkel dazwischen: erst 100 Schritte vor, dann nach links drehen und 60 Schritte vor.",
       "hint": "Zwischen den beiden Linien steht left(90).",
       "solution": "forward(100)\nleft(90)\nforward(60)",
-      "start": ""
+      "start": "",
+      "richtung": true
     },
     {
       "id": "turtle-start-quadrat",
@@ -1965,7 +1978,8 @@
       "task": "Zeichne eine Treppe mit drei Stufen. Jede Stufe geht 30 nach rechts und 30 nach oben.",
       "hint": "Nach jeder Stufe schaust du wieder nach rechts: erst links drehen, dann wieder rechts.",
       "solution": "forward(30)\nleft(90)\nforward(30)\nright(90)\nforward(30)\nleft(90)\nforward(30)\nright(90)\nforward(30)\nleft(90)\nforward(30)\nright(90)",
-      "start": ""
+      "start": "",
+      "richtung": true
     },
     {
       "id": "turtle-start-luecke",
@@ -1985,7 +1999,8 @@
       "task": "Zeichne ein Haus: Boden, rechte Wand, Dach und linke Wand. Die obere Quadratseite fehlt. Alle Seiten sind 80 lang, das Dach ist ein gleichseitiges Dreieck.",
       "hint": "Nach der rechten Wand drehst du 30 Grad nach links für die erste Dachseite, an der Spitze 120 Grad, am linken Dachende wieder 30 Grad.",
       "solution": "forward(80)\nleft(90)\nforward(80)\nleft(30)\nforward(80)\nleft(120)\nforward(80)\nleft(30)\nforward(80)",
-      "start": ""
+      "start": "",
+      "richtung": true
     },
     {
       "id": "schleifen-quadrat-schleife",
@@ -2037,7 +2052,8 @@
       "start": "",
       "must": [
         "for"
-      ]
+      ],
+      "richtung": true
     },
     {
       "id": "schleifen-gestrichelt",
@@ -2250,7 +2266,8 @@
       "task": "Zeichne ein Haus: eine braune Wand (Quadrat, Seite 80) und darauf ein rotes Dach (gleichseitiges Dreieck, Seite 80).",
       "hint": "Nach der Wand läufst du zur linken oberen Ecke: left(90), forward(80), right(90). Von dort startet das Dach.",
       "solution": "fillcolor(\"brown\")\nbegin_fill()\nfor i in range(4):\n    forward(80)\n    left(90)\nend_fill()\nleft(90)\nforward(80)\nright(90)\nfillcolor(\"red\")\nbegin_fill()\nfor i in range(3):\n    forward(80)\n    left(120)\nend_fill()",
-      "start": "from turtle import *\n\n"
+      "start": "from turtle import *\n\n",
+      "richtung": true
     },
     {
       "id": "arbeit-befehle-viereck",
@@ -2259,8 +2276,9 @@
       "title": "Viereck",
       "task": "Schreibe das Programm zuerst auf Papier. Zeichne dann ein Quadrat mit Seitenlänge 100, jeden Befehl einzeln.",
       "hint": "Vier Mal forward(100) und left(90).",
-      "solution": "forward(100)\nleft(90)\nforward(100)\nleft(90)\nforward(100)\nleft(90)\nforward(100)\nleft(90)",
-      "start": "from turtle import *\n\n"
+      "solution": "from turtle import *\nforward(100)\nleft(90)\nforward(100)\nleft(90)\nforward(100)\nleft(90)\nforward(100)\nleft(90)",
+      "start": "from turtle import *\n\n",
+      "importZeile": true
     },
     {
       "id": "arbeit-befehle-dreieck",
@@ -2269,8 +2287,20 @@
       "title": "Dreieck",
       "task": "Schreibe das Programm zuerst auf Papier. Zeichne dann ein gleichseitiges Dreieck mit Seitenlänge 100, jeden Befehl einzeln.",
       "hint": "Drei Mal forward(100) und left(120).",
-      "solution": "forward(100)\nleft(120)\nforward(100)\nleft(120)\nforward(100)\nleft(120)",
-      "start": "from turtle import *\n\n"
+      "solution": "from turtle import *\nforward(100)\nleft(120)\nforward(100)\nleft(120)\nforward(100)\nleft(120)",
+      "start": "from turtle import *\n\n",
+      "importZeile": true
+    },
+    {
+      "id": "arbeit-befehle-rechteck",
+      "unit": "arbeit-befehle",
+      "level": 2,
+      "title": "Rechteck",
+      "task": "Schreibe das Programm zuerst auf Papier. Zeichne ein Rechteck, 120 lang und 60 breit, jeden Befehl einzeln.",
+      "hint": "Lange und kurze Seite wechseln sich ab, gedreht wird immer um 90 Grad.",
+      "solution": "from turtle import *\nforward(120)\nleft(90)\nforward(60)\nleft(90)\nforward(120)\nleft(90)\nforward(60)\nleft(90)",
+      "start": "from turtle import *\n\n",
+      "importZeile": true
     },
     {
       "id": "arbeit-befehle-gelbes-dreieck",
@@ -2279,9 +2309,10 @@
       "title": "Gelbes Dreieck, roter Rand",
       "task": "Zeichne ein gleichseitiges Dreieck mit Seitenlänge 100, rotem Rand und gelber Füllung.",
       "hint": "Rand = pencolor, Füllung = fillcolor. Das Dreieck steht zwischen begin_fill() und end_fill().",
-      "solution": "pencolor(\"red\")\nfillcolor(\"yellow\")\nbegin_fill()\nforward(100)\nleft(120)\nforward(100)\nleft(120)\nforward(100)\nleft(120)\nend_fill()",
+      "solution": "from turtle import *\npencolor(\"red\")\nfillcolor(\"yellow\")\nbegin_fill()\nforward(100)\nleft(120)\nforward(100)\nleft(120)\nforward(100)\nleft(120)\nend_fill()",
       "start": "from turtle import *\n\n",
-      "farbe": true
+      "farbe": true,
+      "importZeile": true
     },
     {
       "id": "arbeit-befehle-zwei-dreiecke",
@@ -2290,8 +2321,9 @@
       "title": "Zwei Dreiecke",
       "task": "Zeichne zwei Dreiecke mit Seitenlänge 60 nebeneinander. Das linke ist rot gefüllt, das rechte blau. Der Abstand ist 40. Zwischen den Dreiecken darf keine Linie entstehen.",
       "hint": "Nach dem ersten Dreieck: penup(), forward(100), pendown(). Danach die neue Füllfarbe.",
-      "solution": "fillcolor(\"red\")\nbegin_fill()\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nend_fill()\npenup()\nforward(100)\npendown()\nfillcolor(\"blue\")\nbegin_fill()\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nend_fill()",
-      "start": "from turtle import *\n\n"
+      "solution": "from turtle import *\nfillcolor(\"red\")\nbegin_fill()\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nend_fill()\npenup()\nforward(100)\npendown()\nfillcolor(\"blue\")\nbegin_fill()\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nforward(60)\nleft(120)\nend_fill()",
+      "start": "from turtle import *\n\n",
+      "importZeile": true
     },
     {
       "id": "arbeit-befehle-hex-farbe",
@@ -2300,9 +2332,10 @@
       "title": "Bonus: Farbe als Hex-Code",
       "task": "Zeichne eine Linie mit 100 Schritten in der Farbe mit dem Code #0000FF. Der Code besteht aus Rot 00, Grün 00 und Blau FF, das ist reines Blau.",
       "hint": "Ein Hex-Farbcode steht als Text in Anführungszeichen: pencolor(\"#0000FF\").",
-      "solution": "pencolor(\"#0000FF\")\nforward(100)",
+      "solution": "from turtle import *\npencolor(\"#0000FF\")\nforward(100)",
       "start": "from turtle import *\n\n",
-      "farbe": true
+      "farbe": true,
+      "importZeile": true
     }
   ],
   "labor": {

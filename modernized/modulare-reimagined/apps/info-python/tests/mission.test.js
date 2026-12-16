@@ -104,3 +104,46 @@ test('Stiftfarbe: Missionen mit farbe-Flag prüfen die Linienfarbe, andere nicht
 test('Seiten ohne Code-Labor haben keine Missionen', () => {
   for (const unit of UNITS.filter((u) => paket.data.labor[u.id]?.none)) assert.equal(missionsOf(paket.data, unit.id).length, 0, unit.id);
 });
+
+test('Gespiegelte Lösungen (right statt left) gelten, wenn die Aufgabe keine Richtung nennt', () => {
+  const quadrat = missionsOf(paket.data, 'arbeit-befehle').find((m) => m.id.endsWith('viereck'));
+  assert.equal(checkMission(quadrat, 'from turtle import *\nfor i in range(4):\n    forward(100)\n    right(90)').ok, true);
+  const dreieck = missionsOf(paket.data, 'arbeit-befehle').find((m) => m.id.endsWith('dreieck'));
+  assert.equal(checkMission(dreieck, 'from turtle import *\nfor i in range(3):\n    forward(100)\n    right(120)').ok, true);
+});
+
+test('Aufgaben mit Richtung (Treppe, Haus, Winkel) prüfen streng, auch das Spiegelbild gilt dort nicht', () => {
+  const winkel = MISSIONS.find((m) => m.id === 'turtle-start-winkel');
+  assert.equal(winkel.richtung, true);
+  assert.equal(checkMission(winkel, 'forward(100)\nright(90)\nforward(60)').ok, false);
+  assert.equal(checkMission(winkel, 'forward(100)\nleft(90)\nforward(60)').ok, true);
+});
+
+test('Importzeile: in den Aufgaben zur Klassenarbeit muss from turtle import * oben stehen', () => {
+  const m = missionsOf(paket.data, 'arbeit-befehle').find((x) => x.id.endsWith('dreieck'));
+  const code = 'for i in range(3):\n    forward(100)\n    left(120)';
+  assert.equal(checkMission(m, code).status, 'import');
+  assert.equal(checkMission(m, `from turtle import *\n${code}`).ok, true);
+  assert.equal(checkMission(m, `# Dreieck\n\nfrom turtle import *\n${code}`).ok, true);
+  assert.equal(checkMission(m, `${code}\nfrom turtle import *`).status, 'import');
+});
+
+test('Rechteck: Seitenlängen wechseln, das Quadrat besteht nicht', () => {
+  const m = missionsOf(paket.data, 'arbeit-befehle').find((x) => x.id.endsWith('rechteck'));
+  assert.equal(checkMission(m, 'from turtle import *\nfor i in range(2):\n    forward(120)\n    left(90)\n    forward(60)\n    left(90)').ok, true);
+  assert.notEqual(checkMission(m, 'from turtle import *\nfor i in range(4):\n    forward(120)\n    left(90)').ok, true);
+});
+
+test('Importzeile: sehr viele Leerzeilen am Anfang rechnen schnell (kein exponentielles Verhalten)', () => {
+  const m = missionsOf(paket.data, 'arbeit-befehle').find((x) => x.id.endsWith('dreieck'));
+  const code = `${'  \n'.repeat(200)}for i in range(3):\n    forward(100)\n    left(120)`;
+  const start = Date.now();
+  assert.equal(checkMission(m, code).status, 'import');
+  assert.ok(Date.now() - start < 500, 'Prüfung dauert zu lange');
+});
+
+test('Gespiegelte Lösung: Erfolgstext erklärt die Spiegelung', () => {
+  const m = missionsOf(paket.data, 'arbeit-befehle').find((x) => x.id.endsWith('viereck'));
+  assert.match(checkMission(m, 'from turtle import *\nfor i in range(4):\n    forward(100)\n    right(90)').text, /gespiegelt/);
+  assert.doesNotMatch(checkMission(m, 'from turtle import *\nfor i in range(4):\n    forward(100)\n    left(90)').text, /gespiegelt/);
+});

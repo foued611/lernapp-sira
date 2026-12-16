@@ -255,6 +255,10 @@
         "3 mal forward(Seite) und left(120)."
       ],
       [
+        "Rechteck",
+        "forward(lang), left(90), forward(kurz), left(90), das Ganze zweimal. Gedreht wird immer um 90 Grad."
+      ],
+      [
         "Farben",
         "pencolor(\"red\") für die Linien, fillcolor(\"red\") für die Fläche."
       ],
