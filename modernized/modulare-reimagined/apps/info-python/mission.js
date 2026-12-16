@@ -13,7 +13,15 @@ const contains = (code, part) => (/^[\p{L}_]+$/u.test(part)
   ? new RegExp(`(^|[^\\p{L}\\p{N}_])${part}($|[^\\p{L}\\p{N}_])`, 'u').test(code)
   : squash(code).includes(squash(part)));
 
-const IMPORT_AM_ANFANG = /^(\s*(#[^\n]*)?\n)*\s*from\s+turtle\s+import\s+\*/;
+// Zeilenweise statt mit einem verschachtelten Ausdruck: Der wäre bei vielen Leerzeilen exponentiell langsam und würde die Seite einfrieren.
+const startsWithImport = (code) => {
+  for (const line of String(code).split('\n')) {
+    const t = line.trim();
+    if (t === '' || t.startsWith('#')) continue;
+    return /^from\s+turtle\s+import\s+\*\s*(#.*)?$/.test(t);
+  }
+  return false;
+};
 const mirror = (d) => ({
   ...d,
   segments: d.segments.map((s) => ({ ...s, y1: -s.y1, y2: -s.y2 })),
@@ -32,6 +40,7 @@ export const targetOf = (mission) => runProgram(mission.solution);
  * @returns {{ ok: boolean, status: string, text: string }} status: ok, fehler, leer, ausgabe, fehlt, zuviel, farbe, fuellung, import, regel
  */
 export function checkMission(mission, code, result = runProgram(code)) {
+  let mirrored = false;
   if (result.error) return { ok: false, status: 'fehler', text: 'Dein Programm hat noch einen Fehler. Lies die Meldung und verbessere die Zeile.' };
   const missing = (mission.must || []).filter((m) => !contains(code, m));
   if (mission.kind === 'print') {
@@ -48,6 +57,7 @@ export function checkMission(mission, code, result = runProgram(code)) {
     const best = scored.find((s) => s.v.ok) || scored.reduce((a, b) => (b.v.cover > a.v.cover ? b : a));
     const verdict = best.v;
     const target = best.t;
+    mirrored = verdict.ok && target !== first;
     if (verdict.empty) return { ok: false, status: 'leer', text: 'Noch nichts gezeichnet. Die Schildkröte zeichnet nur, wenn der Stift unten ist.' };
     if (verdict.cover < 0.97) return { ok: false, status: 'fehlt', text: 'Es fehlt noch ein Stück vom Ziel (das gestrichelte Bild).' };
     if (!verdict.ok) return { ok: false, status: 'zuviel', text: 'Du hast etwas gezeichnet, das nicht zum Ziel gehört.' };
@@ -64,7 +74,8 @@ export function checkMission(mission, code, result = runProgram(code)) {
       return { ok: false, status: 'fuellung', text };
     }
   }
-  if (mission.importZeile && !IMPORT_AM_ANFANG.test(code)) return { ok: false, status: 'import', text: 'Das Bild stimmt. Es fehlt aber die erste Zeile: from turtle import *. In Python und in der Klassenarbeit steht sie ganz am Anfang.' };
+  if (mission.importZeile && !startsWithImport(code)) return { ok: false, status: 'import', text: 'Das Bild stimmt. Es fehlt aber die erste Zeile: from turtle import *. In Python und in der Klassenarbeit steht sie ganz am Anfang.' };
   if (missing.length) return { ok: false, status: 'regel', text: `Das Bild stimmt. Die Aufgabe will aber, dass du es mit ${missing.join(' und ')} löst.` };
+  if (mirrored) return { ok: true, status: 'ok', text: 'Geschafft! Dein Bild ist gespiegelt, weil du in die andere Richtung gedreht hast. Das ist auch richtig.' };
   return { ok: true, status: 'ok', text: 'Geschafft! Dein Programm macht genau das, was verlangt war.' };
 }
