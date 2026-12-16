@@ -125,3 +125,30 @@ test('Zeichnungen vergleichen: gleiche Figur auf anderem Weg, Rundungen und echt
   assert.ok(compareDrawings(achteck(7), achteck(7)).ok, 'Winkel wie 360 / 7 runden sich weg');
   assert.ok(cellsOf(square).size > 40);
 });
+
+test('Füllen: fillcolor, begin_fill und end_fill erzeugen eine gefüllte Fläche', () => {
+  const r = runProgram('from turtle import *\nfillcolor("red")\nbegin_fill()\nfor i in range(4):\n    forward(80)\n    left(90)\nend_fill()');
+  assert.equal(r.error, null);
+  assert.equal(r.fills.length, 1);
+  assert.equal(r.fills[0].color, '#E53935');
+  assert.equal(r.fillOpen, false);
+});
+
+test('Füllen: ohne end_fill gibt es keine Fläche und fillOpen ist wahr', () => {
+  const r = runProgram('begin_fill()\nforward(50)\nleft(90)\nforward(50)');
+  assert.equal(r.fills.length, 0);
+  assert.equal(r.fillOpen, true);
+});
+
+test('Füllen: pencolor ändert die Füllfarbe nicht, color ändert beide', () => {
+  const a = runProgram('pencolor("blue")\nbegin_fill()\nforward(50)\nleft(120)\nforward(50)\nleft(120)\nforward(50)\nend_fill()');
+  assert.equal(a.fills[0].color, '#000000');
+  const b = runProgram('color("green")\nbegin_fill()\nforward(50)\nleft(120)\nforward(50)\nleft(120)\nforward(50)\nend_fill()');
+  assert.equal(b.fills[0].color, '#2E9E44');
+  assert.equal(b.segments[0].color, '#2E9E44');
+});
+
+test('Füllen: unbekannte Farbe für fillcolor gibt eine verständliche Fehlermeldung', () => {
+  const r = runProgram('fillcolor("rot")');
+  assert.equal(r.error.type, 'ValueError');
+});

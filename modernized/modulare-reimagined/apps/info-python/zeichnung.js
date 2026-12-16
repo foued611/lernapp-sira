@@ -4,6 +4,7 @@
 // gezeichnet wurde, damit Rundungen bei Winkeln wie 360/7 nicht stören.
 
 export const CELL = 4;
+const WHITE = '#FFFFFF';
 const COVER_MIN = 0.97;
 const EXTRA_MAX = 0.03;
 
@@ -14,6 +15,7 @@ export function cellsOf({ segments = [], dots = [] }) {
   const cells = new Set();
   const add = (x, y) => cells.add(key(Math.round(x / CELL), Math.round(y / CELL)));
   for (const s of segments) {
+    if (s.color === WHITE) continue; // Weiß auf dem weißen Blatt ist unsichtbar (pencolor("white") statt penup())
     const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
     const n = Math.max(1, Math.ceil(len / (CELL / 2)));
     for (let i = 0; i <= n; i++) add(s.x1 + ((s.x2 - s.x1) * i) / n, s.y1 + ((s.y2 - s.y1) * i) / n);
@@ -50,7 +52,7 @@ export function compareDrawings(target, mine) {
 export function boundsOf(...drawings) {
   let minX = -120; let maxX = 120; let minY = -120; let maxY = 120;
   for (const d of drawings) {
-    const pts = [...(d.segments || []).flatMap((s) => [[s.x1, s.y1], [s.x2, s.y2]]), ...(d.dots || []).map((p) => [p.x, p.y])];
+    const pts = [...(d.segments || []).flatMap((s) => [[s.x1, s.y1], [s.x2, s.y2]]), ...(d.dots || []).map((p) => [p.x, p.y]), ...(d.fills || []).flatMap((f) => f.points.map((p) => [p.x, p.y]))];
     for (const [x, y] of pts) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
   }
   const pad = 24;
@@ -58,4 +60,28 @@ export function boundsOf(...drawings) {
   const h = maxY - minY + 2 * pad;
   const size = Math.max(w, h);
   return { x: (minX + maxX) / 2 - size / 2, y: (minY + maxY) / 2 - size / 2, size };
+}
+
+const areaOf = (pts) => Math.abs(pts.reduce((sum, p, i) => { const q = pts[(i + 1) % pts.length]; return sum + (p.x * q.y - q.x * p.y); }, 0)) / 2;
+const centerOf = (pts) => ({ x: pts.reduce((a, p) => a + p.x, 0) / pts.length, y: pts.reduce((a, p) => a + p.y, 0) / pts.length });
+
+/**
+ * Vergleicht die gefüllten Flächen. Jede Fläche des Ziels braucht eine Fläche in Siras Bild mit derselben Farbe, etwa
+ * gleicher Größe (10 Prozent) und gleicher Lage (Mittelpunkt höchstens 8 Einheiten daneben). Mehr Flächen als im Ziel sind falsch.
+ * @returns {{ ok: boolean, missing: number, wrongColor: boolean, extra: number }}
+ */
+export function compareFills(target, mine) {
+  const want = target.fills || [];
+  const have = [...(mine.fills || [])];
+  let missing = 0;
+  let wrongColor = false;
+  for (const f of want) {
+    const a = areaOf(f.points);
+    const c = centerOf(f.points);
+    const place = (g) => Math.abs(areaOf(g.points) - a) <= 0.1 * a && Math.hypot(centerOf(g.points).x - c.x, centerOf(g.points).y - c.y) <= 8;
+    const i = have.findIndex((g) => place(g) && g.color === f.color);
+    if (i >= 0) have.splice(i, 1);
+    else { missing++; if (have.some(place)) wrongColor = true; }
+  }
+  return { ok: missing === 0 && have.length === 0, missing, wrongColor, extra: have.length };
 }

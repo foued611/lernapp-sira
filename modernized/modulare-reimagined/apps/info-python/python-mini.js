@@ -328,6 +328,7 @@ const TURTLE_FUNCS = {
   penup: [], pu: [], up: [], pendown: [], pd: [], down: [],
   color: ['Farbe'], pencolor: ['Farbe'], pensize: ['Dicke'], width: ['Dicke'],
   goto: ['x', 'y'], setpos: ['x', 'y'], setposition: ['x', 'y'], setheading: ['Grad'], seth: ['Grad'], home: [],
+  fillcolor: ['Farbe'], begin_fill: [], end_fill: [],
   circle: ['Radius'], dot: ['Größe'], speed: ['Tempo'], hideturtle: [], ht: [], showturtle: [], st: []
 };
 const BUILTINS = { print: null, str: ['x'], int: ['x'], float: ['x'], len: ['text'], abs: ['x'], round: ['x'], min: ['a', 'b'], max: ['a', 'b'], range: null };
@@ -380,11 +381,13 @@ const truthy = (v) => (isFlt(v) ? v.v !== 0 : v === null ? false : typeof v === 
 /**
  * Führt ein Programm aus.
  * @param {string} code Python-Quelltext
- * @returns {{ segments: object[], dots: object[], output: string[], error: ?{type:string,line:number,message:string}, turtle: object, steps: number, vars: object }}
+ * @returns {{ segments: object[], dots: object[], fills: {points: {x:number,y:number}[], color: string}[], fillOpen: boolean, output: string[], error: ?{type:string,line:number,message:string}, turtle: object, steps: number, vars: object }}
  */
 export function runProgram(code) {
-  const state = { x: 0, y: 0, heading: 0, pen: true, color: COLORS.black, width: 2 };
+  const state = { x: 0, y: 0, heading: 0, pen: true, color: COLORS.black, fill: COLORS.black, width: 2 };
   const segments = [];
+  const fills = [];
+  let filling = null; // Punkte der Fläche zwischen begin_fill() und end_fill(), sonst null
   const dots = [];
   const output = [];
   const vars = new Map();
@@ -407,6 +410,7 @@ export function runProgram(code) {
     }
     state.x = nx;
     state.y = ny;
+    if (filling) filling.push({ x: nx, y: ny });
     if (Math.abs(nx) > 1e6 || Math.abs(ny) > 1e6) throw new PyError('ValueError', line, 'Die Schildkröte ist viel zu weit weggelaufen.');
   };
   const turn = (deg) => { state.heading = (((state.heading + deg) % 360) + 360) % 360; };
@@ -430,13 +434,19 @@ export function runProgram(code) {
       case 'right': case 'rt': turn(-n(0)); break;
       case 'penup': case 'pu': case 'up': state.pen = false; break;
       case 'pendown': case 'pd': case 'down': state.pen = true; break;
-      case 'color': case 'pencolor': {
+      case 'color': case 'pencolor': case 'fillcolor': {
         const c = args[0];
         const hex = typeof c === 'string' ? (COLORS[c.toLowerCase()] || (/^#[0-9A-Fa-f]{6}$/.test(c) ? c : null)) : null;
         if (!hex) throw new PyError('ValueError', line, `Die Farbe „${show(c)}“ kennt die Werkstatt nicht. Probiere zum Beispiel "red", "blue", "green", "orange" oder "purple".`);
-        state.color = hex;
+        if (name !== 'fillcolor') state.color = hex; // color("red") färbt wie in Python Stift und Füllung
+        if (name !== 'pencolor') state.fill = hex;
         break;
       }
+      case 'begin_fill': filling = [{ x: state.x, y: state.y }]; break;
+      case 'end_fill':
+        if (filling && filling.length >= 3) fills.push({ points: filling, color: state.fill });
+        filling = null;
+        break;
       case 'pensize': case 'width': state.width = Math.max(1, Math.min(20, n(0))); break;
       case 'goto': case 'setpos': case 'setposition': {
         const nx = n(0);
@@ -444,12 +454,14 @@ export function runProgram(code) {
         if (state.pen) segments.push({ x1: state.x, y1: state.y, x2: nx, y2: ny, color: state.color, width: state.width });
         state.x = nx;
         state.y = ny;
+        if (filling) filling.push({ x: nx, y: ny });
         break;
       }
       case 'setheading': case 'seth': turn(n(0) - state.heading); break;
       case 'home': {
         if (state.pen) segments.push({ x1: state.x, y1: state.y, x2: 0, y2: 0, color: state.color, width: state.width });
         state.x = 0; state.y = 0; state.heading = 0;
+        if (filling) filling.push({ x: 0, y: 0 });
         break;
       }
       case 'circle': {
@@ -617,5 +629,5 @@ export function runProgram(code) {
   }
   const plainVars = {};
   vars.forEach((v, k) => { plainVars[k] = show(v); });
-  return { segments, dots, output, error, turtle: { ...state }, steps, vars: plainVars };
+  return { segments, dots, fills, fillOpen: filling !== null, output, error, turtle: { ...state }, steps, vars: plainVars };
 }

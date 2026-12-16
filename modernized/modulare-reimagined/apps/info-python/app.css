@@ -45,6 +45,7 @@
 .pw-axis { stroke: #c9d1db; }
 .pw-ghost { stroke: #7b8794; fill: none; }
 .pw-ghost-dot { fill: #7b8794; }
+.pw-ghost-fill { opacity: 0.25; }
 .pw-turtle { fill: var(--lc, var(--pw-sheet-ink)); stroke: var(--pw-sheet-ink); stroke-width: 1.5; }
 
 @media (prefers-reduced-motion: no-preference) { .pw-tab { transition: background 0.15s; } }
