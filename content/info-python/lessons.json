@@ -57,6 +57,110 @@
       "why": "Der Text steht in Anführungszeichen und hinter print in Klammern. Großes P und fehlende Klammern kennt Python nicht."
     }
   },
+  "zeichnen": {
+    "goal": "Du kannst die Schildkröte an einen Ort schicken, ihre Richtung festlegen, Kreise und Punkte malen und eine Figur vor dem Programmieren planen.",
+    "tldr": [
+      "Das Zeichenblatt ist ein Koordinatensystem. Die Mitte ist (0, 0) und goto(x, y) schickt die Schildkröte genau dorthin.",
+      "left und right drehen von der aktuellen Richtung aus. setheading legt die Richtung fest: 0 ist rechts, 90 oben, 180 links, 270 unten.",
+      "Zeichne eine Figur erst auf Papier und plane Ecken und Winkel, dann schreibst du das Programm."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine Schatzkarte",
+      "html": "<p>Auf einer Schatzkarte gibt es zwei Arten, einen Weg zu beschreiben: „Geh zum Punkt (3, 5)“ oder „Geh 10 Schritte und biege links ab“. Die Schildkröte kann beides. Das Zeichenblatt ist das Koordinatensystem aus dem Matheunterricht: <b>goto</b> nennt den Ort, <b>forward</b> und <b>left</b> beschreiben den Weg.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Befehl",
+            "Was passiert",
+            "Beispiel"
+          ],
+          [
+            [
+              "goto(50, 30)",
+              "läuft zum Punkt",
+              "x = 50, y = 30"
+            ],
+            [
+              "home()",
+              "läuft zur Mitte, schaut nach rechts",
+              "zurück nach (0, 0)"
+            ],
+            [
+              "setheading(90)",
+              "schaut in eine feste Richtung",
+              "0 rechts, 90 oben, 180 links"
+            ],
+            [
+              "backward(40)",
+              "läuft rückwärts, ohne zu drehen",
+              "40 Schritte zurück"
+            ],
+            [
+              "circle(50)",
+              "Kreis, Mittelpunkt links von der Blickrichtung",
+              "Radius 50"
+            ],
+            [
+              "dot(20)",
+              "malt einen Punkt",
+              "Durchmesser 20"
+            ],
+            [
+              "pensize(5)",
+              "macht den Stift dicker",
+              "Linienbreite 5"
+            ]
+          ],
+          [
+            1.3,
+            2,
+            1.5
+          ],
+          "Tabelle: Befehle zum Zeichnen mit Turtle"
+        ]
+      },
+      "caption": "goto und setheading nennen ein festes Ziel. forward und left beschreiben, was die Schildkröte von ihrer aktuellen Stelle aus tut."
+    },
+    "steps": {
+      "title": "So planst du eine Zeichnung",
+      "items": [
+        "Zeichne die Figur auf Papier und markiere Startpunkt und Ecken.",
+        "Entscheide: Nennst du Orte (goto) oder beschreibst du Wege (forward und left)?",
+        "Hebe den Stift mit penup(), gehe zum Startpunkt und setze ihn mit pendown() ab.",
+        "Schreibe die Befehle Zeile für Zeile und führe das Programm nach jeder Figur aus."
+      ]
+    },
+    "pitfall": {
+      "html": "<p><b>goto</b> zeichnet eine Linie zum Ziel, wenn der Stift unten ist. Willst du nur den Ort wechseln, heb vorher den Stift mit <b>penup()</b>. Außerdem dreht <b>left(90)</b> von der aktuellen Richtung aus, <b>setheading(90)</b> schaut dagegen immer nach oben.</p>"
+    },
+    "rule": "goto(x, y) geht zu einem Ort, setheading(grad) legt die Richtung fest. circle(r) malt einen Kreis, dot(d) einen Punkt. Erst skizzieren, dann programmieren.",
+    "check": {
+      "q": "Wohin schaut die Schildkröte nach setheading(180)?",
+      "options": [
+        {
+          "id": "a",
+          "html": "nach links"
+        },
+        {
+          "id": "b",
+          "html": "nach rechts"
+        },
+        {
+          "id": "c",
+          "html": "nach oben"
+        },
+        {
+          "id": "d",
+          "html": "nach unten"
+        }
+      ],
+      "answer": "a",
+      "why": "180 Grad zeigt nach links. Die Richtungen sind 0 rechts, 90 oben, 180 links und 270 unten."
+    }
+  },
   "arbeit-befehle": {
     "goal": "Du kannst die Turtle-Befehle für Dreieck, Viereck und Farben von Hand richtig aufschreiben und erklären, warum sie so heißen.",
     "tldr": [

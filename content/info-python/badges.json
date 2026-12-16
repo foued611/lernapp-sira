@@ -54,6 +54,15 @@
     }
   },
   {
+    "id": "zeichner",
+    "n": "Zeichner",
+    "d": "Die Seite Zeichnen mit Turtle geschafft",
+    "rule": {
+      "type": "unit",
+      "id": "zeichnen"
+    }
+  },
+  {
     "id": "farbkuenstler",
     "n": "Farbkünstler",
     "d": "Die Seite zu Farben und Füllen geschafft",

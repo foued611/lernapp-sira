@@ -18,6 +18,7 @@ Stand: 2026-11-21. App: `info-python` (Python-Werkstatt).
 | schleifen | Wiederholung | for, range, Einrückung |
 | muster | Wiederholung | Vielecke und Muster mit Schleife |
 | entscheiden | Verzweigung | if, elif, else, Vergleiche |
+| zeichnen | Sequenz | Koordinatensystem, goto, home, setheading, backward, circle, dot, pensize, Figuren planen |
 | farben | Sequenz | from turtle import *, pencolor, fillcolor, begin_fill, end_fill, Figuren ohne Verbindungslinie |
 | arbeit-befehle | Sequenz | Klassenarbeit-Training: Dreieck, Viereck und Farben von Hand aufschreiben, englische Bedeutung der Befehle |
 | arbeit-zahlen | (Zahlensysteme) | Klassenarbeit-Training: Dezimal, Binär, Hexadezimal umrechnen, ohne Code-Labor |

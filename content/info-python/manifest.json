@@ -124,6 +124,21 @@
       }
     },
     {
+      "id": "zeichnen",
+      "group": "turtle",
+      "needs": [
+        "turtle-start"
+      ],
+      "color": "#2BB3A6",
+      "ic": "xy",
+      "title": "Zeichnen mit Turtle",
+      "de": "Koordinaten, Richtungen, Kreise und Figuren planen",
+      "card": {
+        "name": "Koordinaten",
+        "fact": "Das Zeichenblatt ist ein Koordinatensystem wie im Matheunterricht: Die Mitte ist (0, 0), x geht nach rechts, y nach oben."
+      }
+    },
+    {
       "id": "schleifen",
       "group": "turtle",
       "needs": [
@@ -239,6 +254,28 @@
       [
         "Start",
         "Die Schildkröte startet in der Mitte und schaut nach rechts."
+      ]
+    ],
+    "zeichnen": [
+      [
+        "Die Mitte",
+        "Das Blatt ist ein Koordinatensystem. Start bei (0, 0), x nach rechts, y nach oben."
+      ],
+      [
+        "goto",
+        "goto(x, y) läuft zum Punkt. Gezeichnet wird nur bei gesenktem Stift. Zum reinen Ortswechsel vorher penup()."
+      ],
+      [
+        "Richtung",
+        "setheading: 0 rechts, 90 oben, 180 links, 270 unten. left und right drehen von der aktuellen Richtung aus."
+      ],
+      [
+        "Kreis und Punkt",
+        "circle(r) zeichnet einen Kreis, dessen Mittelpunkt links von der Blickrichtung liegt. dot(d) malt einen Punkt mit Durchmesser d."
+      ],
+      [
+        "Planen",
+        "Erst skizzieren: Welche Ecken, welche Winkel? Dann die Befehle Zeile für Zeile schreiben."
       ]
     ],
     "arbeit-befehle": [

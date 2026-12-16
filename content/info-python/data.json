@@ -1810,6 +1810,198 @@
         "level": 3,
         "skill": "Farbcode"
       }
+    ],
+    "zeichnen": [
+      {
+        "q": "Wo startet die Schildkröte auf dem Zeichenblatt?",
+        "a": "In der Mitte bei (0, 0)",
+        "wrong": [
+          "Links unten bei (0, 0)",
+          "Oben links bei (0, 0)",
+          "Rechts oben bei (100, 100)"
+        ],
+        "why": "Das Zeichenblatt ist ein Koordinatensystem. Die Schildkröte startet in der Mitte, dem Punkt (0, 0).",
+        "level": 1,
+        "skill": "Mitte"
+      },
+      {
+        "q": "Wohin zeigt die y-Achse auf dem Zeichenblatt?",
+        "a": "nach oben",
+        "wrong": [
+          "nach unten",
+          "nach rechts",
+          "nach links"
+        ],
+        "why": "Wie im Koordinatensystem aus dem Matheunterricht: x wächst nach rechts, y wächst nach oben.",
+        "level": 1,
+        "skill": "y-Achse"
+      },
+      {
+        "q": "Welcher Befehl schickt die Schildkröte zum Punkt (50, 30)?",
+        "kind": "gap",
+        "s": "___(50, 30)",
+        "a": "goto",
+        "wrong": [
+          "go",
+          "move",
+          "jump"
+        ],
+        "why": "goto(x, y) läuft zum Punkt mit diesen Koordinaten. Ist der Stift unten, zeichnet die Schildkröte dabei eine Linie.",
+        "level": 1,
+        "skill": "goto"
+      },
+      {
+        "q": "Welche Zahl lässt die Schildkröte nach oben schauen?",
+        "kind": "gap",
+        "s": "setheading(___)",
+        "a": "90",
+        "wrong": [
+          "0",
+          "180",
+          "270"
+        ],
+        "why": "setheading legt die Richtung in Grad fest: 0 ist rechts, 90 oben, 180 links und 270 unten.",
+        "level": 1,
+        "skill": "Richtung nach oben"
+      },
+      {
+        "q": "Was macht der Befehl home()?",
+        "a": "Die Schildkröte läuft zurück zur Mitte und schaut nach rechts",
+        "wrong": [
+          "Die Zeichnung wird gelöscht",
+          "Der Stift wird gehoben",
+          "Die Schildkröte dreht sich um 90 Grad"
+        ],
+        "why": "home() bringt die Schildkröte zurück nach (0, 0) und dreht sie nach rechts. Ist der Stift unten, zeichnet sie auf dem Rückweg eine Linie.",
+        "level": 1,
+        "skill": "home"
+      },
+      {
+        "q": "Die Schildkröte schaut nach oben. Wohin schaut sie nach left(90)?",
+        "a": "nach links",
+        "wrong": [
+          "nach rechts",
+          "nach oben",
+          "nach unten"
+        ],
+        "why": "left dreht gegen den Uhrzeigersinn um 90 Grad von der aktuellen Richtung aus. Aus oben wird links.",
+        "level": 2,
+        "skill": "Relativ drehen"
+      },
+      {
+        "q": "Die Schildkröte schaut nach oben. Wohin schaut sie nach setheading(0)?",
+        "a": "nach rechts",
+        "wrong": [
+          "nach oben",
+          "nach links",
+          "nach unten"
+        ],
+        "why": "setheading legt die Richtung fest, egal wohin die Schildkröte vorher sah. 0 Grad bedeutet immer nach rechts.",
+        "level": 2,
+        "skill": "Fest drehen"
+      },
+      {
+        "q": "Was zeichnet dieses Programm?",
+        "s": "penup() | goto(-40, 20) | pendown() | goto(40, 20)",
+        "a": "Eine waagerechte Linie bei y = 20",
+        "wrong": [
+          "Eine senkrechte Linie bei x = 20",
+          "Eine Linie von der Mitte nach rechts oben",
+          "Gar nichts, weil der Stift oben ist"
+        ],
+        "why": "Mit gehobenem Stift geht die Schildkröte nach (-40, 20) ohne zu zeichnen. Dann zeichnet sie nach (40, 20). Beide Punkte haben y = 20, die Linie ist also waagerecht.",
+        "level": 2,
+        "skill": "goto lesen",
+        "label": "Code lesen (| = neue Zeile, → = eingerückt)"
+      },
+      {
+        "q": "Die Schildkröte schaut nach rechts und zeichnet circle(50). Wo liegt der Mittelpunkt des Kreises?",
+        "a": "Oberhalb der Schildkröte bei (0, 50)",
+        "wrong": [
+          "Unterhalb der Schildkröte bei (0, -50)",
+          "In der Mitte bei (0, 0)",
+          "Rechts neben der Schildkröte bei (50, 0)"
+        ],
+        "why": "circle läuft gegen den Uhrzeigersinn, der Mittelpunkt liegt links von der Blickrichtung. Schaut die Schildkröte nach rechts, liegt er darüber.",
+        "level": 2,
+        "skill": "Kreis"
+      },
+      {
+        "q": "Welcher Befehl malt an der aktuellen Stelle einen Punkt mit Durchmesser 20?",
+        "a": "dot(20)",
+        "wrong": [
+          "circle(20)",
+          "pensize(20)",
+          "point(20)"
+        ],
+        "why": "dot(d) malt einen gefüllten Punkt mit dem Durchmesser d. circle(20) würde einen Kreis mit Radius 20 zeichnen.",
+        "level": 2,
+        "skill": "Punkt"
+      },
+      {
+        "q": "Was bewirkt pensize(5)?",
+        "a": "Die Linien werden dicker",
+        "wrong": [
+          "Die Linie wird 5 Schritte lang",
+          "Die Linie wird 5 Sekunden gezeichnet",
+          "Die Schildkröte läuft 5 mal schneller"
+        ],
+        "why": "pensize ändert die Dicke des Stifts. Wie lang die Linie wird, bestimmt forward.",
+        "level": 2,
+        "skill": "Dicker Stift"
+      },
+      {
+        "q": "Die Schildkröte schaut nach rechts. Was macht backward(40)?",
+        "a": "Sie läuft 40 Schritte nach links, ohne sich zu drehen",
+        "wrong": [
+          "Sie dreht sich um 40 Grad",
+          "Sie läuft 40 Schritte nach oben",
+          "Sie läuft 40 Schritte vor und kehrt zurück"
+        ],
+        "why": "backward läuft rückwärts. Die Blickrichtung bleibt gleich, die Schildkröte schaut weiter nach rechts.",
+        "level": 2,
+        "skill": "Rückwärts"
+      },
+      {
+        "q": "Welche Figur entsteht?",
+        "s": "goto(60, 0) | goto(60, 60) | goto(0, 60) | goto(0, 0)",
+        "a": "Ein Quadrat",
+        "wrong": [
+          "Ein Dreieck",
+          "Eine Treppe",
+          "Ein Kreis"
+        ],
+        "why": "Die Punkte (0, 0), (60, 0), (60, 60), (0, 60) und zurück nach (0, 0) bilden ein Quadrat mit Seitenlänge 60.",
+        "level": 3,
+        "skill": "Figur erkennen",
+        "label": "Code lesen (| = neue Zeile, → = eingerückt)"
+      },
+      {
+        "q": "Welchen Winkel brauchst du für einen fünfzackigen Stern aus fünf gleich langen Linien?",
+        "kind": "gap",
+        "s": "right(___)",
+        "a": "144",
+        "wrong": [
+          "72",
+          "108",
+          "120"
+        ],
+        "why": "Nach jeder Linie drehst du dich um 144 Grad. Nach fünf Linien hast du zwei volle Drehungen gemacht (720 Grad) und bist wieder am Start.",
+        "level": 3,
+        "skill": "Stern"
+      },
+      {
+        "q": "Du willst mit goto ein Rechteck zeichnen, 100 breit und 50 hoch. Welche Punkte gehören dazu?",
+        "a": "(0, 0), (100, 0), (100, 50), (0, 50) und zurück nach (0, 0)",
+        "wrong": [
+          "(0, 0), (100, 0), (100, 50) und zurück nach (0, 0)",
+          "(0, 0), (100, 0), (50, 50), (0, 50) und zurück nach (0, 0)",
+          "(0, 0), (50, 0), (100, 100), (0, 100) und zurück nach (0, 0)"
+        ],
+        "why": "Ein Rechteck hat vier Ecken. Die Breite 100 steht in x, die Höhe 50 in y. Die anderen Punktfolgen sind ein Dreieck oder ein schiefes Viereck.",
+        "level": 3,
+        "skill": "Planen"
+      }
     ]
   },
   "missions": [
@@ -2336,6 +2528,66 @@
       "start": "from turtle import *\n\n",
       "farbe": true,
       "importZeile": true
+    },
+    {
+      "id": "zeichnen-nach-oben",
+      "unit": "zeichnen",
+      "level": 1,
+      "title": "Nach oben",
+      "task": "Zeichne eine senkrechte Linie nach oben, 80 Schritte lang.",
+      "hint": "Erst nach oben drehen (left(90) oder setheading(90)), dann forward(80).",
+      "solution": "left(90)\nforward(80)",
+      "start": "from turtle import *\n\n"
+    },
+    {
+      "id": "zeichnen-goto-linie",
+      "unit": "zeichnen",
+      "level": 1,
+      "title": "Linie mit goto",
+      "task": "Zeichne mit goto eine waagerechte Linie von (-50, 0) nach (50, 0). Auf dem Weg zum Startpunkt darf nichts gezeichnet werden.",
+      "hint": "penup(), goto(-50, 0), pendown(), goto(50, 0).",
+      "solution": "penup()\ngoto(-50, 0)\npendown()\ngoto(50, 0)",
+      "start": "from turtle import *\n\n"
+    },
+    {
+      "id": "zeichnen-goto-quadrat",
+      "unit": "zeichnen",
+      "level": 2,
+      "title": "Quadrat mit goto",
+      "task": "Zeichne mit goto ein Quadrat über die Punkte (60, 0), (60, 60), (0, 60) und zurück nach (0, 0). Die Schildkröte startet bei (0, 0).",
+      "hint": "Vier Mal goto, jeweils mit den Koordinaten der nächsten Ecke.",
+      "solution": "goto(60, 0)\ngoto(60, 60)\ngoto(0, 60)\ngoto(0, 0)",
+      "start": "from turtle import *\n\n"
+    },
+    {
+      "id": "zeichnen-kreis-punkt",
+      "unit": "zeichnen",
+      "level": 2,
+      "title": "Kreis mit Mittelpunkt",
+      "task": "Zeichne einen Kreis mit Radius 40 und setze in seine Mitte einen Punkt mit Durchmesser 10.",
+      "hint": "Der Kreis liegt über dem Start, sein Mittelpunkt ist bei (0, 40). Hebe den Stift, gehe mit goto dorthin und male den Punkt mit dot(10).",
+      "solution": "circle(40)\npenup()\ngoto(0, 40)\ndot(10)",
+      "start": "from turtle import *\n\n"
+    },
+    {
+      "id": "zeichnen-stern",
+      "unit": "zeichnen",
+      "level": 3,
+      "title": "Fünfzackiger Stern",
+      "task": "Zeichne einen fünfzackigen Stern: fünf Linien mit je 100 Schritten. Nach jeder Linie drehst du dich um 144 Grad nach rechts.",
+      "hint": "Fünf Mal forward(100) und right(144). Danach bist du wieder am Start.",
+      "solution": "forward(100)\nright(144)\nforward(100)\nright(144)\nforward(100)\nright(144)\nforward(100)\nright(144)\nforward(100)\nright(144)",
+      "start": "from turtle import *\n\n"
+    },
+    {
+      "id": "zeichnen-gesicht",
+      "unit": "zeichnen",
+      "level": 3,
+      "title": "Ein Gesicht",
+      "task": "Zeichne ein Gesicht: einen Kreis mit Radius 60, zwei Augen als Punkte (Durchmesser 12) bei (-20, 75) und (20, 75) und einen Mund als gerade Linie von (-25, 35) nach (25, 35).",
+      "hint": "Erst circle(60). Dann penup(), zu den Augen gehen und dot(12) setzen. Für den Mund gehst du mit gehobenem Stift zum Start, senkst den Stift und zeichnest bis (25, 35).",
+      "solution": "circle(60)\npenup()\ngoto(-20, 75)\ndot(12)\ngoto(20, 75)\ndot(12)\ngoto(-25, 35)\npendown()\ngoto(25, 35)",
+      "start": "from turtle import *\n\n"
     }
   ],
   "labor": {
@@ -2361,6 +2613,10 @@
     },
     "farben": {
       "start": "from turtle import *\n\nfillcolor(\"red\")\nbegin_fill()\nfor i in range(4):\n    forward(80)\n    left(90)\nend_fill()\n",
+      "canvas": true
+    },
+    "zeichnen": {
+      "start": "from turtle import *\n\npenup()\ngoto(-50, 0)\npendown()\ngoto(50, 0)\nsetheading(90)\nforward(60)\ncircle(30)\n",
       "canvas": true
     },
     "arbeit-befehle": {
