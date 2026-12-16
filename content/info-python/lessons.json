@@ -129,7 +129,7 @@
       "items": [
         "Zeichne die Figur auf Papier und markiere Startpunkt und Ecken.",
         "Entscheide: Nennst du Orte (goto) oder beschreibst du Wege (forward und left)?",
-        "Heben den Stift mit penup(), gehe zum Startpunkt und setze ihn mit pendown() ab.",
+        "Hebe den Stift mit penup(), gehe zum Startpunkt und setze ihn mit pendown() ab.",
         "Schreibe die Befehle Zeile für Zeile und führe das Programm nach jeder Figur aus."
       ]
     },
