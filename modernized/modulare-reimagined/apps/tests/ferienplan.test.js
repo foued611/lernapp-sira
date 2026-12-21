@@ -17,15 +17,16 @@ test('FERIENPLAN: Jede Hauptmission verweist auf eine Seite, die in der Ziel-App
   }
 });
 
-test('FERIENPLAN: Englisch-Arbeit und Hilfe verweisen nur auf Seiten, die es wirklich gibt', () => {
+test('FERIENPLAN: Englisch-Arbeit, Französisch-Berichtigung und Hilfe verweisen nur auf Seiten, die es wirklich gibt', () => {
   for (const day of manifest.plan.days) {
     assert.ok(day.english.links.length >= 1, `${day.unit}: Englisch ohne Link`);
-    const links = [...day.english.links, ...day.help.mission.links, ...day.help.english.links];
+    assert.ok(day.french.links.length >= 1, `${day.unit}: Französisch ohne Link`);
+    const links = [...day.english.links, ...day.french.links, ...day.help.mission.links, ...day.help.english.links, ...day.help.french.links];
     for (const { app, unit } of links) {
       const ids = paketVon(app).manifest.units.map((u) => u.id);
       assert.ok(ids.includes(unit), `${day.unit}: ${app}/${unit} gibt es nicht`);
     }
-    for (const block of ['mission', 'english']) {
+    for (const block of ['mission', 'english', 'french']) {
       assert.ok(day.help[block].links.length >= 1, `${day.unit}: ${block} hat keine Lektion in der Hilfe`);
       assert.ok(day.help[block].tip.length > 40, `${day.unit}: ${block} hat keine Erklärung`);
       assert.ok(day.help[block].parents.length > 40, `${day.unit}: ${block} hat keine Eltern-Karte`);
@@ -33,15 +34,21 @@ test('FERIENPLAN: Englisch-Arbeit und Hilfe verweisen nur auf Seiten, die es wir
   }
 });
 
-test('FERIENPLAN: Ein Tag dauert höchstens 45 Minuten, und die Minuten im Englisch-Text ergeben genau den Block', () => {
+test('FERIENPLAN: Ein Tag dauert höchstens 50 Minuten, und die Minuten im Englisch- und Französisch-Text ergeben genau den Block', () => {
   const steps = manifest.plan.steps;
-  assert.deepEqual(steps.map((s) => s.id), ['move', 'mission', 'english', 'paint', 'ampel']);
-  assert.equal(steps.reduce((sum, s) => sum + s.minutes, 0), 45);
+  assert.deepEqual(steps.map((s) => s.id), ['move', 'mission', 'english', 'french', 'paint', 'ampel']);
+  assert.equal(steps.reduce((sum, s) => sum + s.minutes, 0), 50);
   const englisch = steps.find((s) => s.id === 'english').minutes;
   for (const day of manifest.plan.days) {
     const minuten = [...day.english.text.matchAll(/ca\. (\d+) Min/g)].map((m) => Number(m[1]));
     assert.ok(minuten.length >= 2, `${day.unit}: Englisch ohne Minutenangaben`);
     assert.equal(minuten.reduce((a, b) => a + b, 0), englisch, `${day.unit}: Minuten ergeben nicht ${englisch}`);
+  }
+  const franzoesisch = steps.find((s) => s.id === 'french').minutes;
+  for (const day of manifest.plan.days) {
+    const minuten = [...day.french.text.matchAll(/ca\. (\d+) Min/g)].map((m) => Number(m[1]));
+    assert.ok(minuten.length >= 1, `${day.unit}: Französisch ohne Minutenangaben`);
+    assert.equal(minuten.reduce((a, b) => a + b, 0), franzoesisch, `${day.unit}: Französisch-Minuten ergeben nicht ${franzoesisch}`);
   }
 });
 
@@ -79,4 +86,18 @@ test('FERIENPLAN: Jeder Tag hat Bewegung mit Verben-Zeit, Mal-Moment und die Rei
   const rang = { 'frankreich-express': 0, zahlenland: 1, 'verben-insel': 2 };
   const gruppen = manifest.units.map((u) => rang[u.group]);
   assert.deepEqual(gruppen, [...gruppen].sort((a, b) => a - b));
+});
+
+test('FERIENPLAN: Die Französisch-Berichtigung deckt alle vier Fehlergruppen der Arbeit ab und baut auf', () => {
+  const days = manifest.plan.days;
+  const erster = (unit) => days.findIndex((d) => d.french.links.some((l) => l.app === 'franzoesisch-arbeit' && l.unit === unit));
+  for (const unit of paketVon('franzoesisch-arbeit').manifest.units.map((u) => u.id)) {
+    assert.ok(erster(unit) >= 0, `Französisch-Seite ${unit} kommt im Plan nicht vor`);
+  }
+  assert.ok(erster('zahlen-1') < erster('zahlen-2'), 'Zahlen bis 59 vor Zahlen bis 100');
+  assert.ok(erster('faire') < erster('jouer'), 'faire vor jouer');
+  assert.ok(erster('fragewoerter') < erster('verben'), 'Fragewörter vor Verben');
+  assert.ok(erster('verben') < erster('lesen'), 'Fragen bilden vor Lesetext');
+  assert.ok(erster('lesen') <= erster('schreiben'), 'Lesetext vor Text schreiben');
+  assert.ok(erster('jouer') < erster('schreiben'), 'faire und jouer vor Text schreiben');
 });

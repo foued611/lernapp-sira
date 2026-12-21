@@ -4,20 +4,20 @@
 import { dayDiff } from './dates.js';
 
 /** Schritte zum Abhaken. Der letzte Schritt, die Ampel, wird nicht angehakt, sondern gewählt (AMPEL_COLORS). */
-export const PLAN_CHECK_STEPS = Object.freeze(['move', 'mission', 'english', 'paint']);
+export const PLAN_CHECK_STEPS = Object.freeze(['move', 'mission', 'english', 'french', 'paint']);
 export const AMPEL_COLORS = Object.freeze(['green', 'yellow', 'red']);
-/** Die Ampel gibt es zweimal am Tag: für die Hauptmission und für die Englisch-Arbeit. Gespeichert unter ampel und ampelEn. */
-export const AMPEL_BLOCKS = Object.freeze({ mission: 'ampel', english: 'ampelEn' });
+/** Die Ampel gibt es dreimal am Tag: für die Hauptmission, die Englisch-Arbeit und die Französisch-Berichtigung. Gespeichert unter ampel, ampelEn und ampelFr. */
+export const AMPEL_BLOCKS = Object.freeze({ mission: 'ampel', english: 'ampelEn', french: 'ampelFr' });
 /** Sterne, die ein geschaffter Tag in app.stars bekommt. So zählt ihn die Kachel der Startseite als erledigt (ab 2 Sternen). */
 export const PLAN_DONE_STARS = 3;
 
 const dayOf = (plan, unitId) => {
   const day = (plan && Object.hasOwn(plan, unitId) && plan[unitId]) || {};
-  return { done: Array.isArray(day.done) ? day.done : [], ampel: day.ampel ?? null, ampelEn: day.ampelEn ?? null };
+  return { done: Array.isArray(day.done) ? day.done : [], ampel: day.ampel ?? null, ampelEn: day.ampelEn ?? null, ampelFr: day.ampelFr ?? null };
 };
 
-/** Beide Ampeln gewählt? Erst dann zählt der Schritt Ampel als erledigt. */
-const ampelDone = (day) => AMPEL_COLORS.includes(day.ampel) && AMPEL_COLORS.includes(day.ampelEn);
+/** Alle drei Ampeln gewählt? Erst dann zählt der Schritt Ampel als erledigt. */
+const ampelDone = (day) => Object.values(AMPEL_BLOCKS).every((key) => AMPEL_COLORS.includes(day[key]));
 
 /** Die gewählte Ampelfarbe eines Blocks (mission oder english) oder null. */
 export function ampelOf(plan, unitId, block) {
@@ -25,13 +25,13 @@ export function ampelOf(plan, unitId, block) {
   return dayOf(plan, unitId)[AMPEL_BLOCKS[block]];
 }
 
-/** Ist dieser Tag geschafft: alle vier Schritte abgehakt und beide Ampeln gewählt? */
+/** Ist dieser Tag geschafft: alle fünf Schritte abgehakt und alle drei Ampeln gewählt? */
 export function isPlanDayDone(plan, unitId) {
   const day = dayOf(plan, unitId);
   return PLAN_CHECK_STEPS.every((step) => day.done.includes(step)) && ampelDone(day);
 }
 
-/** Welche Schritte sind für diesen Tag erledigt? Die Ampel zählt, sobald beide Farben gewählt sind. */
+/** Welche Schritte sind für diesen Tag erledigt? Die Ampel zählt, sobald alle drei Farben gewählt sind. */
 export function doneStepsOf(plan, unitId) {
   const day = dayOf(plan, unitId);
   return [...PLAN_CHECK_STEPS.filter((step) => day.done.includes(step)), ...(ampelDone(day) ? ['ampel'] : [])];
@@ -46,7 +46,7 @@ export function toggleStep(plan, unitId, step) {
   return { ...plan, [unitId]: { ...day, done: PLAN_CHECK_STEPS.filter((item) => done.includes(item)) } };
 }
 
-/** Setzt die Ampelfarbe eines Blocks (mission oder english). null nimmt sie zurück. Gibt einen neuen Plan zurück. */
+/** Setzt die Ampelfarbe eines Blocks (mission, english oder french). null nimmt sie zurück. Gibt einen neuen Plan zurück. */
 export function setAmpel(plan, unitId, block, color) {
   if (!Object.hasOwn(AMPEL_BLOCKS, block)) throw new RangeError(`Unbekannter Block: ${block}`);
   if (color !== null && !AMPEL_COLORS.includes(color)) throw new RangeError(`Unbekannte Ampelfarbe: ${color}`);

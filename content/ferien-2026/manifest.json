@@ -8,11 +8,11 @@
       7
     ],
     "subject": "Ferienplan",
-    "desc": "Zwölf Lerntage in den Weihnachtsferien mit höchstens 45 Minuten: Französisch, Mathe und Englisch-Arbeit mit Ampel, Erklärung und Eltern-Karte.",
+    "desc": "Zwölf Lerntage in den Weihnachtsferien mit höchstens 50 Minuten: Französisch, Mathe, Englisch-Arbeit und Berichtigung der Französischarbeit mit Ampel, Erklärung und Eltern-Karte.",
     "order": 13
   },
   "greeting": "Los geht die Reise",
-  "intro": "Zwölf Tage, jeden Tag höchstens 45 Minuten. Du hakst die fünf Schritte eines Tages ab, dann ist der Tag geschafft. Verpasste Tage holst du einfach später nach.",
+  "intro": "Zwölf Tage, jeden Tag höchstens 50 Minuten. Du hakst die sechs Schritte eines Tages ab, dann ist der Tag geschafft. Verpasste Tage holst du einfach später nach.",
   "groups": [
     {
       "id": "frankreich-express",
@@ -174,7 +174,7 @@
     }
   ],
   "plan": {
-    "intro": "Jeder Lerntag hat fünf Schritte und dauert höchstens 45 Minuten. Mach zwischen der Hauptmission und der Englisch-Arbeit eine kurze Pause. Ganz unten wählst du zwei Ampeln: eine für die Hauptmission und eine für Englisch. Bei Gelb bekommst du eine Erklärung, bei Rot schaut ihr zusammen mit Mama oder Papa, woran es liegt.",
+    "intro": "Jeder Lerntag hat sechs Schritte und dauert höchstens 50 Minuten. Mach zwischen der Hauptmission und der Englisch-Arbeit eine kurze Pause. In der Französisch-Berichtigung verbesserst du Schritt für Schritt deine Arbeit. Ganz unten wählst du drei Ampeln: Hauptmission, Englisch und Französisch. Bei Gelb bekommst du eine Erklärung, bei Rot schaut ihr zusammen mit Mama oder Papa, woran es liegt.",
     "heroine": "Deine Heldin",
     "steps": [
       {
@@ -194,6 +194,12 @@
         "title": "Englisch-Arbeit",
         "minutes": 20,
         "short": "Englisch geschafft"
+      },
+      {
+        "id": "french",
+        "title": "Französisch-Berichtigung",
+        "minutes": 5,
+        "short": "Berichtigung geschafft"
       },
       {
         "id": "paint",
@@ -267,7 +273,28 @@
               }
             ],
             "parents": "Fragt Sira: Wie heißt „Ich habe gestern Fußball gespielt“? Klappt -ed, aber nicht go, went? Dann liegt es an den unregelmäßigen Verben: nehmt die Liste im Buch. Fehlen ihr Wörter, liegt es am Wortschatz: nehmt die Seite vok-1 noch einmal."
+          },
+          "french": {
+            "tip": "Bis 16 hat jede Zahl ein eigenes Wort: 14 ist quatorze, 16 ist seize, 5 ist cinq mit q am Ende. Quarante ist 40 und hat nichts mit 14 zu tun.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "zahlen-1",
+                "label": "Lektion Zahlen bis 59 lesen"
+              }
+            ],
+            "parents": "Fragt Sira in beliebiger Reihenfolge 5, 14, 16, 31 und 40 ab. Welche verwechselt sie? Verwechselt sie quatorze und quarante? Schreibt sie seize mit s am Ende? Notiert die Zahl, bei der es hängt."
           }
+        },
+        "french": {
+          "text": "Zahlen von 0 bis 59: Spiele eine Runde (ca. 3 Min). Berichtigung Aufgabe 4: Schreibe im Heft die Zahlen 16, 14 und 5 richtig auf (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "zahlen-1",
+              "label": "Zahlen bis 59 üben"
+            }
+          ]
         }
       },
       {
@@ -322,7 +349,28 @@
               }
             ],
             "parents": "Lasst Sira die fünf Verben des Tages ohne Buch aufsagen: Grundform, 2. Form, 3. Form. Welche kommen falsch? Genau diese kommen auf Karteikarten. Verwechselt sie 2. und 3. Form? Das ist normal, die 3. Form braucht sie erst morgen im Present Perfect."
+          },
+          "french": {
+            "tip": "Ab 70 wird gerechnet: 70 ist 60 + 10, 75 ist 60 + 15, 90 ist 4 · 20 + 10. Bei 69 gehört soixante vorn dazu: soixante-neuf.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "zahlen-2",
+                "label": "Lektion Zahlen bis 100 lesen"
+              }
+            ],
+            "parents": "Fragt 69, 75, 80 und 90 ab. Sagt Sira die Zahl als Rechnung („sechzig plus fünfzehn“)? Wenn sie nur „neuf“ oder „cinq“ sagt: Es fehlt der Teil soixante. Eine Karte mit der Rechnung auf der Rückseite hilft."
           }
+        },
+        "french": {
+          "text": "Zahlen von 60 bis 100: Lies die Lektion kurz (ca. 1 Min), spiele eine Runde (ca. 2 Min). Berichtigung Aufgabe 4: Schreibe 40 richtig (quarante) und sprich 69, 75 und 90 laut (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "zahlen-2",
+              "label": "Zahlen bis 100 üben"
+            }
+          ]
         }
       },
       {
@@ -377,7 +425,28 @@
               }
             ],
             "parents": "Fragt: Was ist der Unterschied zwischen „I went to London“ und „I have been to London“? Sagt sie have und has richtig zu I, you, he und she? Fehlt die 3. Form (been, gone, seen)? Dann übt zuerst die 3. Formen."
+          },
+          "french": {
+            "tip": "Für Sport sagst du faire plus du, de la, de l' oder des: Il fait du judo, elle fait de la natation. Das Wort activité steht nicht im Satz.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "faire",
+                "label": "Lektion faire lesen"
+              }
+            ],
+            "parents": "Fragt: Wie sagst du „Er macht Judo“ und „Sie schwimmt“? Schreibt Sira noch „activité à …“? Dann fehlt das Verb faire. Wählt sie du oder de la nach dem Wort? Das ist der nächste Schritt."
           }
+        },
+        "french": {
+          "text": "Aktivitäten mit faire: Spiele eine Runde (ca. 3 Min). Berichtigung Aufgabe 2: Schreibe die ersten drei Sätze des Tests neu: Wer macht welchen Sport? Verwende faire (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "faire",
+              "label": "Aktivitäten mit faire üben"
+            }
+          ]
         }
       },
       {
@@ -432,7 +501,28 @@
               }
             ],
             "parents": "Lest drei Sätze vor und fragt, ob ein Signalwort darin steht. Sira sollte sagen können: „Hier steht just, also Present Perfect.“ Kennt sie die Wörter nicht, schreibt sie jedes mit deutscher Bedeutung auf eine Karte."
+          },
+          "french": {
+            "tip": "Bei Ball und Spielen sagst du jouer à: Il joue au foot. Bei Instrumenten sagst du jouer de: Elle joue de la guitare. Aus à + le wird au, aus de + le wird du.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "jouer",
+                "label": "Lektion jouer lesen"
+              }
+            ],
+            "parents": "Fragt: „Er spielt Fußball“ und „Sie spielt Gitarre“. Merkt Sira den Unterschied zwischen à und de? Nennt sie in „et toi“ eine eigene Aktivität mit einem ganzen Satz (Je joue au … oder Je fais du …)?"
           }
+        },
+        "french": {
+          "text": "Aktivitäten mit jouer: Spiele eine Runde (ca. 3 Min). Berichtigung Aufgabe 2: Schreibe die übrigen Sätze und den Satz zu „et toi“ neu, mit faire oder jouer (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "jouer",
+              "label": "Aktivitäten mit jouer üben"
+            }
+          ]
         }
       },
       {
@@ -487,7 +577,28 @@
               }
             ],
             "parents": "Gebt Sira drei Sätze ohne Verbform, zum Beispiel „I … my homework yesterday“. Sagt sie laut, welches Signal sie sieht? Oder rät sie nach Gefühl? Dann hilft das Fotoalbum-Bild aus der Lektion: Foto mit Datum ist Simple Past."
+          },
+          "french": {
+            "tip": "Baue die Frage aus Fragewort, est-ce que, Subjekt und Verb: Où est-ce que tu habites ? Vor einem Vokal wird est-ce que zu est-ce qu'.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "fragewoerter",
+                "label": "Lektion Fragewörter lesen"
+              }
+            ],
+            "parents": "Nennt ein Fragewort auf Deutsch (wann, wo, warum, wie) und lasst Sira die Frage bilden. Findet sie das Fragewort? Fehlt est-ce que? Stimmt die Verbform? Notiert, wo es hängt."
           }
+        },
+        "french": {
+          "text": "Fragen mit Fragewort: Spiele eine Runde (ca. 3 Min). Berichtigung Aufgabe 3: Schreibe die Fragen 1 und 2 aus dem Test neu mit est-ce que (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "fragewoerter",
+              "label": "Fragen mit Fragewort üben"
+            }
+          ]
         }
       },
       {
@@ -547,7 +658,28 @@
               }
             ],
             "parents": "Sieht Sira zuerst das Signalwort, oder nimmt sie die Form, die gut klingt? Findet sie die 2. und 3. Form unregelmäßiger Verben nicht? Notiert drei Sätze, die falsch waren, und besprecht sie gemeinsam."
+          },
+          "french": {
+            "tip": "Nach nous steht -ons, nach vous meist -ez. Lerne die Ausnahmen: vous êtes, vous faites, nous sommes, ils prennent.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "verben",
+                "label": "Lektion Verben lesen"
+              }
+            ],
+            "parents": "Fragt die Formen von aller, faire und être mündlich ab (nous, vous, ils). Welche Verbform kommt falsch? Das ist wichtiger als das Fragewort. Schreibt die falsche Form dreimal in einem Satz auf."
           }
+        },
+        "french": {
+          "text": "Verben in der Frage: Spiele eine Runde (ca. 3 Min). Berichtigung Aufgabe 3: Schreibe die Fragen 3 und 4 neu und prüfe die Verbformen (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "verben",
+              "label": "Verben in der Frage üben"
+            }
+          ]
         }
       },
       {
@@ -602,7 +734,38 @@
               }
             ],
             "parents": "Lasst Sira die Teile einer E-Mail aufzählen. Weiß sie, was in welchen Teil gehört? Schaut gemeinsam auf die Infoseite „An Email – Key Features“ im Buch. Fehlt ihr eher der Aufbau oder der Wortschatz (Anrede, Gruß)?"
+          },
+          "french": {
+            "tip": "Gehe in vier Schritten vor: Was will ich wissen? Fragewort wählen, est-ce que dahinter, Verb in die richtige Form setzen.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "fragewoerter",
+                "label": "Lektion Fragewörter lesen"
+              },
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "verben",
+                "label": "Lektion Verben lesen"
+              }
+            ],
+            "parents": "Seht euch die vier neu geschriebenen Fragen an: Stimmt das Fragewort zum Bild? Steht est-ce que dahinter? Ist die Verbform richtig? Besprecht eine Frage genau und lasst Sira erklären, warum."
           }
+        },
+        "french": {
+          "text": "Berichtigung Aufgabe 3: Schreibe die Fragen 5 bis 8 aus dem Test neu, jede mit Fragewort oder est-ce que und der richtigen Verbform (ca. 5 Min). Nimm die Tabelle aus der Lektion zu Hilfe.",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "fragewoerter",
+              "label": "Tabelle der Fragewörter nachschlagen"
+            },
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "verben",
+              "label": "Verbformen nachschlagen"
+            }
+          ]
         }
       },
       {
@@ -667,7 +830,28 @@
               }
             ],
             "parents": "Nehmt die Übung „A message from London“ in deinem Buch (Part A Practice, Aufgabe 4) und löst die ersten drei Lücken gemeinsam. Wo sucht Sira das Signal? Bei Verneinungen: have not oder did not?"
+          },
+          "french": {
+            "tip": "Antworte mit Subjekt und Verb, nicht mit einem Wort. Nimm Wörter aus der Frage mit: Que fait Léa ? wird zu Léa écoute bien.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "lesen",
+                "label": "Lektion Fragen zum Text lesen"
+              }
+            ],
+            "parents": "Lest die erste Frage des Tests gemeinsam. Findet Sira die Stelle im Text? Schreibt sie einen ganzen Satz oder nur ein Stichwort? Passen Pronomen und Verbform (il, elle, ils)?"
           }
+        },
+        "french": {
+          "text": "Fragen zum Text beantworten: Spiele eine Runde (ca. 3 Min). Berichtigung Aufgabe 1b: Beantworte die erste Frage zum Text des Tests in einem ganzen Satz (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "lesen",
+              "label": "Fragen zum Text üben"
+            }
+          ]
         }
       },
       {
@@ -722,7 +906,33 @@
               }
             ],
             "parents": "Lest den Anfang der E-Mail gemeinsam: Hat sie Betreff, Anrede und Einleitung? Steht bei der ersten Attraktion ein ganzer Satz mit Einzelheit? Nicht gleich korrigieren, erst fragen, was sie sagen wollte."
+          },
+          "french": {
+            "tip": "Bei der Frage nach der Idee oder nach dem Geräusch nimmst du ein Verb aus dem Text und baust einen ganzen Satz: Il quitte sa chambre. C'est papa et maman.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "lesen",
+                "label": "Lektion Fragen zum Text lesen"
+              },
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "schreiben",
+                "label": "Lektion Text schreiben lesen"
+              }
+            ],
+            "parents": "Lest die Antworten zu den Fragen 2 und 3 an. Sind es ganze Sätze mit Verb? Versteht Sira den Text? Wenn nicht: Lest ihn gemeinsam Satz für Satz, ohne zu übersetzen, und fragt, was passiert."
           }
+        },
+        "french": {
+          "text": "Berichtigung Aufgabe 1b: Beantworte die Fragen 2 und 3 zum Text in ganzen Sätzen (ca. 2 Min). Text schreiben: Spiele eine Runde (ca. 3 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "schreiben",
+              "label": "Text schreiben üben"
+            }
+          ]
         }
       },
       {
@@ -772,7 +982,28 @@
               }
             ],
             "parents": "Bitte die E-Mail durchsehen. Checkliste: Betreff, Anrede, Einleitung, mindestens drei Attraktionen mit je einem Satz, Schluss, Gruß, etwa 120 Wörter, passende Zeitformen. Zählt die Wörter. Markiert drei Fehler, die Sira selbst verbessert, und lasst sie erklären, warum."
+          },
+          "french": {
+            "tip": "Zu jedem Bild: Datum (Mercredi, c'est le sept juin.), Ort (Je suis au stade.) und Aktivität (Je fais de l'athlétisme.). Tage und Monate schreibst du klein.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "schreiben",
+                "label": "Lektion Text schreiben lesen"
+              }
+            ],
+            "parents": "Lest die drei Sätze zu Bild 1. Steht ein Datum, ein Ort und eine Aktivität darin? Ist das Verb faire oder jouer richtig? Schreibt Sira Wochentage klein? Nicht gleich verbessern, erst fragen, was sie sagen will."
           }
+        },
+        "french": {
+          "text": "Text „Mes activités“ (Aufgabe 5): Schreibe zu Bild 1 drei Sätze: Tag mit Datum, Ort, Aktivität (ca. 3 Min). Spiele danach eine Runde Text schreiben (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "schreiben",
+              "label": "Text schreiben üben"
+            }
+          ]
         }
       },
       {
@@ -832,7 +1063,28 @@
               }
             ],
             "parents": "Welche Seite hat heute die meisten Fehler gebracht? Schreibt auf, ob es am Wort (unbekannt), an der Rechtschreibung oder an der Zeitform lag. Das zeigt ihr der Lehrkraft, wenn es bis Mittwoch nicht besser wird."
+          },
+          "french": {
+            "tip": "Gehe bei jedem Bild gleich vor: Tag und Datum, Ort mit à la oder au, dann die Aktivität. Bei 10:30 Uhr sagst du à dix heures trente.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "schreiben",
+                "label": "Lektion Text schreiben lesen"
+              }
+            ],
+            "parents": "Zählt die Sätze: Pro Bild mindestens drei? Sind Uhrzeit (dix heures trente) und Ort (à la piscine) richtig? Dauert es länger als 5 Minuten, ist das in Ordnung, schreibt am Sonntag zu Ende."
           }
+        },
+        "french": {
+          "text": "Text „Mes activités“: Schreibe zu Bild 2 und Bild 3 je drei Sätze (ca. 5 Min). Das ist viel: Lass dir Zeit und nimm die Tabelle aus der Lektion zu Hilfe.",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "schreiben",
+              "label": "Tabelle zum Text nachschlagen"
+            }
+          ]
         }
       },
       {
@@ -887,13 +1139,39 @@
               }
             ],
             "parents": "Fragt zehn Vokabeln von S. 173 bis 175 mündlich ab, Deutsch zu Englisch. Mehr als zwei Fehler: Am Sonntag noch einmal die betroffenen Seiten. Hörverstehen lässt sich in der App nicht üben, hört dafür gemeinsam einen Hörtext zu Unit 1."
+          },
+          "french": {
+            "tip": "Wann machst du Sport? Antworte mit einem Tag oder einer Uhrzeit. Wo? Mit à la, au oder à l'. Warum? Mit parce que. Jede Antwort ist ein ganzer Satz.",
+            "links": [
+              {
+                "app": "franzoesisch-arbeit",
+                "unit": "schreiben",
+                "label": "Lektion Text schreiben lesen"
+              }
+            ],
+            "parents": "Bitte den ganzen Text lesen. Checkliste: neun Sätze zu den Bildern, wann, wo und warum beantwortet, Tage klein, faire und jouer richtig. Zählt die Sätze. Markiert drei Fehler, die Sira selbst verbessert, und besprecht sie."
           }
+        },
+        "french": {
+          "text": "Text „Mes activités“ abschließen: Beantworte die drei Fragen der Aufgabe in ganzen Sätzen: wann, wo, warum (ca. 3 Min). Lies den ganzen Text laut vor (ca. 2 Min).",
+          "links": [
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "fragewoerter",
+              "label": "Fragewörter nachschlagen"
+            },
+            {
+              "app": "franzoesisch-arbeit",
+              "unit": "schreiben",
+              "label": "Text schreiben nachschlagen"
+            }
+          ]
         }
       }
     ],
     "reward": {
       "title": "Alles geschafft",
-      "text": "Du hast alle zwölf Tage durchgearbeitet. Jetzt gibt es den Filmabend, den du dir ausgesucht hast. Am Montag, 11.1., ist der Vokabeltest, am Mittwoch, 13.1., die Englischarbeit. Du bist vorbereitet."
+      "text": "Du hast alle zwölf Tage durchgearbeitet. Jetzt gibt es den Filmabend, den du dir ausgesucht hast. Am Montag, 11.1., ist der Vokabeltest, am Mittwoch, 13.1., die Englischarbeit. Deine Französischarbeit hast du berichtigt. Du bist vorbereitet."
     },
     "help": {
       "yellow": "Gelb ist in Ordnung. Lies die Erklärung, schau dir die Lektion noch einmal an und spiele eine Runde. Wenn es danach besser geht, bleibt alles gut.",

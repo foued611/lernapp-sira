@@ -1,4 +1,4 @@
-// Ansicht eines Tagesplans (Ferienplan): zwölf Tage mit Datum, je Tag fünf Schritte: vier zum Abhaken und die Ampeln. Die Entscheidungen
+// Ansicht eines Tagesplans (Ferienplan): zwölf Tage mit Datum, je Tag sechs Schritte: fünf zum Abhaken und die Ampeln. Die Entscheidungen
 // (Tag geschafft, nächster Tag, Sterne) stehen in regeln/src/plan.js, hier wird nur gezeichnet und gespeichert.
 import { createElement, useEffect, useReducer, useState } from 'react';
 import { AMPEL_COLORS, allDaysDone, applyPlan, carryOver, dateState, doneDays, helpLevel, isPlanDayDone, nextPlanDay, setAmpel, toggleStep } from '../regeln/index.js';
@@ -41,6 +41,7 @@ export function dayModel({ unit, entry, plan, steps, today, state }) {
     checked: new Set(saved.done),
     ampel: saved.ampel ?? null,
     ampelEn: saved.ampelEn ?? null,
+    ampelFr: saved.ampelFr ?? null,
     carry: carryHelp(state, plan, unit.id),
     steps,
     plan
@@ -97,14 +98,14 @@ function HelpBox({ block, level, help, texts, title }) {
   );
 }
 
-// Die Ampel-Schritt: je eine Ampel für die Hauptmission und für Englisch, darunter die Hilfe, die zur gewählten Farbe passt.
-function AmpelStep({ step, ampel, texts, entry, mission, english, onChoose }) {
-  const done = AMPEL_COLORS.includes(mission) && AMPEL_COLORS.includes(english);
-  const blocks = [['mission', 'Hauptmission', mission], ['english', 'Englisch-Arbeit', english]];
+// Der Ampel-Schritt: je eine Ampel für die Hauptmission, für Englisch und für Französisch, darunter die Hilfe, die zur gewählten Farbe passt.
+function AmpelStep({ step, ampel, texts, entry, mission, english, french, onChoose }) {
+  const blocks = [['mission', 'Hauptmission', mission], ['english', 'Englisch-Arbeit', english], ['french', 'Französisch-Berichtigung', french]];
+  const done = blocks.every(([, , value]) => AMPEL_COLORS.includes(value));
   return h(
     'li',
     { className: `plan-step${done ? ' done' : ''}`, 'data-step': step.id },
-    h('div', { className: 'plan-text' }, h('b', null, step.title, h('small', null, ` · ca. ${step.minutes} Min`)), h('span', null, 'Wähle für beide Teile des Tages eine Farbe.')),
+    h('div', { className: 'plan-text' }, h('b', null, step.title, h('small', null, ` · ca. ${step.minutes} Min`)), h('span', null, 'Wähle für die drei Teile des Tages je eine Farbe.')),
     ...blocks.map(([block, label, value]) => h(AmpelRow, { key: block, block, label, ampel, value, onChoose })),
     ...blocks.filter(([, , value]) => helpLevel(value)).map(([block, label, value]) => h(HelpBox, { key: `help-${block}`, block, level: helpLevel(value), help: entry.help[block], texts, title: label }))
   );
@@ -117,7 +118,7 @@ function MissionLinks({ links }) {
 
 // Ein Tag als aufklappbare Karte. Der nächste offene Tag und ein Tag aus der Adresse sind aufgeklappt.
 function Tag({ model, open, onToggle, onChoose }) {
-  const { unit, entry, done, label, isToday, checked, ampel, ampelEn, carry, steps, plan } = model;
+  const { unit, entry, done, label, isToday, checked, ampel, ampelEn, ampelFr, carry, steps, plan } = model;
   const stepOf = (id) => steps.find((s) => s.id === id);
   return h(
     'details',
@@ -134,8 +135,9 @@ function Tag({ model, open, onToggle, onChoose }) {
       h(CheckStep, { step: stepOf('english'), text: entry.english.text, checked: checked.has('english'), onToggle: () => onToggle(unit.id, 'english') },
         carry ? h(HelpBox, { block: 'carry', level: 'explain', help: carry.help, texts: { yellow: plan.help.carry }, title: 'von gestern' }) : null,
         h(MissionLinks, { links: entry.english.links })),
+      h(CheckStep, { step: stepOf('french'), text: entry.french.text, checked: checked.has('french'), onToggle: () => onToggle(unit.id, 'french') }, h(MissionLinks, { links: entry.french.links })),
       h(CheckStep, { step: stepOf('paint'), text: entry.paint, checked: checked.has('paint'), onToggle: () => onToggle(unit.id, 'paint') }),
-      h(AmpelStep, { step: stepOf('ampel'), ampel: plan.ampel, texts: plan.help, entry, mission: ampel, english: ampelEn, onChoose: (block, color) => onChoose(unit.id, block, color) }))
+      h(AmpelStep, { step: stepOf('ampel'), ampel: plan.ampel, texts: plan.help, entry, mission: ampel, english: ampelEn, french: ampelFr, onChoose: (block, color) => onChoose(unit.id, block, color) }))
   );
 }
 

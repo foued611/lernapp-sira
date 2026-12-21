@@ -86,7 +86,7 @@ function groupErrors(groups, units) {
   return errors;
 }
 
-const PLAN_STEPS = ['move', 'mission', 'english', 'paint', 'ampel'];
+const PLAN_STEPS = ['move', 'mission', 'english', 'french', 'paint', 'ampel'];
 const isCalendarDay = (v) => {
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
   const [year, month, day] = v.split('-').map(Number);
@@ -94,7 +94,7 @@ const isCalendarDay = (v) => {
 };
 
 /**
- * Tagesplan (manifest.plan): fünf feste Schritte, zu jeder Seite genau ein Tag, Tage in zeitlicher Reihenfolge.
+ * Tagesplan (manifest.plan): sechs feste Schritte, zu jeder Seite genau ein Tag, Tage in zeitlicher Reihenfolge.
  * Ob die verlinkten Seiten anderer Apps existieren, prüft der Test apps/tests/ferienplan.test.js, denn dieses Paket kennt nur sich selbst.
  */
 const linkOk = (l) => isObj(l) && isId(l.app) && isId(l.unit) && isText(l.label);
@@ -122,7 +122,7 @@ function planErrors(plan, unitIds) {
     if (!isCalendarDay(d.date)) errors.push(`plan.days ${name}: date ist kein Kalendertag (JJJJ-MM-TT)`);
     if (i > 0 && isCalendarDay(d.date) && isCalendarDay(days[i - 1].date) && d.date <= days[i - 1].date) errors.push(`plan.days ${name}: Tage müssen aufsteigend nach Datum stehen`);
     if (!isText(d.move) || !isText(d.paint)) errors.push(`plan.days ${name}: move und paint fehlen`);
-    for (const block of ['mission', 'english']) {
+    for (const block of ['mission', 'english', 'french']) {
       const b = d[block];
       if (!isObj(b) || !isText(b.text) || !Array.isArray(b.links)) errors.push(`plan.days ${name}: ${block} mit text und links fehlt`);
       else b.links.forEach((l, j) => { if (!linkOk(l)) errors.push(`plan.days ${name}: ${block}.links[${j}] braucht app, unit und label`); });

@@ -13,6 +13,37 @@
     "data": { "type": "object", "description": "Aufgabendaten. Form bestimmt die Logik der jeweiligen App (apps/<name>/logic.js)." }
   },
   "$defs": {
+    "planLink": {
+      "type": "object",
+      "required": ["app", "unit", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "app": { "$ref": "#/$defs/id" },
+        "unit": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" }
+      }
+    },
+    "planBlock": {
+      "type": "object",
+      "description": "Ein Block des Tages (Hauptmission, Englisch-Arbeit, Französisch-Berichtigung): Text und Links zu Seiten der Apps.",
+      "required": ["text", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "$ref": "#/$defs/text" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/planLink" } }
+      }
+    },
+    "planHelp": {
+      "type": "object",
+      "description": "Hilfe zum Block: tip erklärt kurz (Ampel Gelb), links führen zur Lektion, parents sind Fragen für die Eltern (Ampel Rot).",
+      "required": ["tip", "links", "parents"],
+      "additionalProperties": false,
+      "properties": {
+        "tip": { "$ref": "#/$defs/text" },
+        "parents": { "$ref": "#/$defs/text" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/planLink" } }
+      }
+    },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "klasse": { "type": "integer", "minimum": 5, "maximum": 13 },
     "text": { "type": "string", "minLength": 1 },
@@ -53,15 +84,15 @@
             "heroine": { "$ref": "#/$defs/text" },
             "steps": {
               "type": "array",
-              "minItems": 5,
-              "maxItems": 5,
-              "description": "Die fünf Schritte jedes Tages in dieser Reihenfolge: move, mission, english, paint, ampel.",
+              "minItems": 6,
+              "maxItems": 6,
+              "description": "Die fünf Schritte jedes Tages in dieser Reihenfolge: move, mission, english, french, paint, ampel.",
               "items": {
                 "type": "object",
                 "required": ["id", "title", "minutes", "short"],
                 "additionalProperties": false,
                 "properties": {
-                  "id": { "enum": ["move", "mission", "english", "paint", "ampel"] },
+                  "id": { "enum": ["move", "mission", "english", "french", "paint", "ampel"] },
                   "title": { "$ref": "#/$defs/text" },
                   "minutes": { "type": "integer", "minimum": 1 },
                   "short": { "$ref": "#/$defs/text" }
@@ -95,92 +126,25 @@
               "minItems": 1,
               "items": {
                 "type": "object",
-                "required": ["unit", "date", "move", "mission", "english", "paint", "help"],
+                "required": ["unit", "date", "move", "mission", "english", "french", "paint", "help"],
                 "additionalProperties": false,
                 "properties": {
                   "unit": { "$ref": "#/$defs/id" },
                   "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
                   "move": { "$ref": "#/$defs/text" },
                   "paint": { "$ref": "#/$defs/text" },
-                  "mission": {
-                    "type": "object",
-                    "required": ["text", "links"],
-                    "additionalProperties": false,
-                    "properties": {
-                      "text": { "$ref": "#/$defs/text" },
-                      "links": { "type": "array", "items": {
-                          "type": "object",
-                          "required": ["app", "unit", "label"],
-                          "additionalProperties": false,
-                          "properties": {
-                            "app": { "$ref": "#/$defs/id" },
-                            "unit": { "$ref": "#/$defs/id" },
-                            "label": { "$ref": "#/$defs/text" }
-                          }
-                        } }
-                    }
-                  },
-                  "english": {
-                    "type": "object",
-                    "required": ["text", "links"],
-                    "additionalProperties": false,
-                    "properties": {
-                      "text": { "$ref": "#/$defs/text" },
-                      "links": { "type": "array", "items": {
-                          "type": "object",
-                          "required": ["app", "unit", "label"],
-                          "additionalProperties": false,
-                          "properties": {
-                            "app": { "$ref": "#/$defs/id" },
-                            "unit": { "$ref": "#/$defs/id" },
-                            "label": { "$ref": "#/$defs/text" }
-                          }
-                        } }
-                    }
-                  },
+                  "mission": { "$ref": "#/$defs/planBlock" },
+                  "english": { "$ref": "#/$defs/planBlock" },
+                  "french": { "$ref": "#/$defs/planBlock" },
                   "help": {
                     "type": "object",
-                    "required": ["mission", "english"],
+                    "required": ["mission", "english", "french"],
                     "additionalProperties": false,
-                    "properties": { "mission": {
-                        "type": "object",
-                        "description": "Hilfe zum Block: tip erklärt kurz (Ampel Gelb), links führen zur Lektion, parents sind Fragen für die Eltern (Ampel Rot).",
-                        "required": ["tip", "links", "parents"],
-                        "additionalProperties": false,
-                        "properties": {
-                          "tip": { "$ref": "#/$defs/text" },
-                          "parents": { "$ref": "#/$defs/text" },
-                          "links": { "type": "array", "items": {
-                          "type": "object",
-                          "required": ["app", "unit", "label"],
-                          "additionalProperties": false,
-                          "properties": {
-                            "app": { "$ref": "#/$defs/id" },
-                            "unit": { "$ref": "#/$defs/id" },
-                            "label": { "$ref": "#/$defs/text" }
-                          }
-                        } }
-                        }
-                      }, "english": {
-                        "type": "object",
-                        "description": "Hilfe zum Block: tip erklärt kurz (Ampel Gelb), links führen zur Lektion, parents sind Fragen für die Eltern (Ampel Rot).",
-                        "required": ["tip", "links", "parents"],
-                        "additionalProperties": false,
-                        "properties": {
-                          "tip": { "$ref": "#/$defs/text" },
-                          "parents": { "$ref": "#/$defs/text" },
-                          "links": { "type": "array", "items": {
-                          "type": "object",
-                          "required": ["app", "unit", "label"],
-                          "additionalProperties": false,
-                          "properties": {
-                            "app": { "$ref": "#/$defs/id" },
-                            "unit": { "$ref": "#/$defs/id" },
-                            "label": { "$ref": "#/$defs/text" }
-                          }
-                        } }
-                        }
-                      } }
+                    "properties": {
+                      "mission": { "$ref": "#/$defs/planHelp" },
+                      "english": { "$ref": "#/$defs/planHelp" },
+                      "french": { "$ref": "#/$defs/planHelp" }
+                    }
                   }
                 }
               }

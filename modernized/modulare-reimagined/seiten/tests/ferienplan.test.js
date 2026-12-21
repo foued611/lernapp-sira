@@ -21,6 +21,7 @@ test('SEITE-FERIENPLAN Die Seite zeigt zwölf Tage mit Datum und je fünf Schrit
   assert.equal((markup.match(/data-step="move"/g) || []).length, 12);
   assert.equal((markup.match(/data-step="mission"/g) || []).length, 12);
   assert.equal((markup.match(/data-step="english"/g) || []).length, 12);
+  assert.equal((markup.match(/data-step="french"/g) || []).length, 12);
   assert.equal((markup.match(/data-step="paint"/g) || []).length, 12);
   assert.equal((markup.match(/data-step="ampel"/g) || []).length, 12);
   assert.match(markup, /Mi 23\.12\./);
@@ -30,15 +31,16 @@ test('SEITE-FERIENPLAN Die Seite zeigt zwölf Tage mit Datum und je fünf Schrit
 test('SEITE-FERIENPLAN Die Ampel nennt jede Farbe als Text und ist ein Schalter', () => {
   const markup = html();
   assert.match(markup, /aria-pressed="false"/);
-  // Zwei Ampeln je Tag: eine für die Hauptmission, eine für die Englisch-Arbeit.
-  assert.equal((markup.match(/chip ampel green/g) || []).length, 24);
-  assert.equal((markup.match(/chip ampel yellow/g) || []).length, 24);
-  assert.equal((markup.match(/chip ampel red/g) || []).length, 24);
+  // Drei Ampeln je Tag: Hauptmission, Englisch-Arbeit und Französisch-Berichtigung.
+  assert.equal((markup.match(/chip ampel green/g) || []).length, 36);
+  assert.equal((markup.match(/chip ampel yellow/g) || []).length, 36);
+  assert.equal((markup.match(/chip ampel red/g) || []).length, 36);
   assert.equal((markup.match(/data-block="mission"/g) || []).length, 12);
   assert.equal((markup.match(/data-block="english"/g) || []).length, 12);
+  assert.equal((markup.match(/data-block="french"/g) || []).length, 12);
 });
 
-const stand = (plan, unit, werte) => ({ ...plan, [unit]: { done: [], ampel: null, ampelEn: null, ...werte } });
+const stand = (plan, unit, werte) => ({ ...plan, [unit]: { done: [], ampel: null, ampelEn: null, ampelFr: null, ...werte } });
 const htmlMit = (state) => {
   const appMit = { ...app, appStore: { state: { plan: state }, save: async () => ({ ok: true }) } };
   return renderToStaticMarkup(h(Ferienplan, { app: appMit, day: '2026-12-23', storage })).replace(/\s+/g, ' ');
@@ -89,6 +91,7 @@ test('SEITE-FERIENPLAN Beschriftung und Tagesmodell: heute, offen, kommt noch, g
   assert.deepEqual([...model.checked], ['move']);
   assert.equal(model.ampel, 'green');
   assert.equal(model.ampelEn, 'yellow');
+  assert.equal(model.ampelFr, null);
   assert.equal(model.carry, null);
 });
 
