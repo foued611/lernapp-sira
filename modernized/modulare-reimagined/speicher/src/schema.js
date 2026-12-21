@@ -43,9 +43,10 @@ const PROFILE_TYPES = {
 
 // Ein Tag des Tagesplans (regeln/src/plan.js): abgehakte Schritte und die gewählte Ampelfarbe. Die Namen stehen hier noch einmal,
 // weil speicher/ nichts aus regeln/ importiert.
-const PLAN_STEPS = ['move', 'mission', 'paint'];
+const PLAN_STEPS = ['move', 'mission', 'english', 'paint'];
+const isAmpel = (value) => value === undefined || value === null || ['green', 'yellow', 'red'].includes(value);
 const isPlanDay = (value) => isPlain(value) && Array.isArray(value.done) && value.done.every((step) => PLAN_STEPS.includes(step))
-  && (value.ampel === null || ['green', 'yellow', 'red'].includes(value.ampel));
+  && value.ampel !== undefined && isAmpel(value.ampel) && isAmpel(value.ampelEn);
 
 const APP_TYPES = {
   xp: isInt,

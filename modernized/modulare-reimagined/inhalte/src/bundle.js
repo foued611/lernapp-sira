@@ -86,7 +86,7 @@ function groupErrors(groups, units) {
   return errors;
 }
 
-const PLAN_STEPS = ['move', 'mission', 'paint', 'ampel'];
+const PLAN_STEPS = ['move', 'mission', 'english', 'paint', 'ampel'];
 const isCalendarDay = (v) => {
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
   const [year, month, day] = v.split('-').map(Number);
@@ -94,9 +94,11 @@ const isCalendarDay = (v) => {
 };
 
 /**
- * Tagesplan (manifest.plan): vier feste Schritte, zu jeder Seite genau ein Tag, Tage in zeitlicher Reihenfolge.
+ * Tagesplan (manifest.plan): fünf feste Schritte, zu jeder Seite genau ein Tag, Tage in zeitlicher Reihenfolge.
  * Ob die verlinkten Seiten anderer Apps existieren, prüft der Test apps/tests/ferienplan.test.js, denn dieses Paket kennt nur sich selbst.
  */
+const linkOk = (l) => isObj(l) && isId(l.app) && isId(l.unit) && isText(l.label);
+
 function planErrors(plan, unitIds) {
   if (!isObj(plan)) return ['manifest.plan muss ein Objekt sein'];
   const errors = [];
@@ -107,6 +109,7 @@ function planErrors(plan, unitIds) {
     if (!isObj(s) || !isText(s.title) || !isText(s.short) || !Number.isInteger(s.minutes) || s.minutes < 1) errors.push(`plan.steps[${i}]: title, short und minutes fehlen oder sind ungültig`);
   });
   if (!isObj(plan.ampel) || !['question', 'green', 'yellow', 'red'].every((k) => isText(plan.ampel[k]))) errors.push('plan.ampel: question, green, yellow und red fehlen');
+  if (!isObj(plan.help) || !['yellow', 'red', 'carry'].every((k) => isText(plan.help[k]))) errors.push('plan.help: yellow, red und carry fehlen');
   if (!isObj(plan.reward) || !isText(plan.reward.title) || !isText(plan.reward.text)) errors.push('plan.reward: title und text fehlen');
   if (!Array.isArray(plan.days) || !plan.days.length) return [...errors, 'plan.days fehlt'];
   const days = plan.days.filter(isObj);
@@ -119,8 +122,14 @@ function planErrors(plan, unitIds) {
     if (!isCalendarDay(d.date)) errors.push(`plan.days ${name}: date ist kein Kalendertag (JJJJ-MM-TT)`);
     if (i > 0 && isCalendarDay(d.date) && isCalendarDay(days[i - 1].date) && d.date <= days[i - 1].date) errors.push(`plan.days ${name}: Tage müssen aufsteigend nach Datum stehen`);
     if (!isText(d.move) || !isText(d.paint)) errors.push(`plan.days ${name}: move und paint fehlen`);
-    if (!isObj(d.mission) || !isText(d.mission.text) || !Array.isArray(d.mission.links)) errors.push(`plan.days ${name}: mission mit text und links fehlt`);
-    else d.mission.links.forEach((l, j) => { if (!isObj(l) || !isId(l.app) || !isId(l.unit) || !isText(l.label)) errors.push(`plan.days ${name}: links[${j}] braucht app, unit und label`); });
+    for (const block of ['mission', 'english']) {
+      const b = d[block];
+      if (!isObj(b) || !isText(b.text) || !Array.isArray(b.links)) errors.push(`plan.days ${name}: ${block} mit text und links fehlt`);
+      else b.links.forEach((l, j) => { if (!linkOk(l)) errors.push(`plan.days ${name}: ${block}.links[${j}] braucht app, unit und label`); });
+      const help = isObj(d.help) ? d.help[block] : undefined;
+      if (!isObj(help) || !isText(help.tip) || !isText(help.parents) || !Array.isArray(help.links)) errors.push(`plan.days ${name}: help.${block} braucht tip, parents und links`);
+      else help.links.forEach((l, j) => { if (!linkOk(l)) errors.push(`plan.days ${name}: help.${block}.links[${j}] braucht app, unit und label`); });
+    }
   });
   return errors;
 }

@@ -1,4 +1,4 @@
-/* Ferienplan (seiten/ferienplan.js): Tage zum Aufklappen, vier Schritte zum Abhaken. Nur Tokens, keine festen Farben.
+/* Ferienplan (seiten/ferienplan.js): Tage zum Aufklappen, fünf Schritte: vier zum Abhaken und die Ampeln. Nur Tokens, keine festen Farben.
    Wichtige Information steht immer auch als Text, nie nur in einer Farbe (AGENTS.md, Design). */
 .ferienplan .plan-hero .row1{align-items:center}
 .ferienplan .plan-hero .heldin{flex:none;height:auto}
@@ -48,3 +48,15 @@
 
 .plan-reward{margin-top:18px;background:var(--ok-bg);border-color:var(--ok)}
 .plan-reward h2{margin-top:0}
+
+/* Zwei Ampeln und die Hilfe dazu: Gelb = Erklärung, Rot = Eltern-Karte. Immer mit Überschrift, nie nur Farbe. */
+.plan-step .ampel-row{margin:8px 0 2px}
+.plan-step .ampel-label{margin:0 0 4px;overflow-wrap:anywhere;color:var(--text)}
+.plan-step .ampel-label b{color:var(--ink)}
+.plan-help{margin:10px 0 6px;padding:10px 12px;border:2px solid var(--star);border-radius:12px;background:var(--marker);color:var(--text);overflow-wrap:anywhere}
+.plan-help.parents{border-color:var(--pen);background:var(--pen-bg)}
+.plan-help p{margin:0 0 6px}
+.plan-help .plan-help-head{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.plan-help .plan-help-head svg.ic{width:18px;height:18px;flex:none}
+.plan-help .plan-links{margin:4px 0 0}
+.plan-step>.plan-help{margin-left:0}

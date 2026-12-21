@@ -17,6 +17,47 @@ test('FERIENPLAN: Jede Hauptmission verweist auf eine Seite, die in der Ziel-App
   }
 });
 
+test('FERIENPLAN: Englisch-Arbeit und Hilfe verweisen nur auf Seiten, die es wirklich gibt', () => {
+  for (const day of manifest.plan.days) {
+    assert.ok(day.english.links.length >= 1, `${day.unit}: Englisch ohne Link`);
+    const links = [...day.english.links, ...day.help.mission.links, ...day.help.english.links];
+    for (const { app, unit } of links) {
+      const ids = paketVon(app).manifest.units.map((u) => u.id);
+      assert.ok(ids.includes(unit), `${day.unit}: ${app}/${unit} gibt es nicht`);
+    }
+    for (const block of ['mission', 'english']) {
+      assert.ok(day.help[block].links.length >= 1, `${day.unit}: ${block} hat keine Lektion in der Hilfe`);
+      assert.ok(day.help[block].tip.length > 40, `${day.unit}: ${block} hat keine Erklärung`);
+      assert.ok(day.help[block].parents.length > 40, `${day.unit}: ${block} hat keine Eltern-Karte`);
+    }
+  }
+});
+
+test('FERIENPLAN: Ein Tag dauert höchstens 45 Minuten, und die Minuten im Englisch-Text ergeben genau den Block', () => {
+  const steps = manifest.plan.steps;
+  assert.deepEqual(steps.map((s) => s.id), ['move', 'mission', 'english', 'paint', 'ampel']);
+  assert.equal(steps.reduce((sum, s) => sum + s.minutes, 0), 45);
+  const englisch = steps.find((s) => s.id === 'english').minutes;
+  for (const day of manifest.plan.days) {
+    const minuten = [...day.english.text.matchAll(/ca\. (\d+) Min/g)].map((m) => Number(m[1]));
+    assert.ok(minuten.length >= 2, `${day.unit}: Englisch ohne Minutenangaben`);
+    assert.equal(minuten.reduce((a, b) => a + b, 0), englisch, `${day.unit}: Minuten ergeben nicht ${englisch}`);
+  }
+});
+
+test('FERIENPLAN: Die Englisch-Arbeit baut auf: Grammatik vor Lückentext vor E-Mail, alle Vokabelseiten kommen vor', () => {
+  const days = manifest.plan.days;
+  const erster = (app, unit) => days.findIndex((d) => d.english.links.some((l) => l.app === app && l.unit === unit));
+  assert.ok(erster('englisch', 'simple-past') < erster('englisch', 'present-perfect'));
+  assert.ok(erster('englisch', 'present-perfect') < erster('englisch', 'past-or-perfect'));
+  assert.ok(erster('englisch-unit-1', 'luecke-1') < erster('englisch-unit-1', 'luecke-2'));
+  assert.ok(erster('englisch-unit-1', 'mail-aufbau') <= erster('englisch-unit-1', 'mail-london'));
+  assert.ok(erster('englisch-unit-1', 'luecke-2') < days.findIndex((d) => /Schreibe auf Papier/.test(d.english.text)));
+  for (const unit of ['vok-1', 'vok-2', 'vok-3', 'vok-4', 'vok-5', 'vok-kompass']) assert.ok(erster('englisch-unit-1', unit) >= 0, `${unit} kommt im Plan nicht vor`);
+  // Die E-Mail wird vor dem Vokabeltest (Mo 11.1.) fertig und von den Eltern gelesen.
+  assert.match(days.find((d) => d.date === '2027-01-07').english.text, /Eltern-Blick/);
+});
+
 test('FERIENPLAN: Zwölf Tage, aufsteigende Daten, keine freien Tage, Wochentag im Titel stimmt', () => {
   const days = manifest.plan.days;
   assert.equal(days.length, 12);

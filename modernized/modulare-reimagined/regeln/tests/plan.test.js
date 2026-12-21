@@ -1,9 +1,11 @@
 // Tests für den Tagesplan: Abhaken, Ampel, Tag geschafft, Sterne und der nächste offene Tag.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { allDaysDone, applyPlan, dateState, doneDays, doneStepsOf, isPlanDayDone, nextPlanDay, setAmpel, toggleStep } from '../src/plan.js';
+import { allDaysDone, ampelOf, applyPlan, carryOver, dateState, doneDays, doneStepsOf, helpLevel, isPlanDayDone, nextPlanDay, setAmpel, toggleStep } from '../src/plan.js';
 
-const komplett = (plan, id) => setAmpel(['move', 'mission', 'paint'].reduce((p, step) => toggleStep(p, id, step), plan), id, 'green');
+const SCHRITTE = ['move', 'mission', 'english', 'paint'];
+const ampeln = (plan, id, mission = 'green', english = 'green') => setAmpel(setAmpel(plan, id, 'mission', mission), id, 'english', english);
+const komplett = (plan, id) => ampeln(SCHRITTE.reduce((p, step) => toggleStep(p, id, step), plan), id);
 
 test('PLAN: ein Schritt wird an- und wieder abgehakt, der alte Plan bleibt unverändert', () => {
   const leer = {};
@@ -19,24 +21,58 @@ test('PLAN: die Schritte stehen immer in der Reihenfolge des Tagesablaufs', () =
   assert.deepEqual(plan['tag-01'].done, ['move', 'paint']);
 });
 
-test('PLAN: ein Tag ist erst mit drei Schritten und einer Ampelfarbe geschafft', () => {
-  let plan = ['move', 'mission', 'paint'].reduce((p, step) => toggleStep(p, 'tag-01', step), {});
+test('PLAN: ein Tag ist erst mit vier Schritten und beiden Ampeln geschafft', () => {
+  let plan = SCHRITTE.reduce((p, step) => toggleStep(p, 'tag-01', step), {});
   assert.equal(isPlanDayDone(plan, 'tag-01'), false);
-  plan = setAmpel(plan, 'tag-01', 'yellow');
-  assert.equal(isPlanDayDone(plan, 'tag-01'), true);
-  assert.equal(isPlanDayDone(setAmpel(plan, 'tag-01', null), 'tag-01'), false);
+  plan = setAmpel(plan, 'tag-01', 'mission', 'yellow');
+  assert.equal(isPlanDayDone(plan, 'tag-01'), false, 'eine Ampel reicht nicht');
+  plan = setAmpel(plan, 'tag-01', 'english', 'red');
+  assert.equal(isPlanDayDone(plan, 'tag-01'), true, 'Gelb und Rot sind erlaubt');
+  assert.equal(isPlanDayDone(setAmpel(plan, 'tag-01', 'english', null), 'tag-01'), false);
+  assert.equal(isPlanDayDone(toggleStep(plan, 'tag-01', 'english'), 'tag-01'), false, 'ohne den Englisch-Schritt nicht');
 });
 
-test('PLAN: die Ampel zählt als vierter erledigter Schritt, sobald eine Farbe gewählt ist', () => {
-  const plan = setAmpel(toggleStep({}, 'tag-01', 'mission'), 'tag-01', 'red');
+test('PLAN: die Ampel zählt als erledigter Schritt, sobald beide Farben gewählt sind', () => {
+  let plan = setAmpel(toggleStep({}, 'tag-01', 'mission'), 'tag-01', 'mission', 'red');
+  assert.deepEqual(doneStepsOf(plan, 'tag-01'), ['mission']);
+  plan = setAmpel(plan, 'tag-01', 'english', 'green');
   assert.deepEqual(doneStepsOf(plan, 'tag-01'), ['mission', 'ampel']);
   assert.deepEqual(doneStepsOf({}, 'tag-01'), []);
+  assert.equal(ampelOf(plan, 'tag-01', 'mission'), 'red');
+  assert.equal(ampelOf(plan, 'tag-01', 'english'), 'green');
+  assert.equal(ampelOf({}, 'tag-01', 'english'), null);
+});
+
+test('PLAN: ein alter Stand mit nur einer Ampel (ampel) bleibt lesbar, der Tag zählt aber noch nicht als geschafft', () => {
+  const alt = { 'tag-01': { done: ['move', 'mission', 'paint'], ampel: 'green' } };
+  assert.equal(ampelOf(alt, 'tag-01', 'mission'), 'green');
+  assert.equal(ampelOf(alt, 'tag-01', 'english'), null);
+  assert.equal(isPlanDayDone(alt, 'tag-01'), false);
+});
+
+test('PLAN: Gelb gibt eine Erklärung, Rot die Eltern-Karte, Grün und keine Wahl keine Hilfe', () => {
+  assert.equal(helpLevel('yellow'), 'explain');
+  assert.equal(helpLevel('red'), 'parents');
+  assert.equal(helpLevel('green'), null);
+  assert.equal(helpLevel(null), null);
+});
+
+test('PLAN: die Erklärung von gestern kommt nur, wenn die Englisch-Ampel des Vortags nicht grün war', () => {
+  const days = [{ unit: 'tag-01' }, { unit: 'tag-02' }, { unit: 'tag-03' }];
+  assert.equal(carryOver({}, days, 'tag-01'), null, 'der erste Tag hat keinen Vortag');
+  assert.equal(carryOver({}, days, 'tag-02'), null, 'ohne Wahl keine Erklärung');
+  assert.deepEqual(carryOver(ampeln({}, 'tag-01', 'green', 'yellow'), days, 'tag-02'), { color: 'yellow', from: 'tag-01' });
+  assert.deepEqual(carryOver(ampeln({}, 'tag-02', 'green', 'red'), days, 'tag-03'), { color: 'red', from: 'tag-02' });
+  assert.equal(carryOver(ampeln({}, 'tag-01', 'red', 'green'), days, 'tag-02'), null, 'nur die Englisch-Ampel zählt');
+  assert.equal(carryOver(ampeln({}, 'tag-01', 'green', 'yellow'), days, 'tag-unbekannt'), null);
 });
 
 test('PLAN: unbekannte Schritte und Farben werden abgelehnt', () => {
   assert.throws(() => toggleStep({}, 'tag-01', 'ampel'), RangeError);
   assert.throws(() => toggleStep({}, 'tag-01', 'constructor'), RangeError);
-  assert.throws(() => setAmpel({}, 'tag-01', 'blau'), RangeError);
+  assert.throws(() => setAmpel({}, 'tag-01', 'mission', 'blau'), RangeError);
+  assert.throws(() => setAmpel({}, 'tag-01', 'paint', 'green'), RangeError);
+  assert.throws(() => setAmpel({}, 'tag-01', '__proto__', 'green'), RangeError);
 });
 
 test('PLAN: geschaffte Tage bekommen Sterne, ein wieder geöffneter Tag verliert sie', () => {
@@ -45,7 +81,7 @@ test('PLAN: geschaffte Tage bekommen Sterne, ein wieder geöffneter Tag verliert
   applyPlan(app, komplett({}, 'tag-01'), ids, 'ferien-fertig');
   assert.deepEqual(app.stars, { fremd: 2, 'tag-01': 3 });
   assert.deepEqual(app.badges, {});
-  applyPlan(app, setAmpel(komplett({}, 'tag-01'), 'tag-01', null), ids, 'ferien-fertig');
+  applyPlan(app, setAmpel(komplett({}, 'tag-01'), 'tag-01', 'english', null), ids, 'ferien-fertig');
   assert.deepEqual(app.stars, { fremd: 2 });
 });
 

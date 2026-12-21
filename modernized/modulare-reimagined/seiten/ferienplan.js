@@ -1,7 +1,7 @@
-// Ansicht eines Tagesplans (Ferienplan): zwölf Tage mit Datum, je Tag vier Schritte zum Abhaken. Die Entscheidungen
+// Ansicht eines Tagesplans (Ferienplan): zwölf Tage mit Datum, je Tag fünf Schritte: vier zum Abhaken und die Ampeln. Die Entscheidungen
 // (Tag geschafft, nächster Tag, Sterne) stehen in regeln/src/plan.js, hier wird nur gezeichnet und gespeichert.
 import { createElement, useEffect, useReducer, useState } from 'react';
-import { AMPEL_COLORS, allDaysDone, applyPlan, dateState, doneDays, isPlanDayDone, nextPlanDay, setAmpel, toggleStep } from '../regeln/index.js';
+import { AMPEL_COLORS, allDaysDone, applyPlan, carryOver, dateState, doneDays, helpLevel, isPlanDayDone, nextPlanDay, setAmpel, toggleStep } from '../regeln/index.js';
 import { Heldin } from '../komponenten/heldin.js';
 import { Icon } from '../komponenten/icons.js';
 import { ProgressBar } from '../komponenten/ui.js';
@@ -21,6 +21,13 @@ export function dayLabel(done, state) {
   return state === 'past' ? 'Noch offen' : 'Kommt noch';
 }
 
+// Die Erklärung von gestern, wenn die Englisch-Ampel des Vortags nicht grün war. Sonst null.
+function carryHelp(state, plan, unitId) {
+  const carry = carryOver(state, plan.days, unitId);
+  const from = carry && plan.days.find((day) => day.unit === carry.from);
+  return from ? { ...carry, help: from.help.english } : null;
+}
+
 /** Ein Tag als Daten für die Ansicht. Rein, damit er ohne Browser prüfbar ist. */
 export function dayModel({ unit, entry, plan, steps, today, state }) {
   const done = isPlanDayDone(state, unit.id);
@@ -32,7 +39,9 @@ export function dayModel({ unit, entry, plan, steps, today, state }) {
     label: dayLabel(done, dateState(entry.date, today)),
     isToday: dateState(entry.date, today) === 'today',
     checked: new Set(saved.done),
-    ampel: saved.ampel,
+    ampel: saved.ampel ?? null,
+    ampelEn: saved.ampelEn ?? null,
+    carry: carryHelp(state, plan, unit.id),
     steps,
     plan
   };
@@ -55,27 +64,49 @@ function CheckStep({ step, text, checked, onToggle, children }) {
   );
 }
 
-// Die Ampel: eine Farbe wählen. Der Text nennt die Bedeutung, das Symbol ist zusätzlich, die Farbe nie allein.
-function AmpelStep({ step, ampel, value, onChoose }) {
+// Eine Reihe der Ampel: Titel des Blocks und drei Farben. Der Text nennt die Bedeutung, das Symbol ist zusätzlich, die Farbe nie allein.
+function AmpelRow({ block, label, ampel, value, onChoose }) {
   return h(
-    'li',
-    { className: `plan-step${value ? ' done' : ''}`, 'data-step': step.id },
+    'div',
+    { className: 'ampel-row', 'data-block': block },
+    h('p', { className: 'ampel-label' }, h('b', null, label), h('span', null, ` · ${ampel.question}`)),
     h(
       'div',
-      { className: 'plan-text' },
-      h('b', null, step.title, h('small', null, ` · ca. ${step.minutes} Min`)),
-      h('span', null, ampel.question)
-    ),
-    h(
-      'div',
-      { className: 'chips', role: 'group', 'aria-label': ampel.question },
+      { className: 'chips', role: 'group', 'aria-label': `${label}: ${ampel.question}` },
       ...AMPEL_COLORS.map((color) => h(
         'button',
-        { key: color, type: 'button', className: `chip ampel ${color}`, 'data-ampel': color, 'aria-pressed': value === color, onClick: () => onChoose(value === color ? null : color) },
+        { key: color, type: 'button', className: `chip ampel ${color}`, 'data-ampel': color, 'aria-pressed': value === color, onClick: () => onChoose(block, value === color ? null : color) },
         h(Icon, { name: AMPEL_ICON[color] }),
         ampel[color]
       ))
     )
+  );
+}
+
+// Die Hilfe zu einem Block. Gelb: Erklärung und Lektion. Rot: dazu die Eltern-Karte mit Fragen, woran es liegt.
+function HelpBox({ block, level, help, texts, title }) {
+  const parents = level === 'parents';
+  return h(
+    'div',
+    { className: `plan-help ${parents ? 'parents' : 'explain'}`, 'data-help': `${block}-${level}`, role: 'status' },
+    h('p', { className: 'plan-help-head' }, h(Icon, { name: parents ? 'flame' : 'star' }), h('b', null, parents ? `Eltern-Karte: ${title}` : `Erklärung: ${title}`)),
+    h('p', null, parents ? texts.red : texts.yellow),
+    h('p', { className: 'plan-help-tip' }, h('b', null, 'Kurz erklärt: '), help.tip),
+    parents ? h('p', { className: 'plan-help-parents' }, h('b', null, 'Für die Eltern: '), help.parents) : null,
+    h(MissionLinks, { links: help.links })
+  );
+}
+
+// Die Ampel-Schritt: je eine Ampel für die Hauptmission und für Englisch, darunter die Hilfe, die zur gewählten Farbe passt.
+function AmpelStep({ step, ampel, texts, entry, mission, english, onChoose }) {
+  const done = AMPEL_COLORS.includes(mission) && AMPEL_COLORS.includes(english);
+  const blocks = [['mission', 'Hauptmission', mission], ['english', 'Englisch-Arbeit', english]];
+  return h(
+    'li',
+    { className: `plan-step${done ? ' done' : ''}`, 'data-step': step.id },
+    h('div', { className: 'plan-text' }, h('b', null, step.title, h('small', null, ` · ca. ${step.minutes} Min`)), h('span', null, 'Wähle für beide Teile des Tages eine Farbe.')),
+    ...blocks.map(([block, label, value]) => h(AmpelRow, { key: block, block, label, ampel, value, onChoose })),
+    ...blocks.filter(([, , value]) => helpLevel(value)).map(([block, label, value]) => h(HelpBox, { key: `help-${block}`, block, level: helpLevel(value), help: entry.help[block], texts, title: label }))
   );
 }
 
@@ -86,7 +117,7 @@ function MissionLinks({ links }) {
 
 // Ein Tag als aufklappbare Karte. Der nächste offene Tag und ein Tag aus der Adresse sind aufgeklappt.
 function Tag({ model, open, onToggle, onChoose }) {
-  const { unit, entry, done, label, isToday, checked, ampel, steps, plan } = model;
+  const { unit, entry, done, label, isToday, checked, ampel, ampelEn, carry, steps, plan } = model;
   const stepOf = (id) => steps.find((s) => s.id === id);
   return h(
     'details',
@@ -100,8 +131,11 @@ function Tag({ model, open, onToggle, onChoose }) {
     h('ol', { className: 'plan-steps' },
       h(CheckStep, { step: stepOf('move'), text: entry.move, checked: checked.has('move'), onToggle: () => onToggle(unit.id, 'move') }),
       h(CheckStep, { step: stepOf('mission'), text: entry.mission.text, checked: checked.has('mission'), onToggle: () => onToggle(unit.id, 'mission') }, h(MissionLinks, { links: entry.mission.links })),
+      h(CheckStep, { step: stepOf('english'), text: entry.english.text, checked: checked.has('english'), onToggle: () => onToggle(unit.id, 'english') },
+        carry ? h(HelpBox, { block: 'carry', level: 'explain', help: carry.help, texts: { yellow: plan.help.carry }, title: 'von gestern' }) : null,
+        h(MissionLinks, { links: entry.english.links })),
       h(CheckStep, { step: stepOf('paint'), text: entry.paint, checked: checked.has('paint'), onToggle: () => onToggle(unit.id, 'paint') }),
-      h(AmpelStep, { step: stepOf('ampel'), ampel: plan.ampel, value: ampel, onChoose: (color) => onChoose(unit.id, color) }))
+      h(AmpelStep, { step: stepOf('ampel'), ampel: plan.ampel, texts: plan.help, entry, mission: ampel, english: ampelEn, onChoose: (block, color) => onChoose(unit.id, block, color) }))
   );
 }
 
@@ -140,7 +174,7 @@ export function Ferienplan({ app, day, storage, startUnit = null }) {
     setNote(saved.ok ? null : saved.error || 'Das konnte nicht gespeichert werden.');
   }
   const onToggle = (unitId, step) => save(toggleStep(state, unitId, step));
-  const onChoose = (unitId, color) => save(setAmpel(state, unitId, color));
+  const onChoose = (unitId, block, color) => save(setAmpel(state, unitId, block, color));
 
   const message = note || (storage.status === 'memory' ? storage.message : null);
   return h(

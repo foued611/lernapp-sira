@@ -8,11 +8,11 @@
       7
     ],
     "subject": "Ferienplan",
-    "desc": "Zwölf kurze Lerntage in den Weihnachtsferien: Französisch, Mathe und Englisch mit Bewegung, Mal-Moment und Ampel zum Abhaken.",
+    "desc": "Zwölf Lerntage in den Weihnachtsferien mit höchstens 45 Minuten: Französisch, Mathe und Englisch-Arbeit mit Ampel, Erklärung und Eltern-Karte.",
     "order": 13
   },
   "greeting": "Los geht die Reise",
-  "intro": "Zwölf Tage, jeden Tag ungefähr eine halbe Stunde. Du hakst die vier Schritte eines Tages ab, dann ist der Tag geschafft. Verpasste Tage holst du einfach später nach.",
+  "intro": "Zwölf Tage, jeden Tag höchstens 45 Minuten. Du hakst die fünf Schritte eines Tages ab, dann ist der Tag geschafft. Verpasste Tage holst du einfach später nach.",
   "groups": [
     {
       "id": "frankreich-express",
@@ -174,7 +174,7 @@
     }
   ],
   "plan": {
-    "intro": "Jeder Lerntag hat vier Schritte. Hake sie ab, sobald du sie gemacht hast. Nach 30 Minuten Lernen kommt eine Pause von 15 Minuten.",
+    "intro": "Jeder Lerntag hat fünf Schritte und dauert höchstens 45 Minuten. Mach zwischen der Hauptmission und der Englisch-Arbeit eine kurze Pause. Ganz unten wählst du zwei Ampeln: eine für die Hauptmission und eine für Englisch. Bei Gelb bekommst du eine Erklärung, bei Rot schaut ihr zusammen mit Mama oder Papa, woran es liegt.",
     "heroine": "Deine Heldin",
     "steps": [
       {
@@ -190,6 +190,12 @@
         "short": "Hauptmission geschafft"
       },
       {
+        "id": "english",
+        "title": "Englisch-Arbeit",
+        "minutes": 20,
+        "short": "Englisch geschafft"
+      },
+      {
         "id": "paint",
         "title": "Mal-Moment",
         "minutes": 5,
@@ -198,12 +204,12 @@
       {
         "id": "ampel",
         "title": "Ampel",
-        "minutes": 1,
-        "short": "Ampel gewählt"
+        "minutes": 2,
+        "short": "Ampeln gewählt"
       }
     ],
     "ampel": {
-      "question": "Wie sicher fühlst du dich beim heutigen Thema?",
+      "question": "Wie sicher fühlst du dich?",
       "green": "Grün: Das sitzt",
       "yellow": "Gelb: Fast",
       "red": "Rot: Das üben wir noch einmal"
@@ -223,7 +229,46 @@
             }
           ]
         },
-        "paint": "Male drei bunte Karteikarten: le ballon, la maison, les chaussures. Zeichne zu jedem Wort ein kleines Bild und male le, la und les in drei verschiedenen Farben."
+        "paint": "Male drei bunte Karteikarten: le ballon, la maison, les chaussures. Zeichne zu jedem Wort ein kleines Bild und male le, la und les in drei verschiedenen Farben.",
+        "english": {
+          "text": "Vokabeln: Öffne die Seite vok-1 und spiele eine Runde (ca. 6 Min). Simple Past: Lies die Lektion (ca. 5 Min) und spiele eine Runde (ca. 9 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-1",
+              "label": "Vokabeln: Wörter von S. 173"
+            },
+            {
+              "app": "englisch",
+              "unit": "simple-past",
+              "label": "Simple Past öffnen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Vor einem männlichen Wort steht le, vor einem weiblichen la, vor der Mehrzahl les. Lerne jedes Wort zusammen mit seinem Artikel.",
+            "links": [
+              {
+                "app": "decouvertes-1",
+                "unit": "g-artikel",
+                "label": "Lektion noch einmal lesen: Artikel"
+              }
+            ],
+            "parents": "Fragt Sira: Wie heißt „der Ball“, „die Schule“ und „die Schuhe“ auf Französisch? Kennt sie die Artikel, aber nicht das Geschlecht der Wörter? Dann schreibt ihr neue Wörter immer mit Artikel auf Karteikarten."
+          },
+          "english": {
+            "tip": "Der Simple Past erzählt von etwas, das vorbei ist und eine feste Zeit hat: yesterday, last week, two years ago. Regelmäßige Verben bekommen -ed: play, played. Unregelmäßige haben eine eigene 2. Form: go, went.",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "simple-past",
+                "label": "Lektion Simple Past lesen"
+              }
+            ],
+            "parents": "Fragt Sira: Wie heißt „Ich habe gestern Fußball gespielt“? Klappt -ed, aber nicht go, went? Dann liegt es an den unregelmäßigen Verben: nehmt die Liste im Buch. Fehlen ihr Wörter, liegt es am Wortschatz: nehmt die Seite vok-1 noch einmal."
+          }
+        }
       },
       {
         "unit": "tag-02",
@@ -239,7 +284,46 @@
             }
           ]
         },
-        "paint": "Male ein Fußballfeld und beschrifte es mit französischen Sätzen, zum Beispiel Il y a un ballon. Schreibe jeden Satz auf eine eigene Karteikarte."
+        "paint": "Male ein Fußballfeld und beschrifte es mit französischen Sätzen, zum Beispiel Il y a un ballon. Schreibe jeden Satz auf eine eigene Karteikarte.",
+        "english": {
+          "text": "Vokabeln: Seite vok-2, eine Runde (ca. 6 Min). Simple Past: noch eine Runde, diesmal ohne in die Lektion zu schauen (ca. 8 Min). Dann sage drei Sätze mit yesterday über deinen Tag (ca. 6 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-2",
+              "label": "Vokabeln: Wörter von S. 173 bis 174"
+            },
+            {
+              "app": "englisch",
+              "unit": "simple-past",
+              "label": "Simple Past noch einmal"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Il y a heißt es gibt, c’est heißt das ist und voilà heißt da ist. Il y a bleibt bei Einzahl und Mehrzahl gleich.",
+            "links": [
+              {
+                "app": "decouvertes-1",
+                "unit": "g-ilya",
+                "label": "Lektion noch einmal lesen: Es gibt, das ist, da ist"
+              }
+            ],
+            "parents": "Fragt: Wie sagst du „Es gibt zwei Bälle“ und „Das ist ein Ball“? Verwechselt sie il y a und c’est? Dann schreibt sie zu jedem zwei eigene Beispiele auf."
+          },
+          "english": {
+            "tip": "Unregelmäßige Verben bilden die 2. Form nicht mit -ed: go, went · see, saw · take, took. Lerne sie wie Vokabeln, immer mit einem Beispielsatz.",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "simple-past",
+                "label": "Lektion Simple Past noch einmal lesen"
+              }
+            ],
+            "parents": "Lasst Sira die fünf Verben des Tages ohne Buch aufsagen: Grundform, 2. Form, 3. Form. Welche kommen falsch? Genau diese kommen auf Karteikarten. Verwechselt sie 2. und 3. Form? Das ist normal, die 3. Form braucht sie erst morgen im Present Perfect."
+          }
+        }
       },
       {
         "unit": "tag-03",
@@ -255,7 +339,46 @@
             }
           ]
         },
-        "paint": "Male zwei Bilder nebeneinander: Je joue au foot und Je ne joue pas au foot. Zeichne das Verb in einer Farbe und das ne und pas in einer anderen."
+        "paint": "Male zwei Bilder nebeneinander: Je joue au foot und Je ne joue pas au foot. Zeichne das Verb in einer Farbe und das ne und pas in einer anderen.",
+        "english": {
+          "text": "Vokabeln: Seite vok-3, eine Runde (ca. 6 Min). Present Perfect: Lies die Lektion (ca. 5 Min) und spiele eine Runde (ca. 9 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-3",
+              "label": "Vokabeln: Wörter von S. 174 oben"
+            },
+            {
+              "app": "englisch",
+              "unit": "present-perfect",
+              "label": "Present Perfect öffnen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Die Verneinung steht um das Verb herum: je ne joue pas. Vor einem Vokal wird ne zu n’: je n’aime pas.",
+            "links": [
+              {
+                "app": "decouvertes-1",
+                "unit": "g-verneinung",
+                "label": "Lektion noch einmal lesen: Verneinung"
+              }
+            ],
+            "parents": "Lasst Sira „Ich spiele nicht Fußball“ und „Ich mag das nicht“ sagen. Fehlt ne oder pas? Setzt sie die Wörter um das richtige Verb? Zeigt ihr den Rahmen aus der Lektion."
+          },
+          "english": {
+            "tip": "Present Perfect: have oder has plus die 3. Form: I have seen, he has gone. Es sagt etwas über jetzt und hat keine feste Zeitangabe.",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "present-perfect",
+                "label": "Lektion Present Perfect lesen"
+              }
+            ],
+            "parents": "Fragt: Was ist der Unterschied zwischen „I went to London“ und „I have been to London“? Sagt sie have und has richtig zu I, you, he und she? Fehlt die 3. Form (been, gone, seen)? Dann übt zuerst die 3. Formen."
+          }
+        }
       },
       {
         "unit": "tag-04",
@@ -271,7 +394,46 @@
             }
           ]
         },
-        "paint": "Male eine Sprechblase mit Est-ce que tu joues au foot ? und eine mit der Antwort. Zeichne eine Karteikarte mit den Fragewörtern aus der Lektion."
+        "paint": "Male eine Sprechblase mit Est-ce que tu joues au foot ? und eine mit der Antwort. Zeichne eine Karteikarte mit den Fragewörtern aus der Lektion.",
+        "english": {
+          "text": "Vokabeln: Seite vok-4, eine Runde (ca. 6 Min). Present Perfect: noch eine Runde mit den Signalwörtern ever, never, just, already, yet (ca. 8 Min). Schreibe drei Sätze mit just und already (ca. 6 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-4",
+              "label": "Vokabeln: Wörter von S. 174, Part B"
+            },
+            {
+              "app": "englisch",
+              "unit": "present-perfect",
+              "label": "Present Perfect noch einmal"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Fragen bildest du mit est-ce que: Est-ce que tu joues au foot ? Oder mit einem Fragewort wie où, quand oder pourquoi.",
+            "links": [
+              {
+                "app": "decouvertes-1",
+                "unit": "g-fragen",
+                "label": "Lektion noch einmal lesen: Fragen stellen"
+              }
+            ],
+            "parents": "Bittet Sira, zwei Fragen zu bilden: „Spielst du Fußball?“ und „Wo wohnst du?“. Gelingt est-ce que, aber nicht das Fragewort? Dann schreibt ihr die Fragewörter auf Karten."
+          },
+          "english": {
+            "tip": "Signalwörter für das Present Perfect sind ever, never, just, already und yet. Already steht in Aussagen, yet meist am Ende von Fragen und Verneinungen: Have you finished yet?",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "present-perfect",
+                "label": "Lektion Present Perfect noch einmal lesen"
+              }
+            ],
+            "parents": "Lest drei Sätze vor und fragt, ob ein Signalwort darin steht. Sira sollte sagen können: „Hier steht just, also Present Perfect.“ Kennt sie die Wörter nicht, schreibt sie jedes mit deutscher Bedeutung auf eine Karte."
+          }
+        }
       },
       {
         "unit": "tag-05",
@@ -287,7 +449,46 @@
             }
           ]
         },
-        "paint": "Male dein Zimmer oder deinen Fußballschrank und beschrifte vier Dinge mit mon, ma oder mes."
+        "paint": "Male dein Zimmer oder deinen Fußballschrank und beschrifte vier Dinge mit mon, ma oder mes.",
+        "english": {
+          "text": "Vokabeln: Seite vok-5 mit during und while, eine Runde (ca. 6 Min). Simple Past oder Present Perfect: Lies die Lektion (ca. 5 Min) und spiele eine Runde (ca. 9 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-5",
+              "label": "Vokabeln: Wörter von S. 175"
+            },
+            {
+              "app": "englisch",
+              "unit": "past-or-perfect",
+              "label": "Simple Past oder Present Perfect öffnen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Mon steht vor männlichen, ma vor weiblichen Wörtern, mes vor der Mehrzahl. Vor einem Vokal steht auch bei weiblichen Wörtern mon: mon amie.",
+            "links": [
+              {
+                "app": "decouvertes-1",
+                "unit": "g-possessiv",
+                "label": "Lektion noch einmal lesen: Besitz"
+              }
+            ],
+            "parents": "Fragt: „mein Ball“, „meine Tasche“, „meine Schuhe“. Richtet sie sich nach dem Wort, das besessen wird? Im Deutschen richtet man sich nach dem Besitzer, das ist der übliche Stolperstein."
+          },
+          "english": {
+            "tip": "Feste Zeit wie yesterday, last week, ago oder die Frage When did you …? bedeutet Simple Past. Ohne Zeitpunkt, mit ever, never, just, already oder yet steht das Present Perfect. Erst das Signalwort suchen, dann die Zeit wählen.",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "past-or-perfect",
+                "label": "Lektion Simple Past oder Present Perfect lesen"
+              }
+            ],
+            "parents": "Gebt Sira drei Sätze ohne Verbform, zum Beispiel „I … my homework yesterday“. Sagt sie laut, welches Signal sie sieht? Oder rät sie nach Gefühl? Dann hilft das Fotoalbum-Bild aus der Lektion: Foto mit Datum ist Simple Past."
+          }
+        }
       },
       {
         "unit": "tag-06",
@@ -303,7 +504,51 @@
             }
           ]
         },
-        "paint": "Male einen Zahlenstrahl in zwei Farben: Plus in Rot, Minus in Blau. Schreibe drei Aufgaben mit Vorzeichen darunter und male den Weg als Pfeile."
+        "paint": "Male einen Zahlenstrahl in zwei Farben: Plus in Rot, Minus in Blau. Schreibe drei Aufgaben mit Vorzeichen darunter und male den Weg als Pfeile.",
+        "english": {
+          "text": "Vokabeln: Seite vok-kompass mit den Himmelsrichtungen (ca. 4 Min). Lückensätze: Lies die Lektion (ca. 4 Min) und spiele zwei Runden (ca. 12 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-kompass",
+              "label": "Vokabeln: Himmelsrichtungen"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "luecke-1",
+              "label": "Lückensätze öffnen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Gleiche Vorzeichen: addieren und das Vorzeichen behalten. Verschiedene Vorzeichen: subtrahieren und das Vorzeichen der größeren Zahl behalten. Minus mal Minus ergibt Plus.",
+            "links": [
+              {
+                "app": "mathe",
+                "unit": "vorzeichen",
+                "label": "Lektion noch einmal lesen: Rechnen mit Vorzeichen"
+              }
+            ],
+            "parents": "Gebt drei Aufgaben: −3 + 5, −4 − 2 und (−2) · (−3). Wo stockt es: Zahlenstrahl, Vorzeichenregel oder Kopfrechnen? Lasst Sira jeden Schritt laut sagen."
+          },
+          "english": {
+            "tip": "Lies den ganzen Satz und suche das Signalwort. Feste Zeit: Simple Past. Ohne Zeitpunkt, mit ever, never, just, already, yet: have oder has plus 3. Form. Nach did steht die Grundform.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "luecke-1",
+                "label": "Lektion Lückensätze lesen"
+              },
+              {
+                "app": "englisch",
+                "unit": "past-or-perfect",
+                "label": "Simple Past oder Present Perfect"
+              }
+            ],
+            "parents": "Sieht Sira zuerst das Signalwort, oder nimmt sie die Form, die gut klingt? Findet sie die 2. und 3. Form unregelmäßiger Verben nicht? Notiert drei Sätze, die falsch waren, und besprecht sie gemeinsam."
+          }
+        }
       },
       {
         "unit": "tag-07",
@@ -319,7 +564,46 @@
             }
           ]
         },
-        "paint": "Male ein Rechteck, das in zwei Teile geteilt ist, und zeige damit 3 · (x + 4) = 3x + 12. Male jeden Teil in einer eigenen Farbe."
+        "paint": "Male ein Rechteck, das in zwei Teile geteilt ist, und zeige damit 3 · (x + 4) = 3x + 12. Male jeden Teil in einer eigenen Farbe.",
+        "english": {
+          "text": "E-Mail-Aufbau: Lies die Lektion (ca. 4 Min) und spiele eine Runde (ca. 6 Min). Attraktionen in London: Lies die Lektion (ca. 5 Min) und suche dir drei Attraktionen aus, über die du schreiben willst (ca. 5 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "mail-aufbau",
+              "label": "E-Mail: Aufbau öffnen"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "mail-london",
+              "label": "E-Mail: Attraktionen öffnen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Gleichartige Terme fasst du zusammen: 3x + 2x = 5x. Beim Ausmultiplizieren multiplizierst du jeden Summanden: 3 · (x + 4) = 3x + 12.",
+            "links": [
+              {
+                "app": "mathe",
+                "unit": "terme",
+                "label": "Lektion noch einmal lesen: Terme vereinfachen"
+              }
+            ],
+            "parents": "Gebt 2x + 3 + 4x und 3 · (x + 2). Vergisst sie den zweiten Summanden beim Ausmultiplizieren? Verwechselt sie x und Zahl? Lasst sie das Rechteck-Bild zeichnen."
+          },
+          "english": {
+            "tip": "Eine E-Mail hat Betreff, Anrede, Einleitung, Hauptteil, Schluss und Gruß. Sie ist freundlich, klar und kurz, und du prüfst sie am Ende auf Fehler.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "mail-aufbau",
+                "label": "Lektion E-Mail-Aufbau lesen"
+              }
+            ],
+            "parents": "Lasst Sira die Teile einer E-Mail aufzählen. Weiß sie, was in welchen Teil gehört? Schaut gemeinsam auf die Infoseite „An Email – Key Features“ im Buch. Fehlt ihr eher der Aufbau oder der Wortschatz (Anrede, Gruß)?"
+          }
+        }
       },
       {
         "unit": "tag-08",
@@ -335,7 +619,56 @@
             }
           ]
         },
-        "paint": "Male eine Waage mit x + 5 = 12. Zeichne auf beiden Seiten 5 weg und schreibe darunter x = 7."
+        "paint": "Male eine Waage mit x + 5 = 12. Zeichne auf beiden Seiten 5 weg und schreibe darunter x = 7.",
+        "english": {
+          "text": "Vokabeln: Wiederholungsrunde auf vok-1 und vok-2 (ca. 7 Min). Lückentext: Lies die Lektion (ca. 4 Min) und spiele eine Runde (ca. 9 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-1",
+              "label": "Vokabeln wiederholen: vok-1"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-2",
+              "label": "Vokabeln wiederholen: vok-2"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "luecke-2",
+              "label": "Lückentext öffnen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Bei einer Gleichung machst du auf beiden Seiten dasselbe: x + 5 = 12, | − 5, x = 7. Schreibe jeden Umformungsschritt hinter einen Strich.",
+            "links": [
+              {
+                "app": "mathe",
+                "unit": "gleichungen",
+                "label": "Lektion noch einmal lesen: Gleichungen lösen"
+              }
+            ],
+            "parents": "Gebt x + 5 = 12 und 3x = 21. Schreibt sie den Umformungsschritt hin (| − 5, | : 3)? Ändert sie nur eine Seite? Macht die Probe: Setzt sie das Ergebnis ein?"
+          },
+          "english": {
+            "tip": "In einem Text hat jeder Satz sein eigenes Signal. Nach einem Satz im Present Perfect kann der nächste im Simple Past stehen. Nach did steht die Grundform.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "luecke-2",
+                "label": "Lektion Lückentext lesen"
+              },
+              {
+                "app": "englisch-unit-1",
+                "unit": "luecke-1",
+                "label": "Lückensätze noch einmal"
+              }
+            ],
+            "parents": "Nehmt die Übung „A message from London“ in deinem Buch (Part A Practice, Aufgabe 4) und löst die ersten drei Lücken gemeinsam. Wo sucht Sira das Signal? Bei Verneinungen: have not oder did not?"
+          }
+        }
       },
       {
         "unit": "tag-09",
@@ -351,7 +684,46 @@
             }
           ]
         },
-        "paint": "Male eine Pizza oder einen Kreis in vier gleiche Stücke und male eines davon aus. Schreibe daneben 25 Prozent von 80 sind 20."
+        "paint": "Male eine Pizza oder einen Kreis in vier gleiche Stücke und male eines davon aus. Schreibe daneben 25 Prozent von 80 sind 20.",
+        "english": {
+          "text": "Attraktionen in London: Spiele eine Runde (ca. 5 Min). Schreibe auf Papier den ersten Teil deiner E-Mail: Betreff, Anrede, Einleitung und die erste Attraktion mit einem ganzen Satz (ca. 15 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "mail-london",
+              "label": "E-Mail: Attraktionen üben"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Prozentwert = Grundwert · Prozentsatz. 25 Prozent von 80 sind ein Viertel von 80, also 20.",
+            "links": [
+              {
+                "app": "mathe",
+                "unit": "prozent",
+                "label": "Lektion noch einmal lesen: Prozentrechnung"
+              }
+            ],
+            "parents": "Fragt: Was sind 10 Prozent von 50, was 25 Prozent von 80? Weiß sie, was Grundwert, Prozentwert und Prozentsatz bedeuten? Wenn nicht: Pizza-Bild und die drei Wörter auf Karten."
+          },
+          "english": {
+            "tip": "Der Betreff ist kurz, zum Beispiel „Hi from London“. Nach der Anrede kommen ein bis zwei Sätze Einleitung. Danach folgt die erste Attraktion mit einem ganzen Satz und einer Einzelheit.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "mail-aufbau",
+                "label": "Lektion E-Mail-Aufbau lesen"
+              },
+              {
+                "app": "englisch-unit-1",
+                "unit": "mail-london",
+                "label": "Lektion Attraktionen lesen"
+              }
+            ],
+            "parents": "Lest den Anfang der E-Mail gemeinsam: Hat sie Betreff, Anrede und Einleitung? Steht bei der ersten Attraktion ein ganzer Satz mit Einzelheit? Nicht gleich korrigieren, erst fragen, was sie sagen wollte."
+          }
+        }
       },
       {
         "unit": "tag-10",
@@ -367,7 +739,41 @@
             }
           ]
         },
-        "paint": "Male zwei Karteikarten mit je einem Beispiel: eine für proportional (mehr Hefte, mehr Euro) und eine für antiproportional (mehr Helfer, weniger Stunden)."
+        "paint": "Male zwei Karteikarten mit je einem Beispiel: eine für proportional (mehr Hefte, mehr Euro) und eine für antiproportional (mehr Helfer, weniger Stunden).",
+        "english": {
+          "text": "Schreibe auf Papier den zweiten Teil: zwei weitere Attraktionen mit je einem Satz, Schluss und Gruß (ca. 12 Min). Dann Selbst-Check mit der Checkliste und Eltern-Blick (ca. 8 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "mail-london",
+              "label": "Attraktionen nachschlagen"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Proportional: doppelt so viel, doppelter Preis. Antiproportional: doppelt so viele Helfer, halbe Zeit. Beim Dreisatz rechnest du erst auf eins und dann auf die gesuchte Menge.",
+            "links": [
+              {
+                "app": "mathe",
+                "unit": "zuordnungen",
+                "label": "Lektion noch einmal lesen: Zuordnungen und Dreisatz"
+              }
+            ],
+            "parents": "Gebt: 3 Hefte kosten 6 Euro, was kosten 5? Und: 2 Helfer brauchen 6 Stunden, wie lange brauchen 3? Erkennt sie, ob mehr auch mehr oder weniger bedeutet?"
+          },
+          "english": {
+            "tip": "Etwa 120 Wörter sind verlangt. Prüfe: Betreff, Anrede, Einleitung, drei Attraktionen, Schluss, Gruß und die richtige Zeitform. Eine feste Zeit steht im Simple Past.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "mail-aufbau",
+                "label": "Lektion E-Mail-Aufbau lesen"
+              }
+            ],
+            "parents": "Bitte die E-Mail durchsehen. Checkliste: Betreff, Anrede, Einleitung, mindestens drei Attraktionen mit je einem Satz, Schluss, Gruß, etwa 120 Wörter, passende Zeitformen. Zählt die Wörter. Markiert drei Fehler, die Sira selbst verbessert, und lasst sie erklären, warum."
+          }
+        }
       },
       {
         "unit": "tag-11",
@@ -383,7 +789,51 @@
             }
           ]
         },
-        "paint": "Male einen kleinen Comic mit drei Bildern: Yesterday I went to the match. I saw a goal. I won the game."
+        "paint": "Male einen kleinen Comic mit drei Bildern: Yesterday I went to the match. I saw a goal. I won the game.",
+        "english": {
+          "text": "Mini-Generalprobe: Lückentext auf luecke-2, eine Runde (ca. 7 Min). Vokabeln auf vok-3 und vok-4, je eine Runde (ca. 10 Min). Notiere, welche Seite am meisten Fehler gebracht hat (ca. 3 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "luecke-2",
+              "label": "Lückentext üben"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-3",
+              "label": "Vokabeln üben: vok-3"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-4",
+              "label": "Vokabeln üben: vok-4"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Der Simple Past erzählt von etwas Abgeschlossenem mit fester Zeit: yesterday, last week. Regelmäßige Verben bekommen -ed, unregelmäßige haben eine eigene 2. Form: go, went.",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "simple-past",
+                "label": "Lektion noch einmal lesen: Simple Past"
+              }
+            ],
+            "parents": "Fragt: Wie sagst du „Ich habe gestern ein Tor geschossen“? Klappt -ed, aber nicht go, went, see, saw? Dann liegt es an den unregelmäßigen Verben: nehmt die Liste im Buch."
+          },
+          "english": {
+            "tip": "Wenn eine Runde nicht klappt, geh zur Lektion der Seite zurück und lies nur den Kasten Regel. Dann spiele die Runde noch einmal.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "luecke-2",
+                "label": "Lektion Lückentext lesen"
+              }
+            ],
+            "parents": "Welche Seite hat heute die meisten Fehler gebracht? Schreibt auf, ob es am Wort (unbekannt), an der Rechtschreibung oder an der Zeitform lag. Das zeigt ihr der Lehrkraft, wenn es bis Mittwoch nicht besser wird."
+          }
+        }
       },
       {
         "unit": "tag-12",
@@ -399,12 +849,56 @@
             }
           ]
         },
-        "paint": "Male dein Verben-Plakat: die zehn Verben, bei denen du am meisten üben musstest, mit je einem Bild. Hänge es über deinen Schreibtisch."
+        "paint": "Male dein Verben-Plakat: die zehn Verben, bei denen du am meisten üben musstest, mit je einem Bild. Hänge es über deinen Schreibtisch.",
+        "english": {
+          "text": "Generalprobe: Spiele je eine Runde auf den zwei Vokabelseiten mit den meisten Fehlern (ca. 8 Min) und eine Runde Lückensätze auf luecke-1 (ca. 5 Min). Hörverstehen: Höre einen Hörtext zu Unit 1, wenn ihr ihn habt (ca. 7 Min).",
+          "links": [
+            {
+              "app": "englisch-unit-1",
+              "unit": "vok-5",
+              "label": "Vokabeln üben: vok-5"
+            },
+            {
+              "app": "englisch-unit-1",
+              "unit": "luecke-1",
+              "label": "Lückensätze üben"
+            }
+          ]
+        },
+        "help": {
+          "mission": {
+            "tip": "Present Perfect: have oder has plus die 3. Form: I have seen, he has gone. Es hat keine feste Zeitangabe und verbindet Vergangenheit und Gegenwart.",
+            "links": [
+              {
+                "app": "englisch",
+                "unit": "present-perfect",
+                "label": "Lektion noch einmal lesen: Present Perfect"
+              }
+            ],
+            "parents": "Fragt: Was ist der Unterschied zwischen „I went to London“ und „I have been to London“? Sagt sie have und has richtig? Kennt sie die 3. Formen wie been, gone, seen?"
+          },
+          "english": {
+            "tip": "Vokabeln, die du nicht sicher kannst, schreibst du je dreimal mit einem Beispielsatz auf. Bei den Zeitformen suchst du zuerst das Signalwort.",
+            "links": [
+              {
+                "app": "englisch-unit-1",
+                "unit": "luecke-1",
+                "label": "Lektion Lückensätze lesen"
+              }
+            ],
+            "parents": "Fragt zehn Vokabeln von S. 173 bis 175 mündlich ab, Deutsch zu Englisch. Mehr als zwei Fehler: Am Sonntag noch einmal die betroffenen Seiten. Hörverstehen lässt sich in der App nicht üben, hört dafür gemeinsam einen Hörtext zu Unit 1."
+          }
+        }
       }
     ],
     "reward": {
       "title": "Alles geschafft",
-      "text": "Du hast alle zwölf Tage durchgearbeitet. Jetzt gibt es den Filmabend, den du dir ausgesucht hast."
+      "text": "Du hast alle zwölf Tage durchgearbeitet. Jetzt gibt es den Filmabend, den du dir ausgesucht hast. Am Montag, 11.1., ist der Vokabeltest, am Mittwoch, 13.1., die Englischarbeit. Du bist vorbereitet."
+    },
+    "help": {
+      "yellow": "Gelb ist in Ordnung. Lies die Erklärung, schau dir die Lektion noch einmal an und spiele eine Runde. Wenn es danach besser geht, bleibt alles gut.",
+      "red": "Rot heißt: Hier ist etwas hängen geblieben, und das ist kein Problem. Zeig diese Karte Mama oder Papa. Ihr schaut gemeinsam, woran es liegt, und ihr müsst das nicht allein lösen. Macht danach mit dem Mal-Moment weiter.",
+      "carry": "Gestern war deine Ampel bei Englisch nicht grün. Fang heute mit der Erklärung von gestern an und spiele danach die Aufgaben von heute."
     }
   }
 }

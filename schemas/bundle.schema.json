@@ -46,22 +46,22 @@
         "plan": {
           "type": "object",
           "description": "Tagesplan statt Fragenrunden (z. B. der Ferienplan). Hat ein Paket plan, braucht es keine Lektionen. Jede Seite ist ein Tag, plan.days ordnet ihr Datum und ihre Aufgaben zu.",
-          "required": ["intro", "steps", "ampel", "days", "reward"],
+          "required": ["intro", "steps", "ampel", "help", "days", "reward"],
           "additionalProperties": false,
           "properties": {
             "intro": { "$ref": "#/$defs/text" },
             "heroine": { "$ref": "#/$defs/text" },
             "steps": {
               "type": "array",
-              "minItems": 4,
-              "maxItems": 4,
-              "description": "Die vier Schritte jedes Tages in dieser Reihenfolge: move, mission, paint, ampel.",
+              "minItems": 5,
+              "maxItems": 5,
+              "description": "Die fünf Schritte jedes Tages in dieser Reihenfolge: move, mission, english, paint, ampel.",
               "items": {
                 "type": "object",
                 "required": ["id", "title", "minutes", "short"],
                 "additionalProperties": false,
                 "properties": {
-                  "id": { "enum": ["move", "mission", "paint", "ampel"] },
+                  "id": { "enum": ["move", "mission", "english", "paint", "ampel"] },
                   "title": { "$ref": "#/$defs/text" },
                   "minutes": { "type": "integer", "minimum": 1 },
                   "short": { "$ref": "#/$defs/text" }
@@ -79,12 +79,23 @@
                 "red": { "$ref": "#/$defs/text" }
               }
             },
+            "help": {
+              "type": "object",
+              "description": "Texte der Hilfe: yellow (Erklärung), red (Eltern-Karte) und carry (Hinweis am Folgetag).",
+              "required": ["yellow", "red", "carry"],
+              "additionalProperties": false,
+              "properties": {
+                "yellow": { "$ref": "#/$defs/text" },
+                "red": { "$ref": "#/$defs/text" },
+                "carry": { "$ref": "#/$defs/text" }
+              }
+            },
             "days": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
-                "required": ["unit", "date", "move", "mission", "paint"],
+                "required": ["unit", "date", "move", "mission", "english", "paint", "help"],
                 "additionalProperties": false,
                 "properties": {
                   "unit": { "$ref": "#/$defs/id" },
@@ -97,9 +108,7 @@
                     "additionalProperties": false,
                     "properties": {
                       "text": { "$ref": "#/$defs/text" },
-                      "links": {
-                        "type": "array",
-                        "items": {
+                      "links": { "type": "array", "items": {
                           "type": "object",
                           "required": ["app", "unit", "label"],
                           "additionalProperties": false,
@@ -108,9 +117,70 @@
                             "unit": { "$ref": "#/$defs/id" },
                             "label": { "$ref": "#/$defs/text" }
                           }
-                        }
-                      }
+                        } }
                     }
+                  },
+                  "english": {
+                    "type": "object",
+                    "required": ["text", "links"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": { "$ref": "#/$defs/text" },
+                      "links": { "type": "array", "items": {
+                          "type": "object",
+                          "required": ["app", "unit", "label"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "app": { "$ref": "#/$defs/id" },
+                            "unit": { "$ref": "#/$defs/id" },
+                            "label": { "$ref": "#/$defs/text" }
+                          }
+                        } }
+                    }
+                  },
+                  "help": {
+                    "type": "object",
+                    "required": ["mission", "english"],
+                    "additionalProperties": false,
+                    "properties": { "mission": {
+                        "type": "object",
+                        "description": "Hilfe zum Block: tip erklärt kurz (Ampel Gelb), links führen zur Lektion, parents sind Fragen für die Eltern (Ampel Rot).",
+                        "required": ["tip", "links", "parents"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "tip": { "$ref": "#/$defs/text" },
+                          "parents": { "$ref": "#/$defs/text" },
+                          "links": { "type": "array", "items": {
+                          "type": "object",
+                          "required": ["app", "unit", "label"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "app": { "$ref": "#/$defs/id" },
+                            "unit": { "$ref": "#/$defs/id" },
+                            "label": { "$ref": "#/$defs/text" }
+                          }
+                        } }
+                        }
+                      }, "english": {
+                        "type": "object",
+                        "description": "Hilfe zum Block: tip erklärt kurz (Ampel Gelb), links führen zur Lektion, parents sind Fragen für die Eltern (Ampel Rot).",
+                        "required": ["tip", "links", "parents"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "tip": { "$ref": "#/$defs/text" },
+                          "parents": { "$ref": "#/$defs/text" },
+                          "links": { "type": "array", "items": {
+                          "type": "object",
+                          "required": ["app", "unit", "label"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "app": { "$ref": "#/$defs/id" },
+                            "unit": { "$ref": "#/$defs/id" },
+                            "label": { "$ref": "#/$defs/text" }
+                          }
+                        } }
+                        }
+                      } }
                   }
                 }
               }
