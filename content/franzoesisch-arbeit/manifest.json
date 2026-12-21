@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "id": "franzoesisch-arbeit",
+  "title": "Französisch-Arbeit überarbeiten",
+  "greeting": "Salut",
+  "intro": "Hier übst du die Aufgaben aus deiner Französischarbeit vom 20. November noch einmal: Zahlen, Aktivitäten mit faire und jouer, Fragen bilden, Fragen zum Text beantworten und den Text „Mes activités“. Erst die Lektion, dann die Übung. Die Seiten bauen aufeinander auf.",
+  "bossTitle": "Contrôle final",
+  "catalog": {
+    "fach": "franzoesisch",
+    "klassen": [
+      7
+    ],
+    "lehrwerk": "Berichtigung der Französischarbeit",
+    "subject": "Französisch",
+    "desc": "Zahlen, faire und jouer, Fragen bilden und Texte schreiben: die falsch gemachten Aufgaben der Französischarbeit noch einmal üben.",
+    "order": 15
+  },
+  "groups": [
+    {
+      "id": "zahlen",
+      "title": "Zahlen · Aufgabe 4"
+    },
+    {
+      "id": "aktivitaeten",
+      "title": "Aktivitäten · Aufgabe 2"
+    },
+    {
+      "id": "fragen",
+      "title": "Fragen bilden · Aufgabe 3"
+    },
+    {
+      "id": "texte",
+      "title": "Lesen und Schreiben · Aufgaben 1b und 5"
+    }
+  ],
+  "units": [
+    {
+      "id": "zahlen-1",
+      "group": "zahlen",
+      "color": "#4DA3FF",
+      "ic": "z1",
+      "title": "Zahlen von 0 bis 59",
+      "de": "Les nombres · Aufgabe 4 der Arbeit",
+      "card": {
+        "name": "Seize und quatorze",
+        "fact": "Seize ist 16 und quatorze ist 14. Quarante ist 40 und hat nichts mit 14 zu tun."
+      }
+    },
+    {
+      "id": "zahlen-2",
+      "group": "zahlen",
+      "color": "#4DA3FF",
+      "ic": "z2",
+      "title": "Zahlen von 60 bis 100",
+      "de": "Soixante, quatre-vingt · Aufgabe 4 der Arbeit",
+      "card": {
+        "name": "Rechnen im Kopf",
+        "fact": "Quatre-vingt-dix ist 4 · 20 + 10, also 90."
+      },
+      "needs": [
+        "zahlen-1"
+      ]
+    },
+    {
+      "id": "faire",
+      "group": "aktivitaeten",
+      "color": "#FF9F43",
+      "ic": "fa",
+      "title": "Aktivitäten mit faire",
+      "de": "Faire du, de la, de l', des · Aufgabe 2",
+      "card": {
+        "name": "Faire du judo",
+        "fact": "Für Sport sagst du faire du judo, nicht „activité à judo“."
+      }
+    },
+    {
+      "id": "jouer",
+      "group": "aktivitaeten",
+      "color": "#FF9F43",
+      "ic": "jo",
+      "title": "Aktivitäten mit jouer",
+      "de": "Jouer au, à la, de la, du · Aufgabe 2",
+      "card": {
+        "name": "Jouer au foot",
+        "fact": "Ballspiele: jouer au foot. Instrumente: jouer de la guitare."
+      },
+      "needs": [
+        "faire"
+      ]
+    },
+    {
+      "id": "fragewoerter",
+      "group": "fragen",
+      "color": "#9B7BFF",
+      "ic": "fw",
+      "title": "Fragen mit Fragewort",
+      "de": "Où, quand, pourquoi, comment · Aufgabe 3",
+      "card": {
+        "name": "Est-ce que",
+        "fact": "Mit est-ce que machst du aus einer Aussage eine Frage."
+      }
+    },
+    {
+      "id": "verben",
+      "group": "fragen",
+      "color": "#9B7BFF",
+      "ic": "ve",
+      "title": "Verben in der Frage",
+      "de": "Aller, faire, prendre, être · Aufgabe 3",
+      "card": {
+        "name": "Die richtige Form",
+        "fact": "Nach nous steht -ons, nach vous steht -ez, fast immer."
+      },
+      "needs": [
+        "fragewoerter"
+      ]
+    },
+    {
+      "id": "lesen",
+      "group": "texte",
+      "color": "#3DD6B0",
+      "ic": "le",
+      "title": "Fragen zum Text beantworten",
+      "de": "Ganze Sätze · Aufgabe 1b",
+      "card": {
+        "name": "Ganze Sätze",
+        "fact": "Erst das Fragewort lesen, dann mit einem ganzen Satz antworten."
+      }
+    },
+    {
+      "id": "schreiben",
+      "group": "texte",
+      "color": "#3DD6B0",
+      "ic": "sc",
+      "title": "Text: Mes activités",
+      "de": "Drei Sätze pro Bild · Aufgabe 5",
+      "card": {
+        "name": "Drei Bilder, neun Sätze",
+        "fact": "Zu jedem Bild: Tag, Ort, Uhrzeit, Aktivität."
+      },
+      "needs": [
+        "faire",
+        "jouer"
+      ]
+    }
+  ],
+  "notes": {
+    "zahlen-1": [
+      [
+        "11 bis 16",
+        "onze, douze, treize, quatorze, quinze, seize"
+      ],
+      [
+        "Zehner",
+        "vingt, trente, quarante, cinquante, soixante"
+      ],
+      [
+        "et un",
+        "21, 31, 41, 51, 61, 71: et un, bei 81 und 91 nicht"
+      ]
+    ],
+    "zahlen-2": [
+      [
+        "70",
+        "soixante-dix (60 + 10)"
+      ],
+      [
+        "80",
+        "quatre-vingts (4 · 20)"
+      ],
+      [
+        "90",
+        "quatre-vingt-dix (4 · 20 + 10)"
+      ],
+      [
+        "100",
+        "cent"
+      ]
+    ],
+    "faire": [
+      [
+        "männlich",
+        "faire du judo"
+      ],
+      [
+        "weiblich",
+        "faire de la natation"
+      ],
+      [
+        "Vokal",
+        "faire de l'athlétisme"
+      ],
+      [
+        "Mehrzahl",
+        "faire des promenades"
+      ]
+    ],
+    "jouer": [
+      [
+        "Spiel, Ball",
+        "jouer au foot, jouer aux cartes"
+      ],
+      [
+        "Instrument",
+        "jouer de la guitare, jouer du piano"
+      ]
+    ],
+    "fragewoerter": [
+      [
+        "est-ce que",
+        "Fragewort + est-ce que + Subjekt + Verb"
+      ],
+      [
+        "Vor Vokal",
+        "est-ce qu'elles, est-ce qu'on"
+      ]
+    ],
+    "verben": [
+      [
+        "aller",
+        "vais, vas, va, allons, allez, vont"
+      ],
+      [
+        "être",
+        "suis, es, est, sommes, êtes, sont"
+      ],
+      [
+        "faire",
+        "fais, fais, fait, faisons, faites, font"
+      ]
+    ],
+    "lesen": [
+      [
+        "Antwort",
+        "Subjekt + Verb: Elle écoute bien."
+      ],
+      [
+        "Pronomen",
+        "elle, il, ils, elles"
+      ]
+    ],
+    "schreiben": [
+      [
+        "Pro Bild",
+        "Tag, Ort, Aktivität: mindestens drei Sätze"
+      ],
+      [
+        "Weil",
+        "parce que"
+      ]
+    ]
+  }
+}

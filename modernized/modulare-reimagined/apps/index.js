@@ -10,6 +10,7 @@ const LOGIC = {
   englisch: () => import('./englisch/logic.js'),
   'englisch-unit-1': () => import('./englisch-unit-1/logic.js'),
   'decouvertes-1': () => import('./decouvertes-1/logic.js'),
+  'franzoesisch-arbeit': () => import('./franzoesisch-arbeit/logic.js'),
   'decouvertes-2': () => import('./decouvertes/logic.js'),
   physik: () => import('./physik/logic.js'),
   geographie: () => import('./geographie/logic.js'),

@@ -86,3 +86,22 @@ Découvertes 1 gehört zu Klasse 6. Die App ist deshalb mit `klassen: [6]` einge
 - Bildungsplan Französisch als zweite Fremdsprache, Klassen 6/7/8: https://www.bildungsplaene-bw.de/,Lde/LS/BP2016BW/ALLG/GYM/F2/IK/6-7-8
 - Synopsen Französisch als zweite Fremdsprache (PDF): https://www.schule-bw.de/service-und-tools/bildungsplaene/allgemein-bildende-schulen/bildungsplan-2016/synopsen/gymnasium/BP2016BW_ALLG_GYM_F2_SYNOPSE.pdf
 - Beispielcurricula Gymnasium: https://www.schule-bw.de/service-und-tools/bildungsplaene/allgemein-bildende-schulen/bildungsplan-2016/beispielcurricula/gymnasium
+
+## Französisch-Berichtigung (App `franzoesisch-arbeit`)
+
+Quelle: vier Fotos der Arbeit „Interrogation écrite no. 1 (NT)“ vom 20.11.2026 (Klasse 7, 2. Lernjahr, Découvertes 2). Ergebnis 7 von 48 Punkten. Die Berichtigung dient dazu, dass Sira nach den Ferien die falsch gemachten Aufgaben beherrscht.
+
+| Aufgabe der Arbeit | Seite in der App | Inhalt |
+|---|---|---|
+| 4 Les nombres (2 von 12 P.) | `zahlen-1`, `zahlen-2` | Zahlen 0–59, 60–100 (soixante-dix, quatre-vingts, quatre-vingt-dix) |
+| 2 Activités (Vocabulaire) | `faire`, `jouer` | faire du/de la/de l’/des, jouer au/à la/aux, jouer de |
+| 3 Fragen bilden (3 von 8 P.) | `fragewoerter`, `verben` | où, quand, pourquoi, comment, à quelle heure, est-ce que; aller, être, faire, prendre, rentrer, arriver, commencer |
+| 1b Lesen und 5 Écrire (Text „Mes activités“) | `lesen`, `schreiben` | Fragen zum Text in ganzen Sätzen; Text mit Tag, Ort, Uhrzeit, Aktivität, parce que |
+
+Grundlage der Auswahl: Die Fehler, die auf den Fotos zu sehen sind (Zahlen 69, 90, 40, 75, 16, 14, 5; „activité à skates“; Fragen zu den Zeichnungen). Alle Sätze und Texte sind selbst geschrieben, nichts aus der Arbeit oder dem Buch übernommen.
+
+Nicht geprüft oder nicht erkennbar:
+- Die Lehrerpunkte bei Aufgabe 2 und 5 waren auf den Fotos nicht lesbar. Die Auswahl stützt sich auf die sichtbaren Fehler.
+- Siras genaue Antworten bei Aufgabe 3 und 5 waren nicht vollständig zu sehen. Die Seiten üben deshalb das ganze Muster, nicht nur den einzelnen Fehler.
+- Eine Lehrkraft sollte die Aufgaben gegenlesen. Die Berichtigung auf dem Originalblatt zeigt die Lehrkraft am besten selbst durch.
+- Hörverstehen und Aussprache lassen sich in der App nicht üben. Der Text „Mes activités“ wird nicht automatisch bewertet. Die Eltern-Karte am Ende des Plans führt durch die Durchsicht.

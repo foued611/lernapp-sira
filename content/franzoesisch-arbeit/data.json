@@ -1,0 +1,1204 @@
+{
+  "items": {
+    "zahlen-1": [
+      {
+        "q": "Zahl 16",
+        "kind": "gap",
+        "s": "Ma sœur a ___ ans.",
+        "a": "seize",
+        "wrong": [
+          "sèze",
+          "seis",
+          "seise"
+        ],
+        "why": "Die Zahl 16 heißt seize und ist ein eigenes Wort, es hat kein „x“ und kein „s“ am Anfang wie six."
+      },
+      {
+        "q": "Zahl 14",
+        "kind": "gap",
+        "s": "J'achète ___ crayons.",
+        "a": "quatorze",
+        "wrong": [
+          "quartorze",
+          "catorze",
+          "quatorse"
+        ],
+        "why": "Die Zahl 14 heißt quatorze. Sie endet auf -orze wie douze und treize."
+      },
+      {
+        "q": "Zahl 40",
+        "kind": "gap",
+        "s": "Il y a ___ élèves dans la salle.",
+        "a": "quarante",
+        "wrong": [
+          "quatante",
+          "quarente",
+          "quarant"
+        ],
+        "why": "Die Zahl 40 heißt quarante. Merke: quatorze ist 14, quarante ist 40."
+      },
+      {
+        "q": "Zahl 50",
+        "kind": "gap",
+        "s": "Le livre coûte ___ euros.",
+        "a": "cinquante",
+        "wrong": [
+          "cinquent",
+          "cinqante",
+          "sinquante"
+        ],
+        "why": "Die Zahl 50 heißt cinquante. Das q kommt von cinq, der Zahl 5."
+      },
+      {
+        "q": "Zahl 31, mit et",
+        "kind": "gap",
+        "s": "Aujourd'hui, c'est le ___ mars.",
+        "a": "trente et un",
+        "wrong": [
+          "trente-un",
+          "trente et une",
+          "trois et trente"
+        ],
+        "why": "Bei 21, 31, 41, 51 und 61 steht et un: trente et un. Man darf auch trente-et-un schreiben.",
+        "accept": [
+          "trente-et-un"
+        ]
+      },
+      {
+        "q": "Zahl 22",
+        "kind": "gap",
+        "s": "Mon frère a ___ ans.",
+        "a": "vingt-deux",
+        "wrong": [
+          "vingt et deux",
+          "deux vingt",
+          "vingt deux-et"
+        ],
+        "why": "Nur bei 21, 31 und so weiter steht et. Bei 22 steht ein Bindestrich: vingt-deux."
+      },
+      {
+        "q": "Welche Zahl ist cinq?",
+        "a": "5",
+        "wrong": [
+          "15",
+          "50",
+          "4"
+        ],
+        "why": "Cinq ist 5. Cinquante ist 50 und quinze ist 15."
+      },
+      {
+        "q": "Wie schreibst du die Zahl 5 richtig?",
+        "a": "cinq",
+        "wrong": [
+          "cing",
+          "sinq",
+          "cink"
+        ],
+        "why": "Die Zahl 5 schreibt man cinq, am Ende steht ein q wie in quatre. Man spricht es „sank“."
+      },
+      {
+        "q": "Welche Zahl ist quatorze?",
+        "a": "14",
+        "wrong": [
+          "40",
+          "4",
+          "24"
+        ],
+        "why": "Quatorze ist 14. Quarante ist 40. Beide fangen mit qua- an, aber sie sind verschieden."
+      },
+      {
+        "q": "Welche Zahl ist quarante?",
+        "a": "40",
+        "wrong": [
+          "14",
+          "4",
+          "44"
+        ],
+        "why": "Quarante ist 40. Quarante-quatre wäre 44."
+      },
+      {
+        "q": "Was bedeutet seize?",
+        "a": "16",
+        "wrong": [
+          "6",
+          "60",
+          "13"
+        ],
+        "why": "Seize ist 16. Six ist 6 und soixante ist 60."
+      },
+      {
+        "q": "Wie heißt 13 auf Französisch?",
+        "a": "treize",
+        "wrong": [
+          "trente",
+          "treise",
+          "trèze"
+        ],
+        "why": "Treize ist 13 und trente ist 30. Merke: -ze steht für 11 bis 16, -te steht für 30."
+      },
+      {
+        "q": "Wie heißt 20 plus 2 auf Französisch?",
+        "a": "vingt-deux",
+        "wrong": [
+          "vingt et deux",
+          "deux-vingt",
+          "vingt-et-deux"
+        ],
+        "why": "Das et steht nur bei un: vingt et un. Bei allen anderen Zahlen folgt ein Bindestrich."
+      },
+      {
+        "q": "Wie heißt 15 auf Französisch?",
+        "a": "quinze",
+        "wrong": [
+          "quinse",
+          "cinze",
+          "quince"
+        ],
+        "why": "Quinze ist 15. Das Wort fängt mit qu an, nicht mit c."
+      }
+    ],
+    "zahlen-2": [
+      {
+        "q": "Zahl 69",
+        "kind": "gap",
+        "s": "Ma grand-mère a ___ ans.",
+        "a": "soixante-neuf",
+        "wrong": [
+          "soixante-neuve",
+          "soisante-neuf",
+          "neuf-soixante"
+        ],
+        "why": "Die Zahl 69 heißt soixante-neuf. Erst die Zehner, dann die Einer. Der Anfang soixante gehört zu jeder Zahl der 60er."
+      },
+      {
+        "q": "Zahl 75",
+        "kind": "gap",
+        "s": "Le trajet fait ___ kilomètres.",
+        "a": "soixante-quinze",
+        "wrong": [
+          "soixante-cinq",
+          "soixante quinze-",
+          "septante-cinq"
+        ],
+        "why": "Die Zahl 75 ist 60 + 15, also soixante-quinze."
+      },
+      {
+        "q": "Zahl 90",
+        "kind": "gap",
+        "s": "Le film dure ___ minutes.",
+        "a": "quatre-vingt-dix",
+        "wrong": [
+          "nonante",
+          "quatre-dix",
+          "quatre-vingt"
+        ],
+        "why": "Die Zahl 90 ist 4 · 20 + 10: quatre-vingt-dix."
+      },
+      {
+        "q": "Zahl 70",
+        "kind": "gap",
+        "s": "Le bus a ___ places.",
+        "a": "soixante-dix",
+        "wrong": [
+          "septante",
+          "soixante",
+          "soixante-sept"
+        ],
+        "why": "Die Zahl 70 ist 60 + 10: soixante-dix."
+      },
+      {
+        "q": "Zahl 80",
+        "kind": "gap",
+        "s": "Il y a ___ élèves dans l'école.",
+        "a": "quatre-vingts",
+        "wrong": [
+          "quatre-vingt-",
+          "huitante",
+          "vingt-quatre"
+        ],
+        "why": "Die Zahl 80 ist 4 · 20. Bei 80 ohne weitere Zahl steht ein s: quatre-vingts."
+      },
+      {
+        "q": "Zahl 85",
+        "kind": "gap",
+        "s": "Mon grand-père a ___ ans.",
+        "a": "quatre-vingt-cinq",
+        "wrong": [
+          "quatre-vingts-cinq",
+          "quatre-cinq-vingt",
+          "huitante-cinq"
+        ],
+        "why": "Folgt auf quatre-vingt noch eine Zahl, fällt das s weg: quatre-vingt-cinq."
+      },
+      {
+        "q": "Zahl 100",
+        "kind": "gap",
+        "s": "Le stade a ___ places.",
+        "a": "cent",
+        "wrong": [
+          "cens",
+          "sent",
+          "cant"
+        ],
+        "why": "Die Zahl 100 heißt cent."
+      },
+      {
+        "q": "Wie rechnet man 90 auf Französisch?",
+        "a": "4 · 20 + 10",
+        "wrong": [
+          "9 · 10",
+          "60 + 30",
+          "80 + 20"
+        ],
+        "why": "Quatre-vingt-dix ist 4 mal 20 plus 10."
+      },
+      {
+        "q": "Welche Zahl ist soixante-dix?",
+        "a": "70",
+        "wrong": [
+          "17",
+          "60",
+          "10"
+        ],
+        "why": "Soixante-dix ist 60 + 10 = 70."
+      },
+      {
+        "q": "Welche Zahl ist soixante et onze?",
+        "a": "71",
+        "wrong": [
+          "61",
+          "17",
+          "70"
+        ],
+        "why": "Soixante et onze ist 60 + 11 = 71. Bei 61 und 71 steht et."
+      },
+      {
+        "q": "Welche Zahl ist quatre-vingt-quinze?",
+        "a": "95",
+        "wrong": [
+          "45",
+          "85",
+          "75"
+        ],
+        "why": "Quatre-vingt-quinze ist 80 + 15 = 95."
+      },
+      {
+        "q": "Wie heißt 69 auf Französisch?",
+        "a": "soixante-neuf",
+        "wrong": [
+          "neuf-soixante",
+          "soixante-neuve",
+          "neuf"
+        ],
+        "why": "Bei 69 sagst du erst soixante und dann neuf. Nur „neuf“ wäre 9."
+      },
+      {
+        "q": "Wie heißt 99 auf Französisch?",
+        "a": "quatre-vingt-dix-neuf",
+        "wrong": [
+          "quatre-vingt-neuf",
+          "nonante-neuf",
+          "quatre-neuf-vingt"
+        ],
+        "why": "Quatre-vingt-dix-neuf ist 80 + 10 + 9 = 99."
+      },
+      {
+        "q": "Was fehlt in „quatre-vingt-sept“ für die Zahl 87?",
+        "a": "Nichts, das ist richtig.",
+        "wrong": [
+          "Ein s am Ende von vingt.",
+          "Das Wort et.",
+          "Das Wort soixante."
+        ],
+        "why": "Folgt nach quatre-vingt noch eine Zahl, steht kein s. 87 ist quatre-vingt-sept."
+      }
+    ],
+    "faire": [
+      {
+        "q": "Verb: Loïc, er",
+        "kind": "gap",
+        "s": "Loïc ___ du judo le mercredi.",
+        "a": "fait",
+        "wrong": [
+          "font",
+          "fais",
+          "faites"
+        ],
+        "why": "Zu il, elle und on gehört fait. Judo ist männlich, darum du judo."
+      },
+      {
+        "q": "Verb: Amélie und Pauline",
+        "kind": "gap",
+        "s": "Amélie et Pauline ___ du ballet.",
+        "a": "font",
+        "wrong": [
+          "fait",
+          "faisons",
+          "faites"
+        ],
+        "why": "Zu ils und elles gehört font. Ballet ist männlich: du ballet."
+      },
+      {
+        "q": "Artikel: la natation",
+        "kind": "gap",
+        "s": "Marine fait ___ natation.",
+        "a": "de la",
+        "wrong": [
+          "du",
+          "des",
+          "de l'"
+        ],
+        "why": "Natation ist weiblich. Bei weiblichen Wörtern steht faire de la."
+      },
+      {
+        "q": "Artikel: le skate",
+        "kind": "gap",
+        "s": "Nicolas fait ___ skate.",
+        "a": "du",
+        "wrong": [
+          "de la",
+          "des",
+          "de l'"
+        ],
+        "why": "Skate ist männlich. Bei männlichen Wörtern steht faire du."
+      },
+      {
+        "q": "Sport: Leichtathletik",
+        "kind": "gap",
+        "s": "Jérôme fait de l'___.",
+        "a": "athlétisme",
+        "wrong": [
+          "athlétique",
+          "athlète",
+          "athlétiste"
+        ],
+        "why": "Leichtathletik heißt l'athlétisme. Vor Vokal steht de l'."
+      },
+      {
+        "q": "Verb: nous",
+        "kind": "gap",
+        "s": "Nous ___ du sport.",
+        "a": "faisons",
+        "wrong": [
+          "faisez",
+          "fais",
+          "font"
+        ],
+        "why": "Zu nous gehört faisons. Das Verb faire hat bei nous eine besondere Form."
+      },
+      {
+        "q": "Verb: vous",
+        "kind": "gap",
+        "s": "Vous ___ du théâtre ?",
+        "a": "faites",
+        "wrong": [
+          "faisez",
+          "faisons",
+          "font"
+        ],
+        "why": "Zu vous gehört faites. Das ist eine Ausnahme: nicht „faisez“."
+      },
+      {
+        "q": "Verb: tu",
+        "kind": "gap",
+        "s": "Tu ___ de la danse ?",
+        "a": "fais",
+        "wrong": [
+          "fait",
+          "fais-",
+          "faites"
+        ],
+        "why": "Zu je und tu gehört fais, mit s."
+      },
+      {
+        "q": "Mehrzahl",
+        "kind": "gap",
+        "s": "Ils font ___ promenades.",
+        "a": "des",
+        "wrong": [
+          "du",
+          "de la",
+          "de l'"
+        ],
+        "why": "Bei Mehrzahl steht faire des: faire des promenades."
+      },
+      {
+        "q": "Wie sagst du: Nicolas fährt Skate?",
+        "a": "Nicolas fait du skate.",
+        "wrong": [
+          "Nicolas activité à skate.",
+          "Nicolas a activité skate.",
+          "Nicolas est du skate."
+        ],
+        "why": "Für eine Aktivität brauchst du ein Verb wie faire. Das Wort activité gehört nicht in den Satz."
+      },
+      {
+        "q": "Wie sagst du: Marine schwimmt?",
+        "a": "Marine fait de la natation.",
+        "wrong": [
+          "Marine fait du natation.",
+          "Marine fait natation.",
+          "Marine faire de la natation."
+        ],
+        "why": "Natation ist weiblich: de la natation. Und das Verb muss zu Marine passen: fait."
+      },
+      {
+        "q": "Welcher Artikel passt: faire ___ gymnastique?",
+        "a": "de la",
+        "wrong": [
+          "du",
+          "des",
+          "au"
+        ],
+        "why": "La gymnastique ist weiblich. Darum faire de la gymnastique."
+      },
+      {
+        "q": "Was bedeutet „Qu'est-ce que tu fais comme activités ?“",
+        "a": "Was für Aktivitäten machst du?",
+        "wrong": [
+          "Wo machst du Sport?",
+          "Wann machst du Sport?",
+          "Warum machst du Sport?"
+        ],
+        "why": "Qu'est-ce que fragt nach „was“. Du antwortest zum Beispiel: Je fais du judo."
+      }
+    ],
+    "jouer": [
+      {
+        "q": "Artikel: le foot",
+        "kind": "gap",
+        "s": "Ludo joue ___ foot.",
+        "a": "au",
+        "wrong": [
+          "du",
+          "de la",
+          "à la"
+        ],
+        "why": "Bei Spielen sagst du jouer à + Artikel. à + le wird zu au: jouer au foot."
+      },
+      {
+        "q": "Instrument: la guitare",
+        "kind": "gap",
+        "s": "Benoît joue ___ guitare.",
+        "a": "de la",
+        "wrong": [
+          "à la",
+          "au",
+          "du"
+        ],
+        "why": "Bei Instrumenten sagst du jouer de + Artikel. Guitare ist weiblich: de la guitare."
+      },
+      {
+        "q": "Instrument: le piano",
+        "kind": "gap",
+        "s": "Elle joue ___ piano.",
+        "a": "du",
+        "wrong": [
+          "au",
+          "de la",
+          "à la"
+        ],
+        "why": "Piano ist männlich, bei Instrumenten steht jouer de + le, das wird zu du."
+      },
+      {
+        "q": "Verb: nous",
+        "kind": "gap",
+        "s": "Nous ___ au basket.",
+        "a": "jouons",
+        "wrong": [
+          "jouez",
+          "jouent",
+          "joue"
+        ],
+        "why": "Zu nous gehört -ons: nous jouons."
+      },
+      {
+        "q": "Verb: vous",
+        "kind": "gap",
+        "s": "Vous ___ au tennis ?",
+        "a": "jouez",
+        "wrong": [
+          "jouons",
+          "jouent",
+          "joues"
+        ],
+        "why": "Zu vous gehört -ez: vous jouez."
+      },
+      {
+        "q": "Verb: ils",
+        "kind": "gap",
+        "s": "Ils ___ aux cartes.",
+        "a": "jouent",
+        "wrong": [
+          "jouez",
+          "jouons",
+          "joue"
+        ],
+        "why": "Zu ils und elles gehört -ent: ils jouent. Man hört das -ent nicht."
+      },
+      {
+        "q": "Mehrzahl",
+        "kind": "gap",
+        "s": "Ils jouent ___ cartes.",
+        "a": "aux",
+        "wrong": [
+          "au",
+          "des",
+          "du"
+        ],
+        "why": "Bei Mehrzahl wird à + les zu aux: jouer aux cartes."
+      },
+      {
+        "q": "Wie sagst du: Sie spielt Gitarre?",
+        "a": "Elle joue de la guitare.",
+        "wrong": [
+          "Elle joue à la guitare.",
+          "Elle fait de la guitare.",
+          "Elle activité guitare."
+        ],
+        "why": "Instrumente: jouer de + Artikel. Bei Spielen und Ballsportarten ist es jouer à."
+      },
+      {
+        "q": "Wie sagst du: Er spielt Fußball?",
+        "a": "Il joue au foot.",
+        "wrong": [
+          "Il joue du foot.",
+          "Il fait au foot.",
+          "Il activité foot."
+        ],
+        "why": "Ballsport: jouer au foot. Das Wort activité steht nicht im Satz."
+      },
+      {
+        "q": "Wie sagst du: Mein Sport ist Fußball?",
+        "a": "Mon activité, c'est le foot.",
+        "wrong": [
+          "Mon activité a football.",
+          "Mon activité est le football à.",
+          "Mon foot est activité."
+        ],
+        "why": "Mit c'est kannst du eine Aktivität nennen: Mon activité, c'est le foot. Oder einfacher: Je joue au foot."
+      },
+      {
+        "q": "Welche Verbindung passt: Basketball?",
+        "a": "jouer au basket",
+        "wrong": [
+          "faire du basket",
+          "jouer de basket",
+          "jouer le basket"
+        ],
+        "why": "Ballsportarten stehen mit jouer à: jouer au basket."
+      },
+      {
+        "q": "Welches Verb passt zum Judo?",
+        "a": "faire du judo",
+        "wrong": [
+          "jouer au judo",
+          "jouer de judo",
+          "aller judo"
+        ],
+        "why": "Kampfsport, Schwimmen und Gymnastik sagst du mit faire. Spiele und Mannschaftsspiele mit jouer."
+      },
+      {
+        "q": "Welcher Satz ist richtig?",
+        "a": "Je joue de la batterie.",
+        "wrong": [
+          "Je joue à la batterie.",
+          "Je fais de la batterie.",
+          "Je joue la batterie à."
+        ],
+        "why": "Die batterie ist ein Instrument: jouer de la batterie."
+      }
+    ],
+    "fragewoerter": [
+      {
+        "q": "Fragewort: wo",
+        "kind": "gap",
+        "s": "___ est-ce que tu fais du sport ?",
+        "a": "Où",
+        "wrong": [
+          "Quand",
+          "Pourquoi",
+          "Comment"
+        ],
+        "why": "Où heißt wo oder wohin. Der Accent grave ist wichtig: où, nicht ou.",
+        "accept": [
+          "où"
+        ]
+      },
+      {
+        "q": "Fragewort: wann",
+        "kind": "gap",
+        "s": "___ est-ce que le film commence ?",
+        "a": "Quand",
+        "wrong": [
+          "Où",
+          "Pourquoi",
+          "Comment"
+        ],
+        "why": "Quand heißt wann.",
+        "accept": [
+          "quand"
+        ]
+      },
+      {
+        "q": "Fragewort: warum",
+        "kind": "gap",
+        "s": "___ est-ce que vous êtes en retard ?",
+        "a": "Pourquoi",
+        "wrong": [
+          "Quand",
+          "Où",
+          "Comment"
+        ],
+        "why": "Pourquoi heißt warum. Du antwortest mit parce que.",
+        "accept": [
+          "pourquoi"
+        ]
+      },
+      {
+        "q": "Fragewort: wie",
+        "kind": "gap",
+        "s": "___ est-ce que tu vas à Toulouse ?",
+        "a": "Comment",
+        "wrong": [
+          "Quand",
+          "Où",
+          "Pourquoi"
+        ],
+        "why": "Comment heißt wie. Es fragt nach der Art, zum Beispiel mit dem Zug.",
+        "accept": [
+          "comment"
+        ]
+      },
+      {
+        "q": "Fragewort: um wie viel Uhr",
+        "kind": "gap",
+        "s": "À quelle ___ est-ce que tu rentres ?",
+        "a": "heure",
+        "wrong": [
+          "heures",
+          "heur",
+          "hure"
+        ],
+        "why": "À quelle heure heißt um wie viel Uhr. Bei quelle steht heure in der Einzahl."
+      },
+      {
+        "q": "Wie fragst du: Warum bist du traurig?",
+        "a": "Pourquoi est-ce que tu es triste ?",
+        "wrong": [
+          "Quand est-ce que tu es triste ?",
+          "Où est-ce que tu es triste ?",
+          "Est-ce que pourquoi tu es triste ?"
+        ],
+        "why": "Pourquoi fragt nach dem Grund. Danach folgt est-ce que, dann der Satz."
+      },
+      {
+        "q": "Wie fragst du: Was nehmt ihr?",
+        "a": "Qu'est-ce que vous prenez ?",
+        "wrong": [
+          "Où est-ce que vous prenez ?",
+          "Comment vous prenez ?",
+          "Quand vous prenez ?"
+        ],
+        "why": "Qu'est-ce que heißt was. Es steht für ein Ding, das du erfragst."
+      },
+      {
+        "q": "Wie fragst du ohne Fragewort: Machen sie Judo?",
+        "a": "Est-ce qu'elles font du judo ?",
+        "wrong": [
+          "Est-ce que elles font du judo ?",
+          "Où est-ce qu'elles font du judo ?",
+          "Elles font du judo est-ce que ?"
+        ],
+        "why": "Vor einem Vokal oder stummem h wird est-ce que zu est-ce qu'. Vor elles steht est-ce qu'elles."
+      },
+      {
+        "q": "Wie fragst du: Wann kommen wir an?",
+        "a": "Quand est-ce qu'on arrive ?",
+        "wrong": [
+          "Quand est-ce que on arrive ?",
+          "Où est-ce qu'on arrive ?",
+          "Qu'est-ce que on arrive ?"
+        ],
+        "why": "Vor on wird est-ce que zu est-ce qu'. Quand fragt nach der Zeit."
+      },
+      {
+        "q": "Wie fragst du: Wo wohnst du?",
+        "a": "Où est-ce que tu habites ?",
+        "wrong": [
+          "Comment est-ce que tu habites ?",
+          "Où tu est-ce que habites ?",
+          "Est-ce que où tu habites ?"
+        ],
+        "why": "Die Reihenfolge ist Fragewort, est-ce que, Subjekt, Verb."
+      },
+      {
+        "q": "Wie fragst du: Um wie viel Uhr kommst du nach Hause?",
+        "a": "À quelle heure est-ce que tu rentres ?",
+        "wrong": [
+          "Où est-ce que tu rentres ?",
+          "Quelle heure tu est-ce que rentres ?",
+          "Comment est-ce que tu rentres heure ?"
+        ],
+        "why": "Für die Uhrzeit sagst du à quelle heure. Danach folgt est-ce que und der Satz."
+      },
+      {
+        "q": "Was bedeutet „Comment est-ce que tu vas à l'école ?“",
+        "a": "Wie kommst du zur Schule?",
+        "wrong": [
+          "Wo bist du in der Schule?",
+          "Wann gehst du zur Schule?",
+          "Warum gehst du zur Schule?"
+        ],
+        "why": "Comment heißt wie. Mit der Antwort sagst du, wie du hinkommst, zum Beispiel en bus."
+      }
+    ],
+    "verben": [
+      {
+        "q": "aller, nous",
+        "kind": "gap",
+        "s": "Nous ___ à Bruxelles.",
+        "a": "allons",
+        "wrong": [
+          "allez",
+          "vont",
+          "vais"
+        ],
+        "why": "Aller ist unregelmäßig. Zu nous gehört allons."
+      },
+      {
+        "q": "aller, je",
+        "kind": "gap",
+        "s": "Je ___ à Toulouse.",
+        "a": "vais",
+        "wrong": [
+          "vas",
+          "va",
+          "allons"
+        ],
+        "why": "Zu je gehört vais, zu tu vas, zu il va."
+      },
+      {
+        "q": "être, vous",
+        "kind": "gap",
+        "s": "Vous ___ en retard.",
+        "a": "êtes",
+        "wrong": [
+          "sommes",
+          "sont",
+          "es"
+        ],
+        "why": "Zu vous gehört êtes. Der Dach-Accent ist wichtig."
+      },
+      {
+        "q": "faire, elles",
+        "kind": "gap",
+        "s": "Elles ___ du judo.",
+        "a": "font",
+        "wrong": [
+          "fait",
+          "faites",
+          "faisons"
+        ],
+        "why": "Zu elles gehört font."
+      },
+      {
+        "q": "prendre, vous",
+        "kind": "gap",
+        "s": "Vous ___ un croissant ?",
+        "a": "prenez",
+        "wrong": [
+          "prend",
+          "prennent",
+          "prenons"
+        ],
+        "why": "Zu vous gehört prenez."
+      },
+      {
+        "q": "prendre, ils",
+        "kind": "gap",
+        "s": "Ils ___ le train.",
+        "a": "prennent",
+        "wrong": [
+          "prenez",
+          "prend",
+          "prenent"
+        ],
+        "why": "Zu ils gehört prennent, mit zwei n."
+      },
+      {
+        "q": "arriver, on",
+        "kind": "gap",
+        "s": "Quand est-ce qu'on ___ ?",
+        "a": "arrive",
+        "wrong": [
+          "arrives",
+          "arrivons",
+          "arrivent"
+        ],
+        "why": "Zu on gehört dieselbe Form wie zu il: arrive."
+      },
+      {
+        "q": "rentrer, tu",
+        "kind": "gap",
+        "s": "À quelle heure est-ce que tu ___ ?",
+        "a": "rentres",
+        "wrong": [
+          "rentre",
+          "rentrez",
+          "rentrent"
+        ],
+        "why": "Zu tu gehört rentres, mit s."
+      },
+      {
+        "q": "commencer, le film",
+        "kind": "gap",
+        "s": "Le film ___ à vingt heures.",
+        "a": "commence",
+        "wrong": [
+          "commences",
+          "commencent",
+          "commençons"
+        ],
+        "why": "Zu il, elle und ein Hauptwort in der Einzahl gehört commence."
+      },
+      {
+        "q": "commencer, nous",
+        "kind": "gap",
+        "s": "Nous ___ à dix heures.",
+        "a": "commençons",
+        "wrong": [
+          "commencons",
+          "commencez",
+          "commence"
+        ],
+        "why": "Bei nous bekommt das c eine Cédille: commençons. Sonst würde man „k“ sprechen."
+      },
+      {
+        "q": "Welche Form gehört zu vous: faire?",
+        "a": "vous faites",
+        "wrong": [
+          "vous faisez",
+          "vous font",
+          "vous fait"
+        ],
+        "why": "Vous faites ist eine Ausnahme. Merke: vous êtes, vous dites, vous faites."
+      },
+      {
+        "q": "Welche Form gehört zu nous: être?",
+        "a": "nous sommes",
+        "wrong": [
+          "nous êtes",
+          "nous sont",
+          "nous suis"
+        ],
+        "why": "Nous sommes. Je suis, tu es, il est, nous sommes, vous êtes, ils sont."
+      },
+      {
+        "q": "Welche Form gehört zu je: être?",
+        "a": "je suis",
+        "wrong": [
+          "je es",
+          "je est",
+          "je sont"
+        ],
+        "why": "Zu je gehört suis. Tu es, il est."
+      }
+    ],
+    "lesen": [
+      {
+        "q": "Léa est seule à la maison. À minuit, elle entend un bruit dans le jardin. Que fait Léa ? Welche Antwort ist ein ganzer Satz?",
+        "a": "Elle écoute bien.",
+        "wrong": [
+          "écouter",
+          "bruit",
+          "Dans le jardin."
+        ],
+        "why": "Auf „Que fait Léa ?“ antwortest du mit Subjekt und Verb: Elle écoute bien. Ein einzelnes Wort reicht nicht."
+      },
+      {
+        "q": "Wie beginnst du die Antwort auf: Où est le bruit ?",
+        "a": "Le bruit est dans le jardin.",
+        "wrong": [
+          "Dans le jardin le bruit.",
+          "Jardin.",
+          "Est dans le jardin."
+        ],
+        "why": "Nimm das Wort aus der Frage mit: Le bruit est ... Danach folgt der Ort."
+      },
+      {
+        "q": "Du antwortest auf: Que fait Léa ? Welches Pronomen für Léa?",
+        "a": "Elle",
+        "wrong": [
+          "Il",
+          "Ils",
+          "Nous"
+        ],
+        "why": "Léa ist ein Mädchen. Für sie nimmst du elle."
+      },
+      {
+        "q": "Du antwortest auf: Que font les parents ? Welcher Satz passt?",
+        "a": "Ils rentrent à la maison.",
+        "wrong": [
+          "Il rentre à la maison.",
+          "Elle rentre à la maison.",
+          "Rentrer à la maison."
+        ],
+        "why": "Die Eltern sind mehrere Personen: ils rentrent, mit -ent am Ende."
+      },
+      {
+        "q": "Was fragt „Quelle est l'idée de Léa ?“",
+        "a": "Welche Idee hat Léa?",
+        "wrong": [
+          "Wo ist Léa?",
+          "Warum ist Léa da?",
+          "Wie spät ist es?"
+        ],
+        "why": "Quelle est l'idée heißt welche Idee. Antworte mit: Léa a une idée. Elle ..."
+      },
+      {
+        "q": "Warum ist es wichtig, einen ganzen Satz zu schreiben?",
+        "a": "Die Lehrkraft sieht, dass du Subjekt und Verb richtig benutzt.",
+        "wrong": [
+          "Weil Einzelwörter länger dauern.",
+          "Weil man dann keine Fehler machen kann.",
+          "Weil die Frage sonst falsch ist."
+        ],
+        "why": "Ein ganzer Satz zeigt, dass du Verb und Subjekt verstanden hast. Die Aufgabe verlangt das auch ausdrücklich."
+      },
+      {
+        "q": "Pronomen: Léa",
+        "kind": "gap",
+        "s": "___ écoute bien.",
+        "a": "Elle",
+        "wrong": [
+          "Il",
+          "Ils",
+          "Elles"
+        ],
+        "why": "Léa ist weiblich und einzeln: elle.",
+        "accept": [
+          "elle"
+        ]
+      },
+      {
+        "q": "Pronomen: Léa und Max",
+        "kind": "gap",
+        "s": "___ cherchent le chat.",
+        "a": "Ils",
+        "wrong": [
+          "Elles",
+          "Il",
+          "Elle"
+        ],
+        "why": "Eine gemischte Gruppe, also Mädchen und Junge, ist ils.",
+        "accept": [
+          "ils"
+        ]
+      },
+      {
+        "q": "Verb: Léa, elle",
+        "kind": "gap",
+        "s": "Elle ___ dans le salon.",
+        "a": "regarde",
+        "wrong": [
+          "regardent",
+          "regardes",
+          "regardons"
+        ],
+        "why": "Zu elle gehört regarde, ohne s."
+      },
+      {
+        "q": "Verb: les parents",
+        "kind": "gap",
+        "s": "Les parents ___ à minuit.",
+        "a": "rentrent",
+        "wrong": [
+          "rentre",
+          "rentres",
+          "rentrez"
+        ],
+        "why": "Mehrere Personen in der dritten Person: -ent."
+      },
+      {
+        "q": "Léa reste calme. Que pense Léa ? Welche Antwort ist richtig gebaut?",
+        "a": "Elle pense : « Je vais regarder. »",
+        "wrong": [
+          "Penser regarder.",
+          "Elle pense regarder ?",
+          "Pense : je regarder."
+        ],
+        "why": "Für das, was jemand denkt, nimmst du il pense oder elle pense mit einem Doppelpunkt."
+      },
+      {
+        "q": "Tu lis : « C'est papa ! Et maman ! » Que c'est, le bruit ? Welche Antwort passt?",
+        "a": "C'est papa et maman qui rentrent.",
+        "wrong": [
+          "Le bruit papa maman.",
+          "Papa maman.",
+          "C'est le bruit."
+        ],
+        "why": "Mit c'est ... antwortest du auf „Qu'est-ce que c'est ?“ in einem ganzen Satz."
+      }
+    ],
+    "schreiben": [
+      {
+        "q": "Wie schreibst du die Wochentage in einem französischen Text?",
+        "a": "Mit kleinem Anfangsbuchstaben: mercredi, vendredi, dimanche.",
+        "wrong": [
+          "Mit großem Anfangsbuchstaben: Mercredi.",
+          "Mit großem Anfang, aber nur am Satzanfang nicht.",
+          "Immer groß geschrieben: MERCREDI."
+        ],
+        "why": "Im Französischen schreibt man Wochentage und Monate klein, im Deutschen groß."
+      },
+      {
+        "q": "Datum: Mittwoch",
+        "kind": "gap",
+        "s": "___, c'est le sept juin.",
+        "a": "Mercredi",
+        "wrong": [
+          "Mercredy",
+          "Mecredi",
+          "Mardi"
+        ],
+        "why": "Mercredi ist der Mittwoch. Am Satzanfang schreibst du ihn groß.",
+        "accept": [
+          "mercredi"
+        ]
+      },
+      {
+        "q": "Tag: Freitag",
+        "kind": "gap",
+        "s": "Vendredi, je ___ une fête.",
+        "a": "vais",
+        "wrong": [
+          "va",
+          "vas",
+          "vont"
+        ],
+        "why": "Zu je gehört vais. Aller à ist „zu etwas gehen“."
+      },
+      {
+        "q": "Zahl im Datum: 9",
+        "kind": "gap",
+        "s": "Vendredi, c'est le ___ juin.",
+        "a": "neuf",
+        "wrong": [
+          "dix",
+          "huit",
+          "neuve"
+        ],
+        "why": "Beim Datum nimmst du die Zahl ohne Artikel: le neuf juin."
+      },
+      {
+        "q": "Uhrzeit: 10:30",
+        "kind": "gap",
+        "s": "À dix heures ___, je nage.",
+        "a": "trente",
+        "wrong": [
+          "trent",
+          "trente-et",
+          "treize"
+        ],
+        "why": "Die Uhrzeit 10:30 sagst du auch einfach dix heures trente."
+      },
+      {
+        "q": "Ort: das Schwimmbad",
+        "kind": "gap",
+        "s": "Dimanche, je fais de la natation à la ___.",
+        "a": "piscine",
+        "wrong": [
+          "pisine",
+          "piscin",
+          "picine"
+        ],
+        "why": "Das Schwimmbad heißt la piscine. Der Ort steht nach à la."
+      },
+      {
+        "q": "Ort: das Stadion",
+        "kind": "gap",
+        "s": "Mercredi, je fais de l'athlétisme au ___.",
+        "a": "stade",
+        "wrong": [
+          "stad",
+          "stades",
+          "stadon"
+        ],
+        "why": "Das Stadion heißt le stade, darum steht au stade."
+      },
+      {
+        "q": "Grund",
+        "kind": "gap",
+        "s": "Mes amis aiment le sport ___ c'est amusant.",
+        "a": "parce que",
+        "wrong": [
+          "pourquoi",
+          "quand",
+          "alors qu'"
+        ],
+        "why": "Auf Pourquoi antwortest du mit parce que. Parce que heißt weil."
+      },
+      {
+        "q": "Was bedeutet „Quand est-ce que tu fais du sport ?“",
+        "a": "Wann machst du Sport?",
+        "wrong": [
+          "Wo machst du Sport?",
+          "Warum machst du Sport?",
+          "Wie machst du Sport?"
+        ],
+        "why": "Quand heißt wann. Du antwortest mit einem Tag oder einer Uhrzeit."
+      },
+      {
+        "q": "Welcher Satz antwortet auf „Où est-ce que tu fais du sport ?“",
+        "a": "Je fais du sport à la piscine.",
+        "wrong": [
+          "Je fais du sport le mercredi.",
+          "Je fais du sport parce que c'est cool.",
+          "Du sport."
+        ],
+        "why": "Où fragt nach dem Ort: à la piscine, au stade, au club."
+      },
+      {
+        "q": "Welcher Satz antwortet auf „Est-ce que tes amis aiment le sport ? Pourquoi ?“",
+        "a": "Oui, mes amis aiment le sport parce que c'est amusant.",
+        "wrong": [
+          "Mes amis aiment le sport quand c'est amusant.",
+          "Oui, mes amis aiment le sport où c'est amusant.",
+          "Non, parce que."
+        ],
+        "why": "Auf Pourquoi folgt parce que. Mit Oui oder Non beantwortest du zuerst die Ja-Nein-Frage."
+      },
+      {
+        "q": "Welche drei Sätze gehören zu einem Bild: Dimanche, 10 h 30, piscine?",
+        "a": "Dimanche, c'est le onze juin. À dix heures trente, je suis à la piscine. Je fais de la natation.",
+        "wrong": [
+          "Dimanche piscine natation.",
+          "Le dimanche, je faire natation à piscine.",
+          "Je suis dimanche piscine 10 h 30."
+        ],
+        "why": "Ein Bild bekommt mindestens drei ganze Sätze: Tag, Ort mit Uhrzeit, Aktivität."
+      },
+      {
+        "q": "Wie sagst du „Ich gehe zum Stadion“?",
+        "a": "Je vais au stade.",
+        "wrong": [
+          "Je vais à le stade.",
+          "Je vais du stade.",
+          "Je vais stade."
+        ],
+        "why": "à + le wird zu au: au stade."
+      },
+      {
+        "q": "Was gehört in einen kurzen Text „Mes activités“ zu jedem der drei Bilder?",
+        "a": "Tag, Ort, Uhrzeit und Aktivität in mindestens drei ganzen Sätzen",
+        "wrong": [
+          "Nur ein langes Wort pro Bild.",
+          "Nur eine Zahl pro Bild.",
+          "Der Name des Lehrers."
+        ],
+        "why": "Die Arbeit verlangt pro Bild mindestens drei Sätze. Die Fragen zu wann, wo und warum musst du ebenfalls beantworten."
+      }
+    ]
+  }
+}

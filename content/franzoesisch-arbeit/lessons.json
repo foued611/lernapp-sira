@@ -1,0 +1,738 @@
+{
+  "zahlen-1": {
+    "goal": "Du kannst die Zahlen von 0 bis 59 auf Französisch sagen und richtig schreiben.",
+    "tldr": [
+      "Die Zahlen 11 bis 16 haben eigene Wörter: onze, douze, treize, quatorze, quinze, seize.",
+      "Bei 21, 31, 41 und 51 steht et un. Bei allen anderen Zahlen steht ein Bindestrich."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine Zahlenleiter",
+      "html": "<p>Bis 16 hat jede Zahl ein eigenes Wort. Danach wird gebaut: <b>dix-sept</b> ist zehn und sieben. Die Zehner heißen <b>vingt, trente, quarante, cinquante</b>. Das <b>q</b> in cinq und cinquante ist wichtig.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Zahl",
+            "Französisch",
+            "Hinweis"
+          ],
+          [
+            [
+              "5",
+              "cinq",
+              "q am Ende"
+            ],
+            [
+              "14",
+              "quatorze",
+              "nicht quarante"
+            ],
+            [
+              "16",
+              "seize",
+              "ein Wort für sich"
+            ],
+            [
+              "21",
+              "vingt et un",
+              "et nur bei 1"
+            ],
+            [
+              "31",
+              "trente et un",
+              "wie bei 21"
+            ],
+            [
+              "40",
+              "quarante",
+              "nicht quatorze"
+            ],
+            [
+              "50",
+              "cinquante",
+              "wie cinq"
+            ]
+          ],
+          [
+            0.8,
+            1.6,
+            1.8
+          ],
+          "Tabelle: wichtige Zahlen bis 59"
+        ]
+      },
+      "caption": "Aus der Arbeit: 16, 14, 40 und 5."
+    },
+    "steps": {
+      "title": "So lernst du die Zahlen",
+      "items": [
+        "Schreibe die Zahlen 0 bis 20 auf bunte Karten, Zahl vorn und Wort hinten.",
+        "Sprich sie laut, bis du sie ohne Karte kannst. Beginne bei 11 bis 16, die sind am schwierigsten.",
+        "Sage dann 20, 30, 40, 50 und baue Zahlen daraus, zum Beispiel 34.",
+        "Spiele danach die Runde. Falsche Zahlen kommen wieder."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Verwechsle nicht <b>quatorze</b> (14) und <b>quarante</b> (40). Und schreibe <b>seize</b> mit „z“ und nicht mit „s“ am Ende.</p>"
+    },
+    "rule": "Bis 16 eigene Wörter, bei 21, 31, 41, 51 steht et un, sonst ein Bindestrich.",
+    "check": {
+      "q": "Wie heißt 31 auf Französisch?",
+      "options": [
+        {
+          "id": "a",
+          "html": "trente et un"
+        },
+        {
+          "id": "b",
+          "html": "trente-un"
+        },
+        {
+          "id": "c",
+          "html": "trois-trente"
+        }
+      ],
+      "answer": "a",
+      "why": "Bei 31 steht et un: trente et un. Man darf auch trente-et-un schreiben."
+    }
+  },
+  "zahlen-2": {
+    "goal": "Du kannst die Zahlen von 60 bis 100 sagen und schreiben, auch soixante-neuf, soixante-quinze und quatre-vingt-dix.",
+    "tldr": [
+      "Ab 70 wird gerechnet: 70 ist 60 + 10, 80 ist 4 · 20, 90 ist 4 · 20 + 10.",
+      "Quatre-vingts bekommt nur ohne weitere Zahl ein s."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Rechenspiel",
+      "html": "<p>Im Französischen sagst du nicht „siebzig“, sondern <b>soixante-dix</b>, also sechzig plus zehn. Für 80 sagst du <b>quatre-vingts</b>, vier mal zwanzig. Für 90 sagst du <b>quatre-vingt-dix</b>.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Zahl",
+            "Französisch",
+            "Rechnung"
+          ],
+          [
+            [
+              "60",
+              "soixante",
+              ""
+            ],
+            [
+              "69",
+              "soixante-neuf",
+              "60 + 9"
+            ],
+            [
+              "70",
+              "soixante-dix",
+              "60 + 10"
+            ],
+            [
+              "75",
+              "soixante-quinze",
+              "60 + 15"
+            ],
+            [
+              "80",
+              "quatre-vingts",
+              "4 · 20"
+            ],
+            [
+              "90",
+              "quatre-vingt-dix",
+              "4 · 20 + 10"
+            ],
+            [
+              "100",
+              "cent",
+              ""
+            ]
+          ],
+          [
+            0.8,
+            1.8,
+            1.4
+          ],
+          "Tabelle: Zahlen von 60 bis 100"
+        ]
+      },
+      "caption": "Aus der Arbeit: 69, 90 und 75."
+    },
+    "steps": {
+      "title": "So rechnest du die Zahl aus",
+      "items": [
+        "Zerlege die Zahl: 75 ist 60 + 15.",
+        "Sage zuerst das Wort für den ersten Teil: soixante.",
+        "Hänge den zweiten Teil an: quinze. Es wird soixante-quinze.",
+        "Bei 90 rechnest du 4 · 20 + 10 und sagst quatre-vingt-dix."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Schreibe bei 69 nicht nur <b>neuf</b>. Es fehlt der Teil <b>soixante</b>. Und bei <b>quatre-vingt-cinq</b> steht kein s hinter vingt.</p>"
+    },
+    "rule": "Ab 70: 60 + …, ab 80: 4 · 20 + …, 90 ist quatre-vingt-dix.",
+    "check": {
+      "q": "Wie heißt 75 auf Französisch?",
+      "options": [
+        {
+          "id": "a",
+          "html": "soixante-quinze"
+        },
+        {
+          "id": "b",
+          "html": "soixante-cinq"
+        },
+        {
+          "id": "c",
+          "html": "septante-cinq"
+        }
+      ],
+      "answer": "a",
+      "why": "Es ist 60 + 15, also soixante-quinze."
+    }
+  },
+  "faire": {
+    "goal": "Du kannst Sport und Freizeitaktivitäten mit faire, du, de la, de l' und des beschreiben.",
+    "tldr": [
+      "Für Sport und Freizeit sagst du faire plus du, de la, de l' oder des.",
+      "Das Wort activité steht nicht im Satz, sondern das Verb faire."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Satzbaukasten",
+      "html": "<p>Baue den Satz aus drei Teilen: <b>wer</b> + <b>fait/font</b> + <b>du/de la/de l'/des</b> + Aktivität. Beispiel: Loïc fait du judo. Marine fait de la natation. Jérôme fait de l'athlétisme.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Wort",
+            "Artikel",
+            "Beispiel"
+          ],
+          [
+            [
+              "le judo (m.)",
+              "du",
+              "Il fait du judo."
+            ],
+            [
+              "le skate (m.)",
+              "du",
+              "Il fait du skate."
+            ],
+            [
+              "la natation (f.)",
+              "de la",
+              "Elle fait de la natation."
+            ],
+            [
+              "l'athlétisme (m., Vokal)",
+              "de l'",
+              "Il fait de l'athlétisme."
+            ],
+            [
+              "les promenades (Pl.)",
+              "des",
+              "Ils font des promenades."
+            ]
+          ],
+          [
+            1.6,
+            0.8,
+            2.0
+          ],
+          "Tabelle: faire mit dem richtigen Artikel"
+        ]
+      },
+      "caption": "Faire: je fais, tu fais, il fait, nous faisons, vous faites, ils font."
+    },
+    "steps": {
+      "title": "So bildest du den Satz",
+      "items": [
+        "Wer macht es? Nimm Name oder Pronomen.",
+        "Setze faire in die richtige Form: fait bei il und elle, font bei ils und elles.",
+        "Schau auf das Wort: männlich du, weiblich de la, Vokal de l', Mehrzahl des.",
+        "Lies den Satz laut. Klingt er wie „Loïc fait du judo“?"
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Schreibe nie „activité à judo“. Dieser Satz hat kein Verb. Richtig ist <b>Loïc fait du judo</b>.</p>"
+    },
+    "rule": "Aktivität = faire + du/de la/de l'/des. Ohne Verb ist es kein Satz.",
+    "check": {
+      "q": "Wie sagst du: Marine schwimmt?",
+      "options": [
+        {
+          "id": "a",
+          "html": "Marine fait de la natation."
+        },
+        {
+          "id": "b",
+          "html": "Marine activité à natation."
+        },
+        {
+          "id": "c",
+          "html": "Marine fait du natation."
+        }
+      ],
+      "answer": "a",
+      "why": "Natation ist weiblich: de la natation. Dazu gehört ein Verb: fait."
+    }
+  },
+  "jouer": {
+    "goal": "Du kannst sagen, welchen Sport du spielst und welches Instrument du spielst.",
+    "tldr": [
+      "Spiele und Ballsportarten: jouer au, à la, aux.",
+      "Instrumente: jouer du, de la, de l'."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: Ball oder Musik",
+      "html": "<p>Wenn du einen <b>Ball</b> hast, sagst du <b>jouer à</b>: jouer au foot. Wenn du <b>Musik</b> machst, sagst du <b>jouer de</b>: jouer de la guitare. à + le wird <b>au</b>, de + le wird <b>du</b>.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Du spielst …",
+            "Verbindung",
+            "Beispiel"
+          ],
+          [
+            [
+              "Fußball (m.)",
+              "jouer au",
+              "Il joue au foot."
+            ],
+            [
+              "Gitarre (f.)",
+              "jouer de la",
+              "Elle joue de la guitare."
+            ],
+            [
+              "Klavier (m.)",
+              "jouer du",
+              "Je joue du piano."
+            ],
+            [
+              "Karten (Pl.)",
+              "jouer aux",
+              "Ils jouent aux cartes."
+            ]
+          ],
+          [
+            1.2,
+            1.2,
+            2.0
+          ],
+          "Tabelle: jouer à oder jouer de"
+        ]
+      },
+      "caption": "Aus der Arbeit: Mon activité, c'est le foot."
+    },
+    "steps": {
+      "title": "So wählst du die Verbindung",
+      "items": [
+        "Frage dich: Ist es ein Spiel oder Sport mit Ball? Dann jouer à.",
+        "Ist es ein Instrument? Dann jouer de.",
+        "Setze au, à la, aux oder du, de la, de l' ein.",
+        "Probiere zum Schluss: Mon activité, c'est … und nenne deine eigene Aktivität."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Schreibe nicht „Mon activité a football“. Richtig ist <b>Mon activité, c'est le foot</b> oder einfach <b>Je joue au foot</b>.</p>"
+    },
+    "rule": "Ball: jouer à. Instrument: jouer de. à + le = au, de + le = du.",
+    "check": {
+      "q": "Wie sagst du: Sie spielt Gitarre?",
+      "options": [
+        {
+          "id": "a",
+          "html": "Elle joue de la guitare."
+        },
+        {
+          "id": "b",
+          "html": "Elle joue à la guitare."
+        },
+        {
+          "id": "c",
+          "html": "Elle fait la guitare."
+        }
+      ],
+      "answer": "a",
+      "why": "Bei Instrumenten steht jouer de: de la guitare."
+    }
+  },
+  "fragewoerter": {
+    "goal": "Du kannst Fragen mit où, quand, pourquoi, comment und à quelle heure bilden.",
+    "tldr": [
+      "Fragewort + est-ce que + Satz: Où est-ce que tu habites ?",
+      "Ohne Fragewort: Est-ce que tu joues au foot ?"
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Frage-Baukasten",
+      "html": "<p>Baue die Frage aus vier Teilen: <b>Fragewort</b>, <b>est-ce que</b>, <b>wer</b> und <b>Verb</b>. Zum Beispiel: Quand est-ce que le film commence ? Vor einem Vokal wird est-ce que zu <b>est-ce qu'</b>: Est-ce qu'elles font du judo ?</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Fragewort",
+            "Bedeutung",
+            "Beispiel"
+          ],
+          [
+            [
+              "où",
+              "wo, wohin",
+              "Où est-ce que tu vas ?"
+            ],
+            [
+              "quand",
+              "wann",
+              "Quand est-ce que tu rentres ?"
+            ],
+            [
+              "à quelle heure",
+              "um wie viel Uhr",
+              "À quelle heure est-ce que le film commence ?"
+            ],
+            [
+              "pourquoi",
+              "warum",
+              "Pourquoi est-ce que vous êtes en retard ?"
+            ],
+            [
+              "comment",
+              "wie",
+              "Comment est-ce que tu vas à Toulouse ?"
+            ],
+            [
+              "qu'est-ce que",
+              "was",
+              "Qu'est-ce que vous prenez ?"
+            ]
+          ],
+          [
+            1.2,
+            1.1,
+            2.4
+          ],
+          "Tabelle: Fragewörter"
+        ]
+      },
+      "caption": "Aus der Arbeit: Fragen zu Zeichnungen mit je einem Fragewort und einem Verb."
+    },
+    "steps": {
+      "title": "So bildest du die Frage",
+      "items": [
+        "Lies, was du erfragen sollst: Ort, Zeit, Grund, Art oder Sache?",
+        "Wähle das Fragewort und setze est-ce que dahinter.",
+        "Schreibe das Subjekt und das Verb in der richtigen Form dahinter.",
+        "Prüfe est-ce que vor einem Vokal: est-ce qu'."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Schreibe nicht „est-ce que elles“. Vor <b>elles, ils, il, elle, on</b> und vor jedem Vokal steht <b>est-ce qu'</b>.</p>"
+    },
+    "rule": "Fragewort + est-ce que + Subjekt + Verb. Vor Vokal: est-ce qu'.",
+    "check": {
+      "q": "Wie fragst du: Wo wohnst du?",
+      "options": [
+        {
+          "id": "a",
+          "html": "Où est-ce que tu habites ?"
+        },
+        {
+          "id": "b",
+          "html": "Est-ce que où tu habites ?"
+        },
+        {
+          "id": "c",
+          "html": "Où tu est-ce que habites ?"
+        }
+      ],
+      "answer": "a",
+      "why": "Erst das Fragewort, dann est-ce que, dann der Satz."
+    }
+  },
+  "verben": {
+    "goal": "Du kannst aller, faire, prendre, être, rentrer, commencer und arriver in der richtigen Form schreiben.",
+    "tldr": [
+      "Nach nous steht -ons, nach vous fast immer -ez.",
+      "Bei den Verben aller, être und faire musst du die Formen auswendig wissen."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: Formen wie Schlüssel",
+      "html": "<p>Jede Person hat ihren Schlüssel. <b>je vais, tu vas, il va, nous allons, vous allez, ils vont.</b> Wenn die Form nicht passt, öffnet sich der Satz nicht.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Person",
+            "aller",
+            "être",
+            "faire",
+            "prendre"
+          ],
+          [
+            [
+              "je",
+              "vais",
+              "suis",
+              "fais",
+              "prends"
+            ],
+            [
+              "tu",
+              "vas",
+              "es",
+              "fais",
+              "prends"
+            ],
+            [
+              "il/elle/on",
+              "va",
+              "est",
+              "fait",
+              "prend"
+            ],
+            [
+              "nous",
+              "allons",
+              "sommes",
+              "faisons",
+              "prenons"
+            ],
+            [
+              "vous",
+              "allez",
+              "êtes",
+              "faites",
+              "prenez"
+            ],
+            [
+              "ils/elles",
+              "vont",
+              "sont",
+              "font",
+              "prennent"
+            ]
+          ],
+          [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9
+          ],
+          "Tabelle: vier wichtige Verben"
+        ]
+      },
+      "caption": "Regelmäßig auf -er: rentrer, arriver, commencer (nous commençons)."
+    },
+    "steps": {
+      "title": "So findest du die Form",
+      "items": [
+        "Schau, wer handelt: je, tu, il, elle, on, nous, vous, ils oder elles.",
+        "Nimm die Form aus der Tabelle oder, bei -er-Verben, setze -e, -es, -e, -ons, -ez, -ent an den Stamm.",
+        "Bei commencer: nous commençons, mit Cédille.",
+        "Lies den Satz laut und prüfe, ob er richtig klingt."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Merke die Ausnahmen: <b>vous faites</b>, nicht „faisez“. Und <b>ils prennent</b> mit zwei n.</p>"
+    },
+    "rule": "je vais, nous allons, vous êtes, elles font, vous prenez, ils prennent.",
+    "check": {
+      "q": "Welche Form gehört zu vous: être?",
+      "options": [
+        {
+          "id": "a",
+          "html": "vous êtes"
+        },
+        {
+          "id": "b",
+          "html": "vous sommes"
+        },
+        {
+          "id": "c",
+          "html": "vous sont"
+        }
+      ],
+      "answer": "a",
+      "why": "Vous êtes. Vous sommes gibt es nicht."
+    }
+  },
+  "lesen": {
+    "goal": "Du kannst Fragen zu einem Text in ganzen Sätzen auf Französisch beantworten.",
+    "tldr": [
+      "Antworte nicht mit einem Wort, sondern mit Subjekt und Verb.",
+      "Nimm das Verb und das Subjekt aus der Frage mit und passe die Form an."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Spiegel",
+      "html": "<p>Die Frage ist wie ein Spiegel. Aus <b>Que fait Léa ?</b> wird <b>Léa écoute bien.</b> Aus <b>Où est le bruit ?</b> wird <b>Le bruit est dans le jardin.</b> Mini-Text: Léa est seule à la maison. À minuit, elle entend un bruit dans le jardin. Elle écoute bien. Puis elle a une idée : elle regarde par la fenêtre. Ce sont papa et maman qui rentrent !</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Frage",
+            "Antwort in einem ganzen Satz"
+          ],
+          [
+            [
+              "Que fait Léa ?",
+              "Elle écoute bien."
+            ],
+            [
+              "Où est le bruit ?",
+              "Le bruit est dans le jardin."
+            ],
+            [
+              "Quelle est l'idée de Léa ?",
+              "Elle regarde par la fenêtre."
+            ],
+            [
+              "Qu'est-ce que c'est ?",
+              "C'est papa et maman qui rentrent."
+            ]
+          ],
+          [
+            1.6,
+            2.4
+          ],
+          "Tabelle: Fragen und ganze Sätze"
+        ]
+      },
+      "caption": "Aus der Arbeit: Aufgabe 1b mit drei Fragen zum Text."
+    },
+    "steps": {
+      "title": "So antwortest du",
+      "items": [
+        "Lies die Frage und finde das Fragewort: que, où, quelle, qu'est-ce que.",
+        "Suche die Stelle im Text und lies sie noch einmal.",
+        "Schreibe einen ganzen Satz mit Subjekt und Verb. Nimm für ein Mädchen elle und für mehrere Personen ils oder elles.",
+        "Prüfe die Verbform: elle écoute, ils rentrent."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Ein einzelnes Wort wie <b>bruit</b> gibt keine Punkte. Schreibe auch nicht den Text ab, sondern baue einen eigenen Satz aus der Frage.</p>"
+    },
+    "rule": "Ganzer Satz: Subjekt + Verb + Antwort. Form passt zu elle, il, ils oder elles.",
+    "check": {
+      "q": "Welche Antwort passt zu „Que fait Léa ?“",
+      "options": [
+        {
+          "id": "a",
+          "html": "Elle écoute bien."
+        },
+        {
+          "id": "b",
+          "html": "Écouter."
+        },
+        {
+          "id": "c",
+          "html": "Dans le jardin."
+        }
+      ],
+      "answer": "a",
+      "why": "Es ist ein ganzer Satz mit Subjekt und Verb."
+    }
+  },
+  "schreiben": {
+    "goal": "Du kannst einen kurzen französischen Text über deine Aktivitäten schreiben, mit drei Sätzen zu jedem von drei Bildern.",
+    "tldr": [
+      "Pro Bild schreibst du Tag, Uhrzeit oder Ort und die Aktivität in mindestens drei ganzen Sätzen.",
+      "Beantworte auch die Fragen wann, wo und warum in deinem Text."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Tagebuch",
+      "html": "<p>Dein Text ist wie ein Tagebuch mit drei Einträgen. Jeder Eintrag hat ein Datum, einen Ort und eine Aktivität. Beispiel: <b>Mercredi, c'est le sept juin. Je suis au stade. Je fais de l'athlétisme.</b></p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Frage",
+            "Satz für den Text"
+          ],
+          [
+            [
+              "Quand ?",
+              "Mercredi, c'est le sept juin."
+            ],
+            [
+              "Où ?",
+              "Je suis au stade."
+            ],
+            [
+              "Quoi ?",
+              "Je fais de l'athlétisme."
+            ],
+            [
+              "À quelle heure ?",
+              "À dix heures trente, je suis à la piscine."
+            ],
+            [
+              "Pourquoi ?",
+              "J'aime le sport parce que c'est amusant."
+            ]
+          ],
+          [
+            1.2,
+            2.6
+          ],
+          "Tabelle: Fragen und Sätze"
+        ]
+      },
+      "caption": "Aus der Arbeit: Aufgabe 5 mit drei Bildern."
+    },
+    "steps": {
+      "title": "So schreibst du den Text",
+      "items": [
+        "Schaue ein Bild an und schreibe zuerst den Tag und das Datum auf.",
+        "Schreibe dazu den Ort und, wenn du magst, die Uhrzeit.",
+        "Schreibe die Aktivität mit faire oder jouer.",
+        "Wiederhole das für das zweite und dritte Bild.",
+        "Beantworte noch, ob deine Freunde auch Sport mögen, und warum: parce que."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Schreibe die Wochentage und Monate <b>klein</b>: mercredi, juin. Und schreibe <b>mindestens drei ganze Sätze</b> pro Bild, nicht nur Stichwörter.</p>"
+    },
+    "rule": "Drei Bilder, je drei Sätze: Tag, Ort, Aktivität. Dazu wann, wo und warum beantworten.",
+    "check": {
+      "q": "Wie schreibst du „Mittwoch, der 7. Juni“?",
+      "options": [
+        {
+          "id": "a",
+          "html": "mercredi 7 juin"
+        },
+        {
+          "id": "b",
+          "html": "Mercredi 7 Juin"
+        },
+        {
+          "id": "c",
+          "html": "MERCREDI 7 JUIN"
+        }
+      ],
+      "answer": "a",
+      "why": "Im Französischen schreibst du Tage und Monate klein."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "first",
+    "n": "Premier pas",
+    "d": "Die erste Seite geübt",
+    "rule": {
+      "type": "anyUnit"
+    }
+  },
+  {
+    "id": "perfect",
+    "n": "Sans faute",
+    "d": "Eine Runde ohne Fehler",
+    "rule": {
+      "type": "perfectRound"
+    }
+  },
+  {
+    "id": "combo",
+    "n": "En route",
+    "d": "Fünf richtige Antworten hintereinander",
+    "rule": {
+      "type": "combo",
+      "min": 5
+    }
+  },
+  {
+    "id": "streak",
+    "n": "Courage",
+    "d": "Drei Tage in Folge geübt",
+    "rule": {
+      "type": "streak",
+      "days": 3
+    }
+  },
+  {
+    "id": "boss",
+    "n": "Contrôle final",
+    "d": "Den Endgegner besiegt",
+    "rule": {
+      "type": "boss"
+    }
+  },
+  {
+    "id": "zahlen",
+    "n": "Zahlenprofi",
+    "d": "Beide Zahlenseiten mit mindestens einem Stern",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "zahlen-1",
+        "zahlen-2"
+      ]
+    }
+  },
+  {
+    "id": "aktiv",
+    "n": "Sportlerin",
+    "d": "faire und jouer mit mindestens einem Stern",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "faire",
+        "jouer"
+      ]
+    }
+  }
+]
