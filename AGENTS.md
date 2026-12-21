@@ -52,7 +52,7 @@ Regeln:
 
 - Alles liegt in der Browser-Datenbank IndexedDB (`speicher/src/backend-idb.js`, Datenbank `lernwerkstatt`). Ist sie nicht verfügbar, wechselt die App selbstständig auf `localStorage` oder zuletzt auf den Arbeitsspeicher.
 - Zwei Sammlungen: `docs` (JSON-Dokumente unter einem Schlüssel) und `log` (beliebige Ereignisse, z. B. jede beendete Runde mit App, Seite, Genauigkeit, Sternen).
-- `lernwerkstatt:profile`: Name, Klasse, XP, Serie, letzte App, Tages-XP. `lernwerkstatt:app:<id>`: XP, Sterne je Seite, Trophäen, Bestwerte der App.
+- `lernwerkstatt:profile`: Name, Klasse, XP, Serie, letzte App, Tages-XP. `lernwerkstatt:app:<id>`: XP, Sterne je Seite, Trophäen, Bestwerte der App. Dazu `eltern`: Zähler je Tag (Antworten, zu schnell, schnell und falsch, Serien, Fehler, abgebaut) und offene Fehler als Kurz-Hash, für den geplanten Eltern-Blick (`docs/spec-eltern-blick.md`, `regeln/src/eltern.js`). Kein Fragetext, keine Namen.
 - Das Schema ist offen. `openProfile(handle, defaults, { version, migrate })` und `openApp(handle, id, defaults)` sind asynchron (`await`), danach ist `store.state` synchron nutzbar, `store.save()` schreibt im Hintergrund. Gespeicherte Felder bleiben erhalten, neue Standardfelder werden beim Laden ergänzt (auch verschachtelt). Neue Felder brauchen deshalb keine Migration.
 - Eine Migration (`version` erhöhen, `migrate(old, fromVersion)`) ist nur nötig, wenn sich die Bedeutung vorhandener Felder ändert.
 - Eine neue Sammlung (z. B. für Karteikarten) braucht `DB_VERSION` in `speicher/src/constants.js` plus einen Zweig in `upgrade()` (`speicher/src/backend-idb.js`). Bestehende Sammlungen nie umbauen.

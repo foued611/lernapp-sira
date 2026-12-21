@@ -3,7 +3,7 @@
 // Aufgaben in runde/. Alles ist rein oder async über injizierte Speicher. Die Ansicht dazu steht in rahmen.js.
 import { createRound, freshPool, questionKey, taskKey, uniqueQuestions, withMissed } from '../runde/index.js';
 import { starsOf } from '../helfer/index.js';
-import { awardXP, finishRound, isRefreshDue, updateStreak, weakestUnit } from '../regeln/index.js';
+import { awardXP, elternOf, finishRound, isRefreshDue, keyHash, recordAnswer, updateStreak, weakestUnit } from '../regeln/index.js';
 import { NO_STORAGE } from './name.js';
 
 /** Aufgaben je Runde (Spec RULE-229): Lektion 8, Endgegner 12, Schnellrunde 5, Kapitel-Test 10. Blitz ist nicht enthalten. */
@@ -42,6 +42,23 @@ export function rememberRight(app, question, appStore = null) {
   const keys = Object.keys(seen);
   app.seen = keys.length > SEEN_MAX ? Object.fromEntries(keys.slice(keys.length - SEEN_MAX).map((k) => [k, true])) : seen;
   if (appStore) appStore.save();
+}
+
+/**
+ * Eltern-Blick Phase 1: verbucht eine beantwortete Frage (Zeit seit Erscheinen, richtig oder falsch) im App-Stand.
+ * Ein Fehler hier darf die Runde nie stören. Gibt den neuen Zeitstand zurück: wann die nächste Frage erschien
+ * (jetzt) und die laufende Zahl "zu schnell und falsch" in Folge.
+ */
+export function noteAnswer({ app, appStore = null, day, question, outcome, asked, now }) {
+  try {
+    const ms = Math.max(0, now - asked.at);
+    const done = recordAnswer(elternOf(app), { day, ms, kind: question.kind, outcome, key: keyHash(questionKey(question)), run: asked.run });
+    app.eltern = done.eltern;
+    if (appStore) appStore.save();
+    return { at: now, run: done.run };
+  } catch (error) {
+    return { at: now, run: 0 };
+  }
 }
 
 // Gründe für die Empfehlung, als Text. Der Code kommt aus regeln/ (weakestUnit).

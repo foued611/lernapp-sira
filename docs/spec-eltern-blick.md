@@ -1,6 +1,6 @@
 # Spec: Eltern-Blick (Lernstand und Arbeitsweise der Lernenden)
 
-Status: Entwurf zur Entscheidung, nichts davon ist gebaut. Stand 21.12.2026.
+Status: Phase 1 (Messpunkte) ist gebaut, Phase 2 bis 4 sind offen. Stand 21.12.2026.
 
 ## 1. Problem
 
@@ -79,13 +79,15 @@ Anfangswerte, nicht belegt: `T_min` Auswahlfrage 2 s, Eintippen 3 s, `RETENTION_
 
 Neue Messpunkte (Datensparsamkeit: nur was die Metriken brauchen, keine Freitexte, keine Antworten im Klartext).
 
-**Protokollzeile je Antwort** (`type: 'answer'`), ergänzt zum bestehenden Rundenprotokoll:
-`app`, `unit`, `qid` (Kennung der Frage), `kind` (choice/gap/typed), `ms`, `ok` (richtig ja/nein), `attempt` (1 oder 2).
-Dafür werden `ms`, `qid`, `kind`, `ok` und `attempt` in `FIELD_TYPES` (`speicher/src/validate.js`) mit Typ eingetragen. Ohne Eintrag akzeptiert die Prüfung sie nur als „einfache Werte“, also ohne Typkontrolle. Wichtig: Die Prüfung beim Einspielen einer Sicherung nutzt dieselbe Funktion, die Felder müssen also dort bekannt sein, sonst lässt sich die eigene Sicherung nicht einspielen.
+**Entscheidung beim Bau (weicht vom ersten Entwurf ab):** Eine Protokollzeile je Antwort war geplant. Das Protokoll hält aber nur 200 Zeilen (`DEFAULT_EVENT_LIMIT`), das wären bei ~80 Antworten pro Tag in unter drei Tagen die Rundenzeilen verdrängt. Darum wird nicht roh protokolliert, sondern direkt aggregiert. Dadurch ist die Aufbewahrung kein offenes Thema mehr, und es steht kein Fragetext im Speicher.
 
-**Tageszusammenfassung** (`eltern.days[YYYY-MM-DD]` im App-Stand): Anzahl Antworten, Anzahl zu schnell und falsch, Anzahl Serien, Anzahl Fehler, Anzahl davon abgebaut. Neues Feld in `APP_TYPES`, vom Schema geprüft.
+**Gespeichert im App-Stand** (`app.eltern`, Schema in `speicher/src/schema.js`, Logik in `regeln/src/eltern.js`):
+- `days[YYYY-MM-DD] = { n, fast, bad, series, wrong, fixed }`: Antworten, zu schnell, schnell und falsch, Durchklick-Serien, falsch, abgebaute Fehler. Höchstens 60 Tage.
+- `open[kennung] = { d, n }`: offene Fehler mit Tag des letzten Fehlers und Anzahl. Die Kennung ist ein Kurz-Hash der Frage (`keyHash`), kein Klartext. Höchstens 150, die ältesten fallen zuerst heraus.
 
-**Aufbewahrung:** Rohzeilen je Antwort nur begrenzt halten, Tageszusammenfassungen dauerhaft. Das Limit des Protokolls (`DEFAULT_EVENT_LIMIT`) ist nicht geprüft und muss vor dem Bau gelesen werden. Ein Kind mit 10 Runden à 8 Fragen erzeugt täglich ~80 Zeilen. Reicht das Limit nicht, rechnen wir beim Rundenende in die Tageszusammenfassung um und löschen Rohzeilen älter als 14 Tage.
+Erfasst werden Auswahl-, Eintipp- und Zuordnungsfragen in normalen Runden. **Nicht erfasst** sind Blitz-Runden und das Auffrischen außerhalb von Runden. Das ist Phase 2 zu klären.
+
+Folge: „Top-5-Problemstellen mit Fragetext“ (Abschnitt 7) geht mit diesen Daten **nicht**, weil kein Fragetext gespeichert wird. Dafür gibt es `missed` je Seite (Fragetexte der falsch gemachten Aufgaben), das die App schon führt. Die Oberfläche nutzt `missed` für den Text und `eltern.open` für die Wiederholzahl.
 
 **PIN:** Nur der Hash der PIN wird gespeichert (nie die PIN selbst).
 
@@ -127,7 +129,7 @@ Ansichten (Mobil 375 px zuerst, hell und dunkel):
 
 1. Soll die Lernende den Eltern-Bereich **sehen** (Schloss sichtbar) oder soll er unauffällig bleiben? Empfehlung: sichtbar, mit Hinweistext.
 2. Zählt der zweite Versuch (Auswahl) als Fehlerabbau? Empfehlung: nein, nur Eintippen oder späteres richtiges Wiederauftreten.
-3. Wie viele Tage Rohdaten sollen bleiben? Vorschlag: 14 Tage Rohzeilen, Tageszusammenfassungen dauerhaft.
+3. (erledigt) Aufbewahrung: Es gibt keine Rohzeilen, nur Tageszähler (60 Tage) und offene Fehler (150).
 4. Pilotwoche: Möchten die Eltern in den Ferien einige Tage mitbeobachten, damit wir die Schwellen an dem echten Verhalten prüfen? Ohne das sind die Anfangswerte nur Platzhalter.
 5. PIN vergessen: Zurücksetzen durch Löschen des Eltern-Datensatzes (Lernstand bleibt)? Empfehlung: ja.
 
@@ -135,7 +137,7 @@ Ansichten (Mobil 375 px zuerst, hell und dunkel):
 
 | Phase | Inhalt | Aufwand (Schätzung) |
 |---|---|---|
-| 1 | Messpunkte: `ms`, `ok`, `qid`, `attempt` je Antwort protokollieren, Tageszusammenfassung, Schema und Tests. Keine Oberfläche. Sammelt ab sofort Daten für die Kalibrierung. | klein |
+| 1 | **Gebaut.** Messpunkte je Antwort (Zeit, richtig/falsch, Fragetyp) in Tageszähler und offene Fehler, Schema, 14 Tests. Keine Oberfläche. Sammelt ab sofort Daten für die Kalibrierung. | erledigt |
 | 2 | Auswertung (reine Funktionen in `regeln/`) mit Tests je Formel aus Abschnitt 5, Schwellen in einer Konfig. | klein bis mittel |
 | 3 | Oberfläche: PIN, Übersicht, Verlauf, Problemstellen, Ferienplan, Impulse. | mittel |
 | 4 | Pilotwoche, Schwellen kalibrieren, Hinweistext für die Lernende, Doku. | Beobachtung |
@@ -145,8 +147,8 @@ Empfehlung: Phase 1 **vor** den Ferien einbauen und veröffentlichen, weil dann 
 
 ## 13. Akzeptanzkriterien (prüfbar)
 
-- Jede Antwort erzeugt genau eine Zeile mit `ms`, `ok`, `qid`, `kind`, `attempt`. Fehlt der Speicher, läuft die App weiter (wie `logEvent` heute).
-- Die Sicherung nimmt die neuen Felder an, ein alter Stand ohne diese Felder bleibt ladbar.
+- Jede beantwortete Frage zählt genau einmal in `eltern.days`. Ein Fehler beim Verbuchen stört die Runde nie.
+- Die Sicherung nimmt das neue Feld an, ein alter Stand ohne `eltern` bleibt ladbar.
 - Jede Formel aus Abschnitt 5 hat einen Test mit festen Zahlen, auch für die Grenzfälle „genau auf der Schwelle“ und „zu wenig Daten“.
 - „Schnell und richtig“ ergibt nie „Durchgeklickt“.
 - Der Eltern-Bereich ist ohne PIN nicht erreichbar, nach 5 Minuten Inaktivität gesperrt, zeigt keinen Fragetext in der Übersicht.

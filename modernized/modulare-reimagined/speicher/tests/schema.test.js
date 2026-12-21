@@ -117,3 +117,15 @@ test('SCHEMA: Der Stand des Tagesplans hat feste Typen für Schritte und beide A
   assert.equal(firstBadField(key, { plan: { 'tag-01': { done: 'move', ampel: null } } }), 'plan');
   assert.equal(firstBadField(key, { plan: 'x' }), 'plan');
 });
+
+test('SCHEMA: Die Messpunkte des Eltern-Blicks haben feste Typen', () => {
+  const key = APP_KEY;
+  const tag = { n: 10, fast: 2, bad: 1, series: 0, wrong: 3, fixed: 1 };
+  assert.equal(firstBadField(key, { eltern: { days: { '2026-12-23': tag }, open: { abc: { d: '2026-12-23', n: 1 } } } }), null);
+  assert.equal(firstBadField(key, { eltern: {} }), null);
+  assert.equal(firstBadField(key, { eltern: { days: { '2026-12-23': { ...tag, n: 'x' } } } }), 'eltern');
+  assert.equal(firstBadField(key, { eltern: { days: { '2026-12-23': { ...tag, bad: -1 } } } }), 'eltern');
+  assert.equal(firstBadField(key, { eltern: { days: { gestern: tag } } }), 'eltern');
+  assert.equal(firstBadField(key, { eltern: { open: { abc: { d: 'x', n: 1 } } } }), 'eltern');
+  assert.equal(firstBadField(key, { eltern: 'x' }), 'eltern');
+});

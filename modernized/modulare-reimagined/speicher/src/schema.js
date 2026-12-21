@@ -48,6 +48,14 @@ const isAmpel = (value) => value === undefined || value === null || ['green', 'y
 const isPlanDay = (value) => isPlain(value) && Array.isArray(value.done) && value.done.every((step) => PLAN_STEPS.includes(step))
   && value.ampel !== undefined && isAmpel(value.ampel) && isAmpel(value.ampelEn) && isAmpel(value.ampelFr);
 
+// Messpunkte für den Eltern-Blick (regeln/src/eltern.js): Zähler je Tag und offene Fehler. Kein Fragetext, nur Kennungen.
+const DAY_COUNTS = ['n', 'fast', 'bad', 'series', 'wrong', 'fixed'];
+const isElternDay = (value) => isPlain(value) && DAY_COUNTS.every((field) => value[field] === undefined || isInt(value[field]));
+const isOpenError = (value) => isPlain(value) && isDate(value.d) && isInt(value.n);
+const isEltern = (value) => isPlain(value)
+  && (value.days === undefined || (isPlain(value.days) && Object.entries(value.days).every(([day, item]) => isDate(day) && isElternDay(item))))
+  && (value.open === undefined || mapOf(isOpenError)(value.open));
+
 const APP_TYPES = {
   xp: isInt,
   stars: mapOf(isStars),
@@ -59,7 +67,8 @@ const APP_TYPES = {
   acc: mapOf(isUnit),
   refreshes: isInt,
   missed: mapOf(isTextList),
-  plan: mapOf(isPlanDay)
+  plan: mapOf(isPlanDay),
+  eltern: isEltern
 };
 
 /** Liefert das Schema für einen Schlüssel oder null, wenn der Schlüssel kein bekanntes Dokument ist. */

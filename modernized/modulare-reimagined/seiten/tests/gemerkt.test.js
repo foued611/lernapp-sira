@@ -37,3 +37,28 @@ test('SEITE-VIELFALT startRound: eine neue Lektion nimmt bekannte Aufgaben nur, 
   }
   assert.equal(keys.includes(questionKey(old)), false);
 });
+
+// Eltern-Blick Phase 1: noteAnswer verbucht Zeit und Ergebnis im App-Stand und stört die Runde nie.
+import { noteAnswer } from '../ablauf.js';
+
+test('SEITE-ELTERN noteAnswer zählt Zeit und Fehler und gibt den neuen Zeitstand zurück', () => {
+  const app = {};
+  const saves = [];
+  const frage = { kind: 'choice', label: 'Zahlen', prompt: 'Wie heißt 69?', answer: 'soixante-neuf' };
+  const erst = noteAnswer({ app, appStore: { save: () => saves.push(1) }, day: '2026-12-23', question: frage, outcome: 'bad', asked: { at: 1000, run: 0 }, now: 1400 });
+  assert.deepEqual(erst, { at: 1400, run: 1 });
+  assert.equal(app.eltern.days['2026-12-23'].bad, 1, '400 ms sind zu schnell und falsch');
+  assert.equal(saves.length, 1);
+  assert.equal(Object.keys(app.eltern.open).length, 1);
+  const zweit = noteAnswer({ app, day: '2026-12-23', question: frage, outcome: 'ok', asked: erst, now: 9400 });
+  assert.deepEqual(zweit, { at: 9400, run: 0 });
+  assert.equal(app.eltern.days['2026-12-23'].fixed, 1);
+  assert.equal(JSON.stringify(app.eltern).includes('Wie heißt'), false, 'kein Fragetext im Speicher');
+});
+
+test('SEITE-ELTERN ein Fehler beim Verbuchen bricht die Runde nicht ab', () => {
+  const app = {};
+  const stand = noteAnswer({ app, day: 'kein-tag', question: { kind: 'choice' }, outcome: 'ok', asked: { at: 0, run: 2 }, now: 50 });
+  assert.equal(stand.run, 0);
+  assert.equal(noteAnswer({ app, day: '2026-12-23', question: null, outcome: 'ok', asked: { at: 0, run: 0 }, now: 5 }).run, 0);
+});

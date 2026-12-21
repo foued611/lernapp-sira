@@ -9,7 +9,7 @@ import { NO_STORAGE, saveName } from './name.js';
 import { Ergebnis, messagesOf, resultModel, wordsFor } from './ergebnis.js';
 import { Sicherung } from './sicherung.js';
 import { onAddressBack, pageRoot, pushAddress, replaceAddress, scrollToTop, searchOf, unitFromSearch } from './adresse.js';
-import { RESET_DONE, profileDefaults, appDefaults, RIGHT, knownOf, rememberRight, bossOpen, startRound, settleRound, settleLeave, settleBlitzLeave, leaveNotice, resetStep, resetApp, recommendationOf, followingUnit, stationAfter, practisedUnits, unmetNeeds } from './ablauf.js';
+import { RESET_DONE, profileDefaults, appDefaults, RIGHT, knownOf, rememberRight, noteAnswer, bossOpen, startRound, settleRound, settleLeave, settleBlitzLeave, leaveNotice, resetStep, resetApp, recommendationOf, followingUnit, stationAfter, practisedUnits, unmetNeeds } from './ablauf.js';
 
 const h = createElement;
 
@@ -86,6 +86,8 @@ export function AppFrame({ app, profileStore, day, storage, startUnit = null }) 
   // Die Taste des Browsers folgt der Adresse. Der Ref hält followAddress aktuell, die Anmeldung bleibt einmalig.
   const followRef = useRef(null);
   useEffect(() => onAddressBack((search) => followRef.current(search)), []);
+  // Eltern-Blick Phase 1: wann die aktuelle Frage erschien und wie viele "zu schnell und falsch" in Folge kamen.
+  const askedAt = useRef({ at: 0, run: 0 });
   const logRow = (row) => (storage.handle ? storage.handle.logEvent(row) : Promise.resolve({ ok: false, error: NO_STORAGE }));
 
   function begin(mode, unit = null, group = null) {
@@ -97,6 +99,7 @@ export function AppFrame({ app, profileStore, day, storage, startUnit = null }) 
     setNotice(null);
     enterRound();
     setSession({ ...started, weak: new Set() });
+    askedAt.current = { at: Date.now(), run: 0 };
     setScreen('play');
   }
 
@@ -118,11 +121,13 @@ export function AppFrame({ app, profileStore, day, storage, startUnit = null }) 
     const step = session.round.submit(response);
     if (step.accepted && RIGHT.has(step.outcome)) rememberRight(appState, question, appStore);
     if (step.accepted && step.outcome === 'bad' && question?.unitId) session.weak.add(question.unitId);
+    if (step.accepted && step.outcome && question) askedAt.current = noteAnswer({ app: appState, appStore, day, question, outcome: step.outcome, asked: askedAt.current, now: Date.now() });
     bump();
   }
 
   async function advance() {
     const step = session.round.next();
+    askedAt.current = { ...askedAt.current, at: Date.now() };
     if (!step.done) {
       bump();
       return;

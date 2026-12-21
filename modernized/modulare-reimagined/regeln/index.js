@@ -8,3 +8,4 @@ export * from './src/round.js';
 export * from './src/trophies.js';
 export * from './src/missions.js';
 export * from './src/plan.js';
+export * from './src/eltern.js';
