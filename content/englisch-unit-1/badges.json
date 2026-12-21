@@ -1,0 +1,84 @@
+[
+  {
+    "id": "first",
+    "n": "Erster Schritt",
+    "d": "Die erste Seite geübt",
+    "rule": {
+      "type": "anyUnit"
+    }
+  },
+  {
+    "id": "perfect",
+    "n": "Fehlerfrei",
+    "d": "Eine Runde ohne Fehler",
+    "rule": {
+      "type": "perfectRound"
+    }
+  },
+  {
+    "id": "combo",
+    "n": "Im Lauf",
+    "d": "Fünf richtige Antworten hintereinander",
+    "rule": {
+      "type": "combo",
+      "min": 5
+    }
+  },
+  {
+    "id": "streak",
+    "n": "Dranbleiben",
+    "d": "Drei Tage in Folge geübt",
+    "rule": {
+      "type": "streak",
+      "days": 3
+    }
+  },
+  {
+    "id": "boss",
+    "n": "Final Check",
+    "d": "Den Endgegner besiegt",
+    "rule": {
+      "type": "boss"
+    }
+  },
+  {
+    "id": "vokabeln",
+    "n": "Wörter-Profi",
+    "d": "Alle Vokabelseiten mit mindestens einem Stern",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "vok-1",
+        "vok-2",
+        "vok-kompass",
+        "vok-3",
+        "vok-4",
+        "vok-5"
+      ]
+    }
+  },
+  {
+    "id": "zeiten",
+    "n": "Zeiten-Meisterin",
+    "d": "Beide Lückentext-Seiten mit mindestens einem Stern",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "luecke-1",
+        "luecke-2"
+      ]
+    }
+  },
+  {
+    "id": "mail",
+    "n": "E-Mail-Profi",
+    "d": "Beide E-Mail-Seiten mit mindestens einem Stern",
+    "rule": {
+      "type": "units",
+      "ids": [
+        "mail-aufbau",
+        "mail-london"
+      ]
+    }
+  }
+]

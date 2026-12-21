@@ -1,0 +1,872 @@
+{
+  "vok-1": {
+    "goal": "Du kannst die 11 Wörter von Seite 173 oben auf Englisch und Deutsch und schreibst sie richtig.",
+    "tldr": [
+      "Diese Seite hat 11 Wörter aus Unit 1 von English G Access 3 (Seite 173 oben).",
+      "Du lernst jedes Wort in drei Aufgaben: Lücke im Satz, Englisch zu Deutsch und Deutsch zu Englisch."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine kurze Geschichte",
+      "html": "<p>Lies die Geschichte laut. Die fetten Wörter sind neu auf dieser Seite.</p><p>On a school trip to London, Mia sees a <b>huge</b> <b>cathedral</b> and a <b>palace</b>. The view is <b>amazing</b>. The guide explains the building and Mia says: \"<b>I see.</b>\" A friend from Wales, who speaks <b>Welsh</b>, sends her a message from the <b>western</b> part of Britain. Mia will <b>reply</b> <b>as soon as</b> she finds the <b>lift</b> down from the tower. Wales lies in the west of <b>Europe</b>.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Englisch",
+            "Deutsch"
+          ],
+          [
+            [
+              "huge",
+              "riesig, sehr groß"
+            ],
+            [
+              "as soon as",
+              "sobald, sowie"
+            ],
+            [
+              "cathedral",
+              "Kathedrale, Dom"
+            ],
+            [
+              "palace",
+              "Palast, Schloss"
+            ],
+            [
+              "Welsh",
+              "Walisisch"
+            ],
+            [
+              "(to) reply (to)",
+              "antworten (auf)"
+            ]
+          ],
+          [
+            1.4,
+            1.4
+          ],
+          "Tabelle: sechs Wörter von Seite 173 oben"
+        ]
+      },
+      "caption": "Diese sechs Wörter lernst du zuerst. Alle Wörter der Seite stehen im Merkzettel."
+    },
+    "steps": {
+      "title": "So lernst du diese Seite",
+      "items": [
+        "Lies die Geschichte oben laut. Achte auf die fetten Wörter.",
+        "Lies den Merkzettel Wort für Wort und setze ein Häkchen bei jedem Wort, das du schon sicher kannst.",
+        "Decke die deutsche Seite ab und sage jedes englische Wort laut. Dann decke das Englische ab und sage das deutsche Wort.",
+        "Schreibe die schwierigen Wörter einmal auf einen bunten Zettel und male ein kleines Bild dazu.",
+        "Starte danach die Runde. Falsche Antworten kommen noch einmal."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Welsh ist die Sprache und das Adjektiv, Wales ist das Land. Beide schreibst du groß. Und „lift“ heißt in Großbritannien Aufzug, nicht nur „heben“.</p>"
+    },
+    "rule": "huge = riesig, amazing = erstaunlich, palace = Palast, lift = Aufzug. Nach reply steht to.",
+    "check": {
+      "q": "Wie sagst du „Aha, ich verstehe!“?",
+      "options": [
+        {
+          "id": "a",
+          "html": "I see."
+        },
+        {
+          "id": "b",
+          "html": "I look."
+        },
+        {
+          "id": "c",
+          "html": "I watch."
+        }
+      ],
+      "answer": "a",
+      "why": "Mit I see. sagst du, dass du etwas verstanden hast. Mit look oder watch schaust du nur etwas an."
+    }
+  },
+  "vok-2": {
+    "goal": "Du kannst die 12 Wörter von Seite 173 unten auf Englisch und Deutsch und schreibst sie richtig.",
+    "tldr": [
+      "Diese Seite hat 12 Wörter aus Unit 1 von English G Access 3 (Seite 173 unten).",
+      "Du lernst jedes Wort in drei Aufgaben: Lücke im Satz, Englisch zu Deutsch und Deutsch zu Englisch."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine kurze Geschichte",
+      "html": "<p>Lies die Geschichte laut. Die fetten Wörter sind neu auf dieser Seite.</p><p>Ben is <b>into</b> detective stories. A friend asks him: \"<b>How do you know</b> so much about crime?\" Ben reads every <b>post</b> on a detective blog. Last night he found a <b>clue</b> in a photo of the city <b>skyline</b>: a light in the <b>darkness</b>. He says: \"It is <b>false</b> that the thief ran <b>south</b>.\" On Saturday he wants to <b>enjoy</b> the <b>carnival</b>, but first he has a <b>test</b> at school. <b>By the way</b>, he got a good mark.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Englisch",
+            "Deutsch"
+          ],
+          [
+            [
+              "How do you know …?",
+              "Woher weißt/kennst du …?"
+            ],
+            [
+              "post",
+              "Posting (auf Blog), Blog-Eintrag"
+            ],
+            [
+              "carnival",
+              "Karneval, Fasching"
+            ],
+            [
+              "test",
+              "Test (Prüfung)"
+            ],
+            [
+              "(to) be into sth.",
+              "etwas mögen, auf etwas stehen"
+            ],
+            [
+              "(to) enjoy",
+              "genießen"
+            ]
+          ],
+          [
+            1.4,
+            1.4
+          ],
+          "Tabelle: sechs Wörter von Seite 173 unten"
+        ]
+      },
+      "caption": "Diese sechs Wörter lernst du zuerst. Alle Wörter der Seite stehen im Merkzettel."
+    },
+    "steps": {
+      "title": "So lernst du diese Seite",
+      "items": [
+        "Lies die Geschichte oben laut. Achte auf die fetten Wörter.",
+        "Lies den Merkzettel Wort für Wort und setze ein Häkchen bei jedem Wort, das du schon sicher kannst.",
+        "Decke die deutsche Seite ab und sage jedes englische Wort laut. Dann decke das Englische ab und sage das deutsche Wort.",
+        "Schreibe die schwierigen Wörter einmal auf einen bunten Zettel und male ein kleines Bild dazu.",
+        "Starte danach die Runde. Falsche Antworten kommen noch einmal."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>(to) enjoy braucht ein Objekt: „I enjoyed the film“. Und false ist das Gegenteil von true. Eine Aussage ist true (wahr) oder false (unwahr). Für „das ist ein Fehler“ sagst du eher wrong.</p>"
+    },
+    "rule": "by the way = übrigens, clue = Hinweis, false = falsch (nicht wahr). be into sth. = auf etwas stehen.",
+    "check": {
+      "q": "Welcher Satz ist richtig?",
+      "options": [
+        {
+          "id": "a",
+          "html": "I really enjoyed the film."
+        },
+        {
+          "id": "b",
+          "html": "I really enjoyed."
+        },
+        {
+          "id": "c",
+          "html": "I really enjoyed in the film."
+        }
+      ],
+      "answer": "a",
+      "why": "enjoy braucht ein Objekt direkt dahinter. Ein „in“ ist falsch."
+    }
+  },
+  "vok-kompass": {
+    "goal": "Du kannst die acht Himmelsrichtungen auf Englisch sagen und schreiben.",
+    "tldr": [
+      "Es gibt vier Hauptrichtungen: north, east, south und west.",
+      "Dazwischen liegen vier Zusammensetzungen wie north-west."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Kompass",
+      "html": "<p>Oben ist <b>north</b>, rechts <b>east</b>, unten <b>south</b> und links <b>west</b>. Zwischen zwei Hauptrichtungen steht eine Zusammensetzung: <b>north-east</b> liegt zwischen north und east.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Englisch",
+            "Deutsch"
+          ],
+          [
+            [
+              "north",
+              "Norden"
+            ],
+            [
+              "east",
+              "Osten"
+            ],
+            [
+              "south",
+              "Süden"
+            ],
+            [
+              "west",
+              "Westen"
+            ],
+            [
+              "north-west",
+              "Nordwesten"
+            ],
+            [
+              "south-east",
+              "Südosten"
+            ]
+          ],
+          [
+            1.4,
+            1.4
+          ],
+          "Tabelle: Himmelsrichtungen"
+        ]
+      },
+      "caption": "Erst die Nord-Süd-Richtung, dann die Ost-West-Richtung."
+    },
+    "steps": {
+      "title": "So lernst du die Richtungen",
+      "items": [
+        "Zeichne einen Kompass in dein Heft und schreibe die vier Hauptrichtungen auf Englisch dazu.",
+        "Trage dazwischen die vier Zusammensetzungen ein. Immer erst north oder south, dann east oder west.",
+        "Sprich sie laut: north, east, south, west. Das th in north und south sprichst du wie in thanks.",
+        "Starte danach die Runde."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Die Zusammensetzungen heißen north-west, nicht „west-north“. Und das th spricht man nicht wie ein „s“.</p>"
+    },
+    "rule": "Erst north oder south, dann east oder west: north-west, south-east.",
+    "check": {
+      "q": "Wie heißt Südosten auf Englisch?",
+      "options": [
+        {
+          "id": "a",
+          "html": "south-east"
+        },
+        {
+          "id": "b",
+          "html": "east-south"
+        },
+        {
+          "id": "c",
+          "html": "south-west"
+        }
+      ],
+      "answer": "a",
+      "why": "Erst die Nord-Süd-Richtung, dann die Ost-West-Richtung: south-east. south-west ist der Südwesten."
+    }
+  },
+  "vok-3": {
+    "goal": "Du kannst die 12 Wörter von Seite 174 oben auf Englisch und Deutsch und schreibst sie richtig.",
+    "tldr": [
+      "Diese Seite hat 12 Wörter aus Unit 1 von English G Access 3 (Seite 174 oben).",
+      "Du lernst jedes Wort in drei Aufgaben: Lücke im Satz, Englisch zu Deutsch und Deutsch zu Englisch."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine kurze Geschichte",
+      "html": "<p>Lies die Geschichte laut. Die fetten Wörter sind neu auf dieser Seite.</p><p>Lena and her family are on holiday in London. They <b>stay</b> in a small hotel and take the <b>underground</b>. Londoners call it <b>the Tube</b>. Her dad looks at the <b>timetable</b>. Today they visit a <b>gallery</b> and eat in a <b>restaurant</b>. Lena's red coat and blue bag <b>go together</b>. She makes <b>small talk</b> with a girl and learns about her <b>culture</b>. She did not <b>expect</b> that. In her notebook she puts the <b>stress mark</b> in front of the syllable with the <b>stress</b>.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Englisch",
+            "Deutsch"
+          ],
+          [
+            [
+              "(to) go together",
+              "zusammenpassen"
+            ],
+            [
+              "the Tube",
+              "die U-Bahn (in London)"
+            ],
+            [
+              "the underground",
+              "die U-Bahn"
+            ],
+            [
+              "(to) stay (at/with)",
+              "(vorübergehend) wohnen, übernachten (in/bei)"
+            ],
+            [
+              "timetable",
+              "1. Stundenplan"
+            ],
+            [
+              "gallery",
+              "Galerie"
+            ]
+          ],
+          [
+            1.4,
+            1.4
+          ],
+          "Tabelle: sechs Wörter von Seite 174 oben"
+        ]
+      },
+      "caption": "Diese sechs Wörter lernst du zuerst. Alle Wörter der Seite stehen im Merkzettel."
+    },
+    "steps": {
+      "title": "So lernst du diese Seite",
+      "items": [
+        "Lies die Geschichte oben laut. Achte auf die fetten Wörter.",
+        "Lies den Merkzettel Wort für Wort und setze ein Häkchen bei jedem Wort, das du schon sicher kannst.",
+        "Decke die deutsche Seite ab und sage jedes englische Wort laut. Dann decke das Englische ab und sage das deutsche Wort.",
+        "Schreibe die schwierigen Wörter einmal auf einen bunten Zettel und male ein kleines Bild dazu.",
+        "Starte danach die Runde. Falsche Antworten kommen noch einmal."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Im Englischen fährst du <b>on</b> the Tube, im Deutschen „in“ der U-Bahn. timetable heißt Stundenplan und Fahrplan. Und stress heißt hier Betonung, nicht Ärger.</p>"
+    },
+    "rule": "the Tube = die Londoner U-Bahn, timetable = Fahrplan, stress = Betonung, culture = Kultur.",
+    "check": {
+      "q": "Wie sagst du „Wir fahren in London mit der U-Bahn“?",
+      "options": [
+        {
+          "id": "a",
+          "html": "We go on the Tube."
+        },
+        {
+          "id": "b",
+          "html": "We go in the Tube."
+        },
+        {
+          "id": "c",
+          "html": "We go with the Tube."
+        }
+      ],
+      "answer": "a",
+      "why": "Bei der U-Bahn sagt man im Englischen on the Tube. Im Deutschen heißt es dagegen „in der U-Bahn“."
+    }
+  },
+  "vok-4": {
+    "goal": "Du kannst die 12 Wörter von Seite 174, Part B auf Englisch und Deutsch und schreibst sie richtig.",
+    "tldr": [
+      "Diese Seite hat 12 Wörter aus Unit 1 von English G Access 3 (Seite 174, Part B).",
+      "Du lernst jedes Wort in drei Aufgaben: Lücke im Satz, Englisch zu Deutsch und Deutsch zu Englisch."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine kurze Geschichte",
+      "html": "<p>Lies die Geschichte laut. Die fetten Wörter sind neu auf dieser Seite.</p><p>Tom plans a day in London. Tower Bridge is a famous <b>attraction</b>. At the <b>Natural History</b> Museum the <b>entry</b> is free. <b>In fact</b>, many museums in the <b>UK</b> are free. Tom reads a <b>fact</b> about a <b>tortoise</b>: it can live for a very long time. He wants to <b>reserve</b> a table for lunch. Fifty <b>steps</b> lead to the top, and the <b>figure</b> is on a sign. Tom has <b>less</b> money than his sister, but this is his <b>chance</b> to see London.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Englisch",
+            "Deutsch"
+          ],
+          [
+            [
+              "attraction",
+              "Attraktion"
+            ],
+            [
+              "natural history",
+              "Naturkunde"
+            ],
+            [
+              "entry",
+              "Eintritt, Zutritt"
+            ],
+            [
+              "in fact",
+              "eigentlich, in Wirklichkeit"
+            ],
+            [
+              "fact",
+              "Tatsache, Fakt"
+            ],
+            [
+              "the UK (the United Kingdom)",
+              "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)"
+            ]
+          ],
+          [
+            1.4,
+            1.4
+          ],
+          "Tabelle: sechs Wörter von Seite 174, Part B"
+        ]
+      },
+      "caption": "Diese sechs Wörter lernst du zuerst. Alle Wörter der Seite stehen im Merkzettel."
+    },
+    "steps": {
+      "title": "So lernst du diese Seite",
+      "items": [
+        "Lies die Geschichte oben laut. Achte auf die fetten Wörter.",
+        "Lies den Merkzettel Wort für Wort und setze ein Häkchen bei jedem Wort, das du schon sicher kannst.",
+        "Decke die deutsche Seite ab und sage jedes englische Wort laut. Dann decke das Englische ab und sage das deutsche Wort.",
+        "Schreibe die schwierigen Wörter einmal auf einen bunten Zettel und male ein kleines Bild dazu.",
+        "Starte danach die Runde. Falsche Antworten kommen noch einmal."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>step hat zwei Bedeutungen: Stufe und Schritt. Und in fact heißt „eigentlich, in Wirklichkeit“, nicht „tatsächlich“ als Antwort auf eine Frage.</p>"
+    },
+    "rule": "attraction = Attraktion, fact = Tatsache, step = Stufe oder Schritt, chance = Gelegenheit, less = weniger.",
+    "check": {
+      "q": "Was bedeutet step in „Be careful, the last step is wet“?",
+      "options": [
+        {
+          "id": "a",
+          "html": "Stufe"
+        },
+        {
+          "id": "b",
+          "html": "Schritt"
+        },
+        {
+          "id": "c",
+          "html": "Zahl"
+        }
+      ],
+      "answer": "a",
+      "why": "Im Satz geht es um eine Treppe. Dann heißt step Stufe. Mit Schritt ist ein Schritt in einem Plan gemeint."
+    }
+  },
+  "vok-5": {
+    "goal": "Du kannst die 10 Wörter von Seite 175 bis „during“ auf Englisch und Deutsch und schreibst sie richtig.",
+    "tldr": [
+      "Diese Seite hat 10 Wörter aus Unit 1 von English G Access 3 (Seite 175 bis „during“).",
+      "Du lernst jedes Wort in drei Aufgaben: Lücke im Satz, Englisch zu Deutsch und Deutsch zu Englisch."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine kurze Geschichte",
+      "html": "<p>Lies die Geschichte laut. Die fetten Wörter sind neu auf dieser Seite.</p><p>A <b>family of four</b> visits the Houses of <b>Parliament</b> at <b>Christmas</b>. They buy their tickets at the <b>ticket office</b>. An <b>adult</b> pays more than a child. <b>During</b> the tour the guide gives every <b>detail</b>. The tickets are <b>on top of each other</b> in Dad's bag. <b>While</b> the guide talks, everybody takes photos, but not all <b>at one time</b>.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Englisch",
+            "Deutsch"
+          ],
+          [
+            [
+              "on top of each other",
+              "übereinander"
+            ],
+            [
+              "parliament",
+              "Parlament"
+            ],
+            [
+              "at one time",
+              "zur selben Zeit, gleichzeitig"
+            ],
+            [
+              "Christmas",
+              "Weihnachten"
+            ],
+            [
+              "ticket office",
+              "Fahrkartenschalter"
+            ],
+            [
+              "detail",
+              "Detail, Einzelheit"
+            ]
+          ],
+          [
+            1.4,
+            1.4
+          ],
+          "Tabelle: sechs Wörter von Seite 175 bis „during“"
+        ]
+      },
+      "caption": "Diese sechs Wörter lernst du zuerst. Alle Wörter der Seite stehen im Merkzettel."
+    },
+    "steps": {
+      "title": "So lernst du diese Seite",
+      "items": [
+        "Lies die Geschichte oben laut. Achte auf die fetten Wörter.",
+        "Lies den Merkzettel Wort für Wort und setze ein Häkchen bei jedem Wort, das du schon sicher kannst.",
+        "Decke die deutsche Seite ab und sage jedes englische Wort laut. Dann decke das Englische ab und sage das deutsche Wort.",
+        "Schreibe die schwierigen Wörter einmal auf einen bunten Zettel und male ein kleines Bild dazu.",
+        "Starte danach die Runde. Falsche Antworten kommen noch einmal."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Vor einem Nomen steht <b>during</b>: „during the film“. Vor einem ganzen Satz mit Subjekt und Verb steht <b>while</b>: „while we were watching the film“.</p>"
+    },
+    "rule": "during + Nomen, while + Satz. ticket office = Kasse, adult = Erwachsene(r).",
+    "check": {
+      "q": "Welcher Satz ist richtig?",
+      "options": [
+        {
+          "id": "a",
+          "html": "I fell asleep during the film."
+        },
+        {
+          "id": "b",
+          "html": "I fell asleep while the film."
+        },
+        {
+          "id": "c",
+          "html": "I fell asleep during we watched the film."
+        }
+      ],
+      "answer": "a",
+      "why": "Vor einem Nomen (the film) steht during. Vor einem Satz mit Subjekt und Verb würde while stehen."
+    }
+  },
+  "luecke-1": {
+    "goal": "Du kannst in Lückensätzen entscheiden, ob der Simple Past oder das Present Perfect passt, und die richtige Verbform einsetzen.",
+    "tldr": [
+      "Mit einer festen Zeit wie yesterday, last summer oder two years ago steht der Simple Past.",
+      "Ohne feste Zeit, mit ever, never, just, already oder yet, steht das Present Perfect: have oder has plus die 3. Form."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Fotoalbum",
+      "html": "<p>Ein Foto mit einem Datum auf der Rückseite ist der <b>Simple Past</b>: Das war letzten Sommer. Ein Foto ohne Datum, das du zeigst, weil es jetzt wichtig ist, ist das <b>Present Perfect</b>: Ich war schon einmal dort.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Signalwörter",
+            "Zeitform",
+            "Beispiel"
+          ],
+          [
+            [
+              "yesterday, last summer, ago, in 2019",
+              "Simple Past",
+              "We visited Tower Bridge last summer."
+            ],
+            [
+              "ever, never, just, already, yet",
+              "Present Perfect",
+              "Have you ever seen a tortoise?"
+            ],
+            [
+              "When …?",
+              "Simple Past",
+              "When did you arrive?"
+            ]
+          ],
+          [
+            1.5,
+            1.1,
+            1.7
+          ],
+          "Tabelle: Signalwörter und die passende Zeitform"
+        ]
+      },
+      "caption": "Erst das Signalwort suchen, dann die Zeitform wählen."
+    },
+    "steps": {
+      "title": "So füllst du eine Lücke",
+      "items": [
+        "Lies den ganzen Satz und suche ein Signalwort: eine feste Zeit oder ever, never, just, already, yet.",
+        "Feste Zeit? Dann Simple Past. Bei regelmäßigen Verben hängst du -ed an, bei unregelmäßigen nimmst du die 2. Form.",
+        "Ohne feste Zeit? Dann have oder has plus die 3. Form.",
+        "Prüfe zuletzt: Passt die Form zu I, you, he, she, it, we oder they?"
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Bei unregelmäßigen Verben unterscheiden sich die 2. und die 3. Form: go, went, gone, see, saw, seen, take, took, taken. Im Present Perfect brauchst du die 3. Form: „have taken“, nicht „have took“.</p>"
+    },
+    "rule": "Feste Zeit: Simple Past. Ohne Zeitpunkt, mit ever, never, just, already oder yet: have oder has plus 3. Form.",
+    "check": {
+      "q": "Welcher Satz ist richtig?",
+      "options": [
+        {
+          "id": "a",
+          "html": "We visited the cathedral last week."
+        },
+        {
+          "id": "b",
+          "html": "We have visited the cathedral last week."
+        },
+        {
+          "id": "c",
+          "html": "We visit the cathedral last week."
+        }
+      ],
+      "answer": "a",
+      "why": "Mit last week steht eine feste Zeit in der Vergangenheit. Dann steht der Simple Past: visited."
+    }
+  },
+  "luecke-2": {
+    "goal": "Du kannst einen zusammenhängenden Text mit Lücken ergänzen und für jeden Satz zwischen Simple Past und Present Perfect wählen.",
+    "tldr": [
+      "Bei einem Lückentext liest du erst den ganzen Text und prüfst dann Satz für Satz die Zeitangabe.",
+      "Jeder Satz hat sein eigenes Signal: eine feste Zeit oder ein Wort wie never, just, already und yet."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: die E-Mail von Jo an Sam",
+      "html": "<p>Jo schreibt aus London an ihren Cousin. Der Aufbau gleicht der Übung „A message from London“ in deinem Buch (Part A Practice). In den Aufgaben ergänzt du die Sätze 1 bis 12 dieser E-Mail:</p><p>1 Hi Sam, I … (arrive) in London last Friday. 2 I … (not/be) here before, so everything is new. 3 On Saturday we … (visit) the Natural History Museum. 4 There I … (see) a huge dinosaur. 5 Afterwards we … (take) the Tube to a restaurant. 6 I have never … (eat) fish and chips before, but now I love them. 7 My aunt has just … (reserve) a table for tomorrow. 8 Yesterday it … (rain) all day, so we stayed inside. 9 I … (not/finish) my postcards yet. 10 Last night we … (go) to the cinema. 11 I have already … (write) three postcards to my friends. 12 Did you … (enjoy) your trip to Wales last year?</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Satz",
+            "Signal",
+            "Zeitform"
+          ],
+          [
+            [
+              "1, 3, 4, 5, 8, 10",
+              "last Friday, On Saturday, There (am Samstag), Afterwards, Yesterday, Last night",
+              "Simple Past"
+            ],
+            [
+              "2, 6, 7, 9, 11",
+              "before, never, just, yet, already",
+              "Present Perfect"
+            ],
+            [
+              "12",
+              "last year in einer Frage mit did",
+              "Simple Past (Grundform nach did)"
+            ]
+          ],
+          [
+            1,
+            2.2,
+            1.6
+          ],
+          "Tabelle: Signale in der E-Mail von Jo"
+        ]
+      },
+      "caption": "In einem Text wechseln die Zeitformen von Satz zu Satz."
+    },
+    "steps": {
+      "title": "So gehst du vor",
+      "items": [
+        "Lies die ganze E-Mail oben einmal durch, ohne etwas zu ergänzen.",
+        "Unterstreiche in jedem Satz das Signal: eine feste Zeit oder ever, never, just, already, yet, before.",
+        "Entscheide bei jedem Satz einzeln: Simple Past oder Present Perfect.",
+        "Setze die Form ein. Prüfe bei Verneinungen das Hilfsverb: have not oder did not.",
+        "Lies den Text am Ende noch einmal als Ganzes. Klingt er richtig?"
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Nicht jeder Satz in einem Text hat dieselbe Zeitform. Auch nach einem Satz im Present Perfect kann der nächste im Simple Past stehen, wenn dort eine feste Zeit steht. Und nach <b>did</b> steht immer die Grundform.</p>"
+    },
+    "rule": "Jeder Satz einzeln: feste Zeit = Simple Past, ohne Zeitpunkt = Present Perfect. Nach did steht die Grundform.",
+    "check": {
+      "q": "Welche Lösung passt: „I … a huge dinosaur there on Saturday.“?",
+      "options": [
+        {
+          "id": "a",
+          "html": "saw"
+        },
+        {
+          "id": "b",
+          "html": "have seen"
+        },
+        {
+          "id": "c",
+          "html": "see"
+        }
+      ],
+      "answer": "a",
+      "why": "on Saturday ist eine feste Zeit. Dann steht der Simple Past: see, saw."
+    }
+  },
+  "mail-aufbau": {
+    "goal": "Du kannst eine E-Mail richtig aufbauen: Betreff, Anrede, Einleitung, Hauptteil, Schluss und Gruß.",
+    "tldr": [
+      "Eine gute E-Mail ist freundlich, klar und kurz.",
+      "In der Arbeit schreibst du etwa 120 Wörter und nennst mindestens drei Attraktionen."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: ein Sandwich",
+      "html": "<p>Das obere Brot sind Betreff, Anrede und <b>Einleitung</b>. Der Belag ist der <b>Hauptteil</b>, dort steckt der Inhalt. Das untere Brot sind <b>Schluss</b> und Gruß mit deinem Namen. Ohne Brot fällt alles auseinander.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Teil",
+            "Was steht da?",
+            "Beispiel"
+          ],
+          [
+            [
+              "Betreff",
+              "kurzer Titel",
+              "My weekend in London"
+            ],
+            [
+              "Anrede",
+              "freundlicher Anfang",
+              "Hi Sophie,"
+            ],
+            [
+              "Einleitung",
+              "Dank und Grund",
+              "Thanks for your email!"
+            ],
+            [
+              "Hauptteil",
+              "deine Infos, mindestens drei Attraktionen",
+              "Last Saturday I visited …"
+            ],
+            [
+              "Schluss",
+              "Frage oder Bitte",
+              "Write back soon!"
+            ],
+            [
+              "Gruß",
+              "freundliches Ende und Name",
+              "Best wishes, Anna"
+            ]
+          ],
+          [
+            1,
+            1.6,
+            1.7
+          ],
+          "Tabelle: die Teile einer E-Mail"
+        ]
+      },
+      "caption": "Schreibe die Teile in dieser Reihenfolge."
+    },
+    "steps": {
+      "title": "So schreibst du die E-Mail",
+      "items": [
+        "Schreibe zuerst den Betreff und die Anrede: Hi, der Name und ein Komma.",
+        "Schreibe zwei Sätze Einleitung: Danke für die E-Mail und der Grund, warum du schreibst.",
+        "Wähle im Hauptteil mindestens drei Attraktionen und schreibe zu jeder einen Satz mit einer Einzelheit.",
+        "Achte auf die Zeitformen: Simple Past für das, was an einem Tag geschah, Present Perfect für Erfahrungen ohne Zeitpunkt.",
+        "Beende die E-Mail mit einer Frage oder Bitte, einem Gruß wie Best wishes, und deinem Namen.",
+        "Zähle die Wörter und lies alles noch einmal: Prüfe auf Fehler."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Viele vergessen den Betreff oder den Gruß und schreiben nur Namen von Orten. Schreibe zu jeder Attraktion einen ganzen Satz. Und achte darauf, dass du <b>last Saturday</b> immer mit dem Simple Past verbindest.</p>"
+    },
+    "rule": "Betreff, Anrede, Einleitung, Hauptteil, Schluss, Gruß und Name. Etwa 120 Wörter, mindestens drei Attraktionen.",
+    "check": {
+      "q": "Wo nennst du die Attraktionen in London?",
+      "options": [
+        {
+          "id": "a",
+          "html": "im Hauptteil"
+        },
+        {
+          "id": "b",
+          "html": "im Betreff"
+        },
+        {
+          "id": "c",
+          "html": "nur im Gruß"
+        }
+      ],
+      "answer": "a",
+      "why": "Der Hauptteil enthält den Inhalt deiner E-Mail. Dort schreibst du zu jeder Attraktion einen Satz."
+    }
+  },
+  "mail-london": {
+    "goal": "Du kannst mindestens drei Attraktionen in London nennen und zu jeder einen Satz in der richtigen Zeitform schreiben.",
+    "tldr": [
+      "Für die E-Mail brauchst du mindestens drei Attraktionen in London.",
+      "Zu jeder Attraktion schreibst du einen ganzen Satz mit einer Einzelheit."
+    ],
+    "analogy": {
+      "title": "Stell dir vor: eine Postkarte",
+      "html": "<p>Auf einer Postkarte schreibst du nicht nur „Tower Bridge“. Du schreibst, was du dort gesehen oder gemacht hast. So machst du auch aus jeder <b>attraction</b> in deiner E-Mail einen Satz.</p>"
+    },
+    "figure": {
+      "diagram": {
+        "name": "tableDiagram",
+        "args": [
+          [
+            "Attraktion",
+            "Das ist …",
+            "Satz für die E-Mail"
+          ],
+          [
+            [
+              "the Natural History Museum",
+              "ein Museum mit Dinosauriern, Eintritt frei",
+              "I saw a huge dinosaur there, and entry was free."
+            ],
+            [
+              "Big Ben",
+              "Glocke im Turm am Parlament, man kann hoch steigen",
+              "We heard Big Ben ring out the hour."
+            ],
+            [
+              "the London Eye",
+              "ein Riesenrad, langsam wie eine Schildkröte",
+              "On the London Eye we had an amazing view."
+            ],
+            [
+              "the Tower of London",
+              "Palast, Gefängnis, Raben und Kronjuwelen",
+              "At the Tower of London I have never seen so many ravens."
+            ],
+            [
+              "Tower Bridge",
+              "eine Brücke mit zwei Türmen",
+              "We walked across Tower Bridge last Saturday."
+            ],
+            [
+              "the Shard",
+              "ein sehr hohes Haus mit Aussicht",
+              "I have never been up the Shard."
+            ]
+          ],
+          [
+            1.4,
+            1.5,
+            2.1
+          ],
+          "Tabelle: sechs Attraktionen mit Beispielsatz"
+        ]
+      },
+      "caption": "Die ersten vier sind die Attraktionen aus Part B deines Buchs. Wähle mindestens drei und schreibe eigene Sätze."
+    },
+    "steps": {
+      "title": "So schreibst du zu jeder Attraktion",
+      "items": [
+        "Wähle mindestens drei Attraktionen aus Unit 1, über die du etwas sagen kannst.",
+        "Schreibe zu jeder einen Satz mit einer Einzelheit: Was gibt es dort, was hast du gesehen?",
+        "Erzählst du von einem Ausflug mit festem Tag, nimmst du den Simple Past. Sprichst du von einer Erfahrung ohne Zeitpunkt, nimmst du das Present Perfect.",
+        "Verbinde die Sätze mit Wörtern wie and, but und by the way."
+      ]
+    },
+    "pitfall": {
+      "html": "<p>Ein bloßer Name wie „Tower Bridge“ gibt keinen Punkt. Schreibe einen ganzen Satz. Und mische die Zeitformen nicht: „Last Sunday we have visited“ ist falsch.</p>"
+    },
+    "rule": "Mindestens drei Attraktionen, zu jeder ein ganzer Satz mit Einzelheit und passender Zeitform.",
+    "check": {
+      "q": "Welcher Satz ist für die E-Mail am besten?",
+      "options": [
+        {
+          "id": "a",
+          "html": "Last Sunday we visited Tower Bridge and took a lot of photos."
+        },
+        {
+          "id": "b",
+          "html": "Tower Bridge."
+        },
+        {
+          "id": "c",
+          "html": "Last Sunday we have visited Tower Bridge."
+        }
+      ],
+      "answer": "a",
+      "why": "Ein ganzer Satz mit Einzelheit und passender Zeitform bringt Punkte. Ein Name allein nicht, und have visited passt nicht zu Last Sunday."
+    }
+  }
+}

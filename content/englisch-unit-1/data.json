@@ -1,0 +1,3093 @@
+{
+  "items": {
+    "vok-1": [
+      {
+        "q": "riesig, sehr groß",
+        "kind": "gap",
+        "s": "The elephant at the zoo was ___: it was bigger than a car.",
+        "a": "huge",
+        "wrong": [
+          "as soon as",
+          "cathedral",
+          "palace"
+        ],
+        "why": "„huge“ heißt riesig, sehr groß. Sprich es „hjuudsch“. Eselsbrücke: Ein huge Haus hat einen riesigen Garten.",
+        "w": 0
+      },
+      {
+        "q": "Was bedeutet „huge“?",
+        "s": "Im Satz: The elephant at the zoo was huge: it was bigger than a car.",
+        "a": "riesig, sehr groß",
+        "wrong": [
+          "sobald, sowie",
+          "Kathedrale, Dom",
+          "Palast, Schloss"
+        ],
+        "why": "„huge“ heißt riesig, sehr groß. Sprich es „hjuudsch“. Eselsbrücke: Ein huge Haus hat einen riesigen Garten.",
+        "w": 0,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „riesig, sehr groß“ auf Englisch?",
+        "a": "huge",
+        "wrong": [
+          "as soon as",
+          "cathedral",
+          "palace"
+        ],
+        "why": "„huge“ heißt riesig, sehr groß. Sprich es „hjuudsch“. Eselsbrücke: Ein huge Haus hat einen riesigen Garten.",
+        "w": 0,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "sobald, sowie",
+        "kind": "gap",
+        "s": "Text me ___ you get to the station.",
+        "a": "as soon as",
+        "wrong": [
+          "cathedral",
+          "palace",
+          "Welsh"
+        ],
+        "why": "„as soon as“ heißt sobald, sowie. soon heißt bald. as soon as = so bald wie, also sobald.",
+        "w": 1
+      },
+      {
+        "q": "Was bedeutet „as soon as“?",
+        "s": "Im Satz: Text me as soon as you get to the station.",
+        "a": "sobald, sowie",
+        "wrong": [
+          "Kathedrale, Dom",
+          "Palast, Schloss",
+          "Walisisch; walisisch"
+        ],
+        "why": "„as soon as“ heißt sobald, sowie. soon heißt bald. as soon as = so bald wie, also sobald.",
+        "w": 1,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „sobald, sowie“ auf Englisch?",
+        "a": "as soon as",
+        "wrong": [
+          "cathedral",
+          "palace",
+          "Welsh"
+        ],
+        "why": "„as soon as“ heißt sobald, sowie. soon heißt bald. as soon as = so bald wie, also sobald.",
+        "w": 1,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Kathedrale, Dom",
+        "kind": "gap",
+        "s": "We heard the organ in the big ___ with the bell towers.",
+        "a": "cathedral",
+        "wrong": [
+          "Welsh",
+          "reply",
+          "Europe"
+        ],
+        "why": "„cathedral“ heißt Kathedrale, Dom. Betone die zweite Silbe: kaTHIIdral. Im Französischen heißt es la cathédrale, das hilft beim Schreiben.",
+        "w": 2
+      },
+      {
+        "q": "Was bedeutet „cathedral“?",
+        "s": "Im Satz: We heard the organ in the big cathedral with the bell towers.",
+        "a": "Kathedrale, Dom",
+        "wrong": [
+          "Walisisch; walisisch",
+          "antworten (auf); erwidern, entgegnen",
+          "Europa"
+        ],
+        "why": "„cathedral“ heißt Kathedrale, Dom. Betone die zweite Silbe: kaTHIIdral. Im Französischen heißt es la cathédrale, das hilft beim Schreiben.",
+        "w": 2,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Kathedrale, Dom“ auf Englisch?",
+        "a": "cathedral",
+        "wrong": [
+          "Welsh",
+          "(to) reply (to)",
+          "Europe"
+        ],
+        "why": "„cathedral“ heißt Kathedrale, Dom. Betone die zweite Silbe: kaTHIIdral. Im Französischen heißt es la cathédrale, das hilft beim Schreiben.",
+        "w": 2,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Palast, Schloss",
+        "kind": "gap",
+        "s": "The King and Queen live in a big ___.",
+        "a": "palace",
+        "wrong": [
+          "Welsh",
+          "reply",
+          "Europe"
+        ],
+        "why": "„palace“ heißt Palast, Schloss. Betone die erste Silbe: PÄläß. Im Französischen: le palais.",
+        "w": 3
+      },
+      {
+        "q": "Was bedeutet „palace“?",
+        "s": "Im Satz: The King and Queen live in a big palace.",
+        "a": "Palast, Schloss",
+        "wrong": [
+          "Walisisch; walisisch",
+          "antworten (auf); erwidern, entgegnen",
+          "Europa"
+        ],
+        "why": "„palace“ heißt Palast, Schloss. Betone die erste Silbe: PÄläß. Im Französischen: le palais.",
+        "w": 3,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Palast, Schloss“ auf Englisch?",
+        "a": "palace",
+        "wrong": [
+          "Welsh",
+          "(to) reply (to)",
+          "Europe"
+        ],
+        "why": "„palace“ heißt Palast, Schloss. Betone die erste Silbe: PÄläß. Im Französischen: le palais.",
+        "w": 3,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Walisisch; walisisch",
+        "kind": "gap",
+        "s": "People in Wales speak English and ___.",
+        "a": "Welsh",
+        "wrong": [
+          "reply",
+          "Europe",
+          "western"
+        ],
+        "why": "„Welsh“ heißt Walisisch; walisisch. Wales ist das Land, Welsh die Sprache und das Adjektiv. Schreibe Welsh mit großem W.",
+        "w": 4
+      },
+      {
+        "q": "Was bedeutet „Welsh“?",
+        "s": "Im Satz: People in Wales speak English and Welsh.",
+        "a": "Walisisch; walisisch",
+        "wrong": [
+          "antworten (auf); erwidern, entgegnen",
+          "Europa",
+          "westlich, West-"
+        ],
+        "why": "„Welsh“ heißt Walisisch; walisisch. Wales ist das Land, Welsh die Sprache und das Adjektiv. Schreibe Welsh mit großem W.",
+        "w": 4,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Walisisch; walisisch“ auf Englisch?",
+        "a": "Welsh",
+        "wrong": [
+          "(to) reply (to)",
+          "Europe",
+          "western"
+        ],
+        "why": "„Welsh“ heißt Walisisch; walisisch. Wales ist das Land, Welsh die Sprache und das Adjektiv. Schreibe Welsh mit großem W.",
+        "w": 4,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "antworten (auf); erwidern, entgegnen",
+        "kind": "gap",
+        "s": "I wrote to him, but he did not ___ to my letter.",
+        "a": "reply",
+        "wrong": [
+          "Europe",
+          "western",
+          "I see."
+        ],
+        "why": "„(to) reply (to)“ heißt antworten (auf); erwidern, entgegnen. Nach reply steht to, wenn du sagst, worauf du antwortest: reply to an email.",
+        "w": 5
+      },
+      {
+        "q": "Was bedeutet „(to) reply (to)“?",
+        "s": "Im Satz: I wrote to him, but he did not reply to my letter.",
+        "a": "antworten (auf); erwidern, entgegnen",
+        "wrong": [
+          "Europa",
+          "westlich, West-",
+          "Aha! / Verstehe."
+        ],
+        "why": "„(to) reply (to)“ heißt antworten (auf); erwidern, entgegnen. Nach reply steht to, wenn du sagst, worauf du antwortest: reply to an email.",
+        "w": 5,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „antworten (auf); erwidern, entgegnen“ auf Englisch?",
+        "a": "(to) reply (to)",
+        "wrong": [
+          "Europe",
+          "western",
+          "I see."
+        ],
+        "why": "„(to) reply (to)“ heißt antworten (auf); erwidern, entgegnen. Nach reply steht to, wenn du sagst, worauf du antwortest: reply to an email.",
+        "w": 5,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Europa",
+        "kind": "gap",
+        "s": "Spain, Italy and France are countries in ___.",
+        "a": "Europe",
+        "wrong": [
+          "western",
+          "I see.",
+          "lift"
+        ],
+        "why": "„Europe“ heißt Europa. Englisch wird Europe mit E am Anfang und -pe am Ende geschrieben. Sprich „Jurop“.",
+        "w": 6
+      },
+      {
+        "q": "Was bedeutet „Europe“?",
+        "s": "Im Satz: Spain, Italy and France are countries in Europe.",
+        "a": "Europa",
+        "wrong": [
+          "westlich, West-",
+          "Aha! / Verstehe.",
+          "Fahrstuhl, Aufzug"
+        ],
+        "why": "„Europe“ heißt Europa. Englisch wird Europe mit E am Anfang und -pe am Ende geschrieben. Sprich „Jurop“.",
+        "w": 6,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Europa“ auf Englisch?",
+        "a": "Europe",
+        "wrong": [
+          "western",
+          "I see.",
+          "lift"
+        ],
+        "why": "„Europe“ heißt Europa. Englisch wird Europe mit E am Anfang und -pe am Ende geschrieben. Sprich „Jurop“.",
+        "w": 6,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "westlich, West-",
+        "kind": "gap",
+        "s": "Ireland lies in the ___ part of Europe.",
+        "a": "western",
+        "wrong": [
+          "I see.",
+          "lift",
+          "amazing"
+        ],
+        "why": "„western“ heißt westlich, West-. west heißt Westen. Mit -ern wird daraus das Adjektiv: western Europe.",
+        "w": 7
+      },
+      {
+        "q": "Was bedeutet „western“?",
+        "s": "Im Satz: Ireland lies in the western part of Europe.",
+        "a": "westlich, West-",
+        "wrong": [
+          "Aha! / Verstehe.",
+          "Fahrstuhl, Aufzug",
+          "erstaunlich, unglaublich"
+        ],
+        "why": "„western“ heißt westlich, West-. west heißt Westen. Mit -ern wird daraus das Adjektiv: western Europe.",
+        "w": 7,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „westlich, West-“ auf Englisch?",
+        "a": "western",
+        "wrong": [
+          "I see.",
+          "lift",
+          "amazing"
+        ],
+        "why": "„western“ heißt westlich, West-. west heißt Westen. Mit -ern wird daraus das Adjektiv: western Europe.",
+        "w": 7,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Du sagst, dass du etwas verstanden hast",
+        "kind": "gap",
+        "s": "A: \"The shop closes at six today.\" B: \"___ Thanks for telling me.\"",
+        "a": "I see.",
+        "wrong": [
+          "lift",
+          "amazing",
+          "huge"
+        ],
+        "why": "„I see.“ heißt Aha! / Verstehe.. Mit I see sagst du: Ich habe verstanden. Man übersetzt es nicht mit „Ich sehe“.",
+        "w": 8,
+        "accept": [
+          "I see"
+        ]
+      },
+      {
+        "q": "Was bedeutet „I see.“?",
+        "s": "Im Satz: A: \"The shop closes at six today.\" B: \"I see. Thanks for telling me.\"",
+        "a": "Aha! / Verstehe.",
+        "wrong": [
+          "Fahrstuhl, Aufzug",
+          "erstaunlich, unglaublich",
+          "riesig, sehr groß"
+        ],
+        "why": "„I see.“ heißt Aha! / Verstehe.. Mit I see sagst du: Ich habe verstanden. Man übersetzt es nicht mit „Ich sehe“.",
+        "w": 8,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Aha! / Verstehe.“ auf Englisch?",
+        "a": "I see.",
+        "wrong": [
+          "lift",
+          "amazing",
+          "huge"
+        ],
+        "why": "„I see.“ heißt Aha! / Verstehe.. Mit I see sagst du: Ich habe verstanden. Man übersetzt es nicht mit „Ich sehe“.",
+        "w": 8,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Fahrstuhl, Aufzug",
+        "kind": "gap",
+        "s": "We took the ___ to the top floor.",
+        "a": "lift",
+        "wrong": [
+          "amazing",
+          "huge",
+          "as soon as"
+        ],
+        "why": "„lift“ heißt Fahrstuhl, Aufzug. In Großbritannien heißt der Aufzug lift. Das Wort lift kennst du auch als Mitfahrgelegenheit.",
+        "w": 9
+      },
+      {
+        "q": "Was bedeutet „lift“?",
+        "s": "Im Satz: We took the lift to the top floor.",
+        "a": "Fahrstuhl, Aufzug",
+        "wrong": [
+          "erstaunlich, unglaublich",
+          "riesig, sehr groß",
+          "sobald, sowie"
+        ],
+        "why": "„lift“ heißt Fahrstuhl, Aufzug. In Großbritannien heißt der Aufzug lift. Das Wort lift kennst du auch als Mitfahrgelegenheit.",
+        "w": 9,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Fahrstuhl, Aufzug“ auf Englisch?",
+        "a": "lift",
+        "wrong": [
+          "amazing",
+          "huge",
+          "as soon as"
+        ],
+        "why": "„lift“ heißt Fahrstuhl, Aufzug. In Großbritannien heißt der Aufzug lift. Das Wort lift kennst du auch als Mitfahrgelegenheit.",
+        "w": 9,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "erstaunlich, unglaublich",
+        "kind": "gap",
+        "s": "The view from the tower was ___!",
+        "a": "amazing",
+        "wrong": [
+          "as soon as",
+          "cathedral",
+          "palace"
+        ],
+        "why": "„amazing“ heißt erstaunlich, unglaublich. Hinter amazing steckt das Wort maze (Irrgarten): Man staunt, wie in einem Labyrinth.",
+        "w": 10
+      },
+      {
+        "q": "Was bedeutet „amazing“?",
+        "s": "Im Satz: The view from the tower was amazing!",
+        "a": "erstaunlich, unglaublich",
+        "wrong": [
+          "sobald, sowie",
+          "Kathedrale, Dom",
+          "Palast, Schloss"
+        ],
+        "why": "„amazing“ heißt erstaunlich, unglaublich. Hinter amazing steckt das Wort maze (Irrgarten): Man staunt, wie in einem Labyrinth.",
+        "w": 10,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „erstaunlich, unglaublich“ auf Englisch?",
+        "a": "amazing",
+        "wrong": [
+          "as soon as",
+          "cathedral",
+          "palace"
+        ],
+        "why": "„amazing“ heißt erstaunlich, unglaublich. Hinter amazing steckt das Wort maze (Irrgarten): Man staunt, wie in einem Labyrinth.",
+        "w": 10,
+        "label": "Deutsch → Englisch"
+      }
+    ],
+    "vok-2": [
+      {
+        "q": "Woher weißt/kennst du …?",
+        "kind": "gap",
+        "s": "\"___ my cousin?\" – \"We play in the same football team.\"",
+        "a": "How do you know",
+        "wrong": [
+          "post",
+          "carnival",
+          "test"
+        ],
+        "why": "„How do you know …?“ heißt Woher weißt/kennst du …?. Du fragst damit, woher jemand etwas oder jemanden kennt: How do you know Tom?",
+        "w": 11
+      },
+      {
+        "q": "Was bedeutet „How do you know …?“?",
+        "s": "Im Satz: \"How do you know my cousin?\" – \"We play in the same football team.\"",
+        "a": "Woher weißt/kennst du …?",
+        "wrong": [
+          "Posting (auf Blog), Blog-Eintrag",
+          "Karneval, Fasching",
+          "Test (Prüfung)"
+        ],
+        "why": "„How do you know …?“ heißt Woher weißt/kennst du …?. Du fragst damit, woher jemand etwas oder jemanden kennt: How do you know Tom?",
+        "w": 11,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Woher weißt/kennst du …?“ auf Englisch?",
+        "a": "How do you know …?",
+        "wrong": [
+          "post",
+          "carnival",
+          "test"
+        ],
+        "why": "„How do you know …?“ heißt Woher weißt/kennst du …?. Du fragst damit, woher jemand etwas oder jemanden kennt: How do you know Tom?",
+        "w": 11,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Posting (auf Blog), Blog-Eintrag",
+        "kind": "gap",
+        "s": "She wrote a new ___ on her blog last night.",
+        "a": "post",
+        "wrong": [
+          "carnival",
+          "test",
+          "into"
+        ],
+        "why": "„post“ heißt Posting (auf Blog), Blog-Eintrag. Ein post ist ein Beitrag im Netz. Im Buch steht das Wort für einen Blog-Eintrag.",
+        "w": 12
+      },
+      {
+        "q": "Was bedeutet „post“?",
+        "s": "Im Satz: She wrote a new post on her blog last night.",
+        "a": "Posting (auf Blog), Blog-Eintrag",
+        "wrong": [
+          "Karneval, Fasching",
+          "Test (Prüfung)",
+          "etwas mögen, auf etwas stehen"
+        ],
+        "why": "„post“ heißt Posting (auf Blog), Blog-Eintrag. Ein post ist ein Beitrag im Netz. Im Buch steht das Wort für einen Blog-Eintrag.",
+        "w": 12,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Posting (auf Blog), Blog-Eintrag“ auf Englisch?",
+        "a": "post",
+        "wrong": [
+          "carnival",
+          "test",
+          "(to) be into sth."
+        ],
+        "why": "„post“ heißt Posting (auf Blog), Blog-Eintrag. Ein post ist ein Beitrag im Netz. Im Buch steht das Wort für einen Blog-Eintrag.",
+        "w": 12,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Karneval, Fasching",
+        "kind": "gap",
+        "s": "In Cologne, ___ is a big party in the streets.",
+        "a": "carnival",
+        "wrong": [
+          "test",
+          "into",
+          "enjoy"
+        ],
+        "why": "„carnival“ heißt Karneval, Fasching. In Großbritannien ist ein carnival jeder bunte Straßenumzug mit Musik und Tanz.",
+        "w": 13
+      },
+      {
+        "q": "Was bedeutet „carnival“?",
+        "s": "Im Satz: In Cologne, carnival is a big party in the streets.",
+        "a": "Karneval, Fasching",
+        "wrong": [
+          "Test (Prüfung)",
+          "etwas mögen, auf etwas stehen",
+          "genießen"
+        ],
+        "why": "„carnival“ heißt Karneval, Fasching. In Großbritannien ist ein carnival jeder bunte Straßenumzug mit Musik und Tanz.",
+        "w": 13,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Karneval, Fasching“ auf Englisch?",
+        "a": "carnival",
+        "wrong": [
+          "test",
+          "(to) be into sth.",
+          "(to) enjoy"
+        ],
+        "why": "„carnival“ heißt Karneval, Fasching. In Großbritannien ist ein carnival jeder bunte Straßenumzug mit Musik und Tanz.",
+        "w": 13,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "eine Prüfung in der Schule",
+        "kind": "gap",
+        "s": "We have a vocabulary ___ on Monday.",
+        "a": "test",
+        "wrong": [
+          "into",
+          "enjoy",
+          "By the way"
+        ],
+        "why": "„test“ heißt Test (Prüfung). Das Wort sieht aus wie im Deutschen. Du sprichst es aber „test“ mit kurzem e.",
+        "w": 14
+      },
+      {
+        "q": "Was bedeutet „test“?",
+        "s": "Im Satz: We have a vocabulary test on Monday.",
+        "a": "Test (Prüfung)",
+        "wrong": [
+          "etwas mögen, auf etwas stehen",
+          "genießen",
+          "übrigens"
+        ],
+        "why": "„test“ heißt Test (Prüfung). Das Wort sieht aus wie im Deutschen. Du sprichst es aber „test“ mit kurzem e.",
+        "w": 14,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt eine kurze Prüfung in der Schule auf Englisch?",
+        "a": "test",
+        "wrong": [
+          "(to) be into sth.",
+          "(to) enjoy",
+          "by the way"
+        ],
+        "why": "„test“ heißt Test (Prüfung). Das Wort sieht aus wie im Deutschen. Du sprichst es aber „test“ mit kurzem e.",
+        "w": 14,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "etwas mögen, auf etwas stehen",
+        "kind": "gap",
+        "s": "My sister is ___ reggae music at the moment.",
+        "a": "into",
+        "wrong": [
+          "enjoy",
+          "By the way",
+          "south"
+        ],
+        "why": "„(to) be into sth.“ heißt etwas mögen, auf etwas stehen. be into sth. ist Umgangssprache. Du sagst: I'm into football. Das heißt: Ich stehe auf Fußball.",
+        "w": 15
+      },
+      {
+        "q": "Was bedeutet „(to) be into sth.“?",
+        "s": "Im Satz: My sister is into reggae music at the moment.",
+        "a": "etwas mögen, auf etwas stehen",
+        "wrong": [
+          "genießen",
+          "übrigens",
+          "Süden; nach Süden; südlich"
+        ],
+        "why": "„(to) be into sth.“ heißt etwas mögen, auf etwas stehen. be into sth. ist Umgangssprache. Du sagst: I'm into football. Das heißt: Ich stehe auf Fußball.",
+        "w": 15,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „etwas mögen, auf etwas stehen“ auf Englisch?",
+        "a": "(to) be into sth.",
+        "wrong": [
+          "(to) enjoy",
+          "by the way",
+          "south"
+        ],
+        "why": "„(to) be into sth.“ heißt etwas mögen, auf etwas stehen. be into sth. ist Umgangssprache. Du sagst: I'm into football. Das heißt: Ich stehe auf Fußball.",
+        "w": 15,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "genießen",
+        "kind": "gap",
+        "s": "I hope you ___ the party tomorrow.",
+        "a": "enjoy",
+        "wrong": [
+          "By the way",
+          "south",
+          "darkness"
+        ],
+        "why": "„(to) enjoy“ heißt genießen. enjoy braucht ein Objekt: I enjoyed the film. Nicht „I enjoyed.“ allein.",
+        "w": 16
+      },
+      {
+        "q": "Was bedeutet „(to) enjoy“?",
+        "s": "Im Satz: I hope you enjoy the party tomorrow.",
+        "a": "genießen",
+        "wrong": [
+          "übrigens",
+          "Süden; nach Süden; südlich",
+          "Dunkelheit, Finsternis"
+        ],
+        "why": "„(to) enjoy“ heißt genießen. enjoy braucht ein Objekt: I enjoyed the film. Nicht „I enjoyed.“ allein.",
+        "w": 16,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „genießen“ auf Englisch?",
+        "a": "(to) enjoy",
+        "wrong": [
+          "by the way",
+          "south",
+          "darkness"
+        ],
+        "why": "„(to) enjoy“ heißt genießen. enjoy braucht ein Objekt: I enjoyed the film. Nicht „I enjoyed.“ allein.",
+        "w": 16,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "übrigens",
+        "kind": "gap",
+        "s": "\"___, did you see the match last night?\"",
+        "a": "By the way",
+        "wrong": [
+          "south",
+          "darkness",
+          "clue"
+        ],
+        "why": "„by the way“ heißt übrigens. Mit by the way wechselst du das Thema und fügst etwas Nebensächliches an.",
+        "w": 17
+      },
+      {
+        "q": "Was bedeutet „by the way“?",
+        "s": "Im Satz: \"By the way, did you see the match last night?\"",
+        "a": "übrigens",
+        "wrong": [
+          "Süden; nach Süden; südlich",
+          "Dunkelheit, Finsternis",
+          "(Lösungs-)Hinweis; Anhaltspunkt"
+        ],
+        "why": "„by the way“ heißt übrigens. Mit by the way wechselst du das Thema und fügst etwas Nebensächliches an.",
+        "w": 17,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „übrigens“ auf Englisch?",
+        "a": "by the way",
+        "wrong": [
+          "south",
+          "darkness",
+          "clue"
+        ],
+        "why": "„by the way“ heißt übrigens. Mit by the way wechselst du das Thema und fügst etwas Nebensächliches an.",
+        "w": 17,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Süden; nach Süden; südlich",
+        "kind": "gap",
+        "s": "Brighton is ___ of London.",
+        "a": "south",
+        "wrong": [
+          "darkness",
+          "clue",
+          "skyline"
+        ],
+        "why": "„south“ heißt Süden; nach Süden; südlich. Du sprichst south mit „sau-th“, wie das Wort „Sau“ plus th.",
+        "w": 18
+      },
+      {
+        "q": "Was bedeutet „south“?",
+        "s": "Im Satz: Brighton is south of London.",
+        "a": "Süden; nach Süden; südlich",
+        "wrong": [
+          "Dunkelheit, Finsternis",
+          "(Lösungs-)Hinweis; Anhaltspunkt",
+          "Skyline; Horizont"
+        ],
+        "why": "„south“ heißt Süden; nach Süden; südlich. Du sprichst south mit „sau-th“, wie das Wort „Sau“ plus th.",
+        "w": 18,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Süden; nach Süden; südlich“ auf Englisch?",
+        "a": "south",
+        "wrong": [
+          "darkness",
+          "clue",
+          "skyline"
+        ],
+        "why": "„south“ heißt Süden; nach Süden; südlich. Du sprichst south mit „sau-th“, wie das Wort „Sau“ plus th.",
+        "w": 18,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Dunkelheit, Finsternis",
+        "kind": "gap",
+        "s": "I could not see anything in the ___.",
+        "a": "darkness",
+        "wrong": [
+          "clue",
+          "skyline",
+          "false"
+        ],
+        "why": "„darkness“ heißt Dunkelheit, Finsternis. dark heißt dunkel, mit -ness wird daraus die Dunkelheit.",
+        "w": 19
+      },
+      {
+        "q": "Was bedeutet „darkness“?",
+        "s": "Im Satz: I could not see anything in the darkness.",
+        "a": "Dunkelheit, Finsternis",
+        "wrong": [
+          "(Lösungs-)Hinweis; Anhaltspunkt",
+          "Skyline; Horizont",
+          "falsch"
+        ],
+        "why": "„darkness“ heißt Dunkelheit, Finsternis. dark heißt dunkel, mit -ness wird daraus die Dunkelheit.",
+        "w": 19,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Dunkelheit, Finsternis“ auf Englisch?",
+        "a": "darkness",
+        "wrong": [
+          "clue",
+          "skyline",
+          "false"
+        ],
+        "why": "„darkness“ heißt Dunkelheit, Finsternis. dark heißt dunkel, mit -ness wird daraus die Dunkelheit.",
+        "w": 19,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "(Lösungs-)Hinweis; Anhaltspunkt",
+        "kind": "gap",
+        "s": "The detective found a ___ and solved the mystery.",
+        "a": "clue",
+        "wrong": [
+          "skyline",
+          "false",
+          "How do you know"
+        ],
+        "why": "„clue“ heißt (Lösungs-)Hinweis; Anhaltspunkt. Sprich es „kluu“. Ein clue hilft dir, ein Rätsel zu lösen, wie ein Hinweis in einem Krimi.",
+        "w": 20
+      },
+      {
+        "q": "Was bedeutet „clue“?",
+        "s": "Im Satz: The detective found a clue and solved the mystery.",
+        "a": "(Lösungs-)Hinweis; Anhaltspunkt",
+        "wrong": [
+          "Skyline; Horizont",
+          "falsch",
+          "Woher weißt/kennst du …?"
+        ],
+        "why": "„clue“ heißt (Lösungs-)Hinweis; Anhaltspunkt. Sprich es „kluu“. Ein clue hilft dir, ein Rätsel zu lösen, wie ein Hinweis in einem Krimi.",
+        "w": 20,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „(Lösungs-)Hinweis; Anhaltspunkt“ auf Englisch?",
+        "a": "clue",
+        "wrong": [
+          "skyline",
+          "false",
+          "How do you know …?"
+        ],
+        "why": "„clue“ heißt (Lösungs-)Hinweis; Anhaltspunkt. Sprich es „kluu“. Ein clue hilft dir, ein Rätsel zu lösen, wie ein Hinweis in einem Krimi.",
+        "w": 20,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "die Linie der Häuser vor dem Himmel",
+        "kind": "gap",
+        "s": "From the bridge you can see the whole ___ of the city.",
+        "a": "skyline",
+        "wrong": [
+          "false",
+          "How do you know",
+          "post"
+        ],
+        "why": "„skyline“ heißt Skyline; Horizont. Zusammengesetzt aus sky (Himmel) und line (Linie): die Linie der Häuser gegen den Himmel.",
+        "w": 21
+      },
+      {
+        "q": "Was bedeutet „skyline“?",
+        "s": "Im Satz: From the bridge you can see the whole skyline of the city.",
+        "a": "Skyline; Horizont",
+        "wrong": [
+          "falsch",
+          "Woher weißt/kennst du …?",
+          "Posting (auf Blog), Blog-Eintrag"
+        ],
+        "why": "„skyline“ heißt Skyline; Horizont. Zusammengesetzt aus sky (Himmel) und line (Linie): die Linie der Häuser gegen den Himmel.",
+        "w": 21,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt die Linie der Häuser einer Stadt vor dem Himmel auf Englisch?",
+        "a": "skyline",
+        "wrong": [
+          "false",
+          "How do you know …?",
+          "post"
+        ],
+        "why": "„skyline“ heißt Skyline; Horizont. Zusammengesetzt aus sky (Himmel) und line (Linie): die Linie der Häuser gegen den Himmel.",
+        "w": 21,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "falsch",
+        "kind": "gap",
+        "s": "The sentence is not true. It is ___.",
+        "a": "false",
+        "wrong": [
+          "How do you know",
+          "post",
+          "carnival"
+        ],
+        "why": "„false“ heißt falsch. true und false sind ein Paar: true heißt richtig, false heißt falsch. Sprich false wie „fools“.",
+        "w": 22
+      },
+      {
+        "q": "Was bedeutet „false“?",
+        "s": "Im Satz: The sentence is not true. It is false.",
+        "a": "falsch",
+        "wrong": [
+          "Woher weißt/kennst du …?",
+          "Posting (auf Blog), Blog-Eintrag",
+          "Karneval, Fasching"
+        ],
+        "why": "„false“ heißt falsch. true und false sind ein Paar: true heißt richtig, false heißt falsch. Sprich false wie „fools“.",
+        "w": 22,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „falsch“ auf Englisch?",
+        "a": "false",
+        "wrong": [
+          "How do you know …?",
+          "post",
+          "carnival"
+        ],
+        "why": "„false“ heißt falsch. true und false sind ein Paar: true heißt richtig, false heißt falsch. Sprich false wie „fools“.",
+        "w": 22,
+        "label": "Deutsch → Englisch"
+      }
+    ],
+    "vok-kompass": [
+      {
+        "q": "Norden; nach Norden; nördlich",
+        "kind": "gap",
+        "s": "Scotland is in the ___ of the UK.",
+        "a": "north",
+        "wrong": [
+          "south",
+          "east",
+          "west"
+        ],
+        "why": "„north“ heißt Norden; nach Norden; nördlich. Das th sprichst du wie in thanks.",
+        "w": 23
+      },
+      {
+        "q": "Was bedeutet „north“?",
+        "s": "Im Satz: Scotland is in the north of the UK.",
+        "a": "Norden; nach Norden; nördlich",
+        "wrong": [
+          "Süden; nach Süden; südlich",
+          "Osten; nach Osten; östlich",
+          "Westen; nach Westen; westlich"
+        ],
+        "why": "„north“ heißt Norden; nach Norden; nördlich. Das th sprichst du wie in thanks.",
+        "w": 23,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Norden; nach Norden; nördlich“ auf Englisch?",
+        "a": "north",
+        "wrong": [
+          "south",
+          "east",
+          "west"
+        ],
+        "why": "„north“ heißt Norden; nach Norden; nördlich. Das th sprichst du wie in thanks.",
+        "w": 23,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Süden; nach Süden; südlich",
+        "kind": "gap",
+        "s": "Brighton lies on the ___ coast of England.",
+        "a": "south",
+        "wrong": [
+          "east",
+          "west",
+          "north"
+        ],
+        "why": "„south“ heißt Süden; nach Süden; südlich. south ist das Gegenteil von north.",
+        "w": 24
+      },
+      {
+        "q": "Was bedeutet „south“?",
+        "s": "Im Satz: Brighton lies on the south coast of England.",
+        "a": "Süden; nach Süden; südlich",
+        "wrong": [
+          "Osten; nach Osten; östlich",
+          "Westen; nach Westen; westlich",
+          "Norden; nach Norden; nördlich"
+        ],
+        "why": "„south“ heißt Süden; nach Süden; südlich. south ist das Gegenteil von north.",
+        "w": 24,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Süden; nach Süden; südlich“ auf Englisch?",
+        "a": "south",
+        "wrong": [
+          "east",
+          "west",
+          "north"
+        ],
+        "why": "„south“ heißt Süden; nach Süden; südlich. south ist das Gegenteil von north.",
+        "w": 24,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Osten; nach Osten; östlich",
+        "kind": "gap",
+        "s": "The sun rises in the ___.",
+        "a": "east",
+        "wrong": [
+          "west",
+          "north",
+          "south"
+        ],
+        "why": "„east“ heißt Osten; nach Osten; östlich. east sprichst du „iist“ mit langem i.",
+        "w": 25
+      },
+      {
+        "q": "Was bedeutet „east“?",
+        "s": "Im Satz: The sun rises in the east.",
+        "a": "Osten; nach Osten; östlich",
+        "wrong": [
+          "Westen; nach Westen; westlich",
+          "Norden; nach Norden; nördlich",
+          "Süden; nach Süden; südlich"
+        ],
+        "why": "„east“ heißt Osten; nach Osten; östlich. east sprichst du „iist“ mit langem i.",
+        "w": 25,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Osten; nach Osten; östlich“ auf Englisch?",
+        "a": "east",
+        "wrong": [
+          "west",
+          "north",
+          "south"
+        ],
+        "why": "„east“ heißt Osten; nach Osten; östlich. east sprichst du „iist“ mit langem i.",
+        "w": 25,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Westen; nach Westen; westlich",
+        "kind": "gap",
+        "s": "Wales is in the ___ of the UK.",
+        "a": "west",
+        "wrong": [
+          "north",
+          "south",
+          "east"
+        ],
+        "why": "„west“ heißt Westen; nach Westen; westlich. west ist das Gegenteil von east.",
+        "w": 26
+      },
+      {
+        "q": "Was bedeutet „west“?",
+        "s": "Im Satz: Wales is in the west of the UK.",
+        "a": "Westen; nach Westen; westlich",
+        "wrong": [
+          "Norden; nach Norden; nördlich",
+          "Süden; nach Süden; südlich",
+          "Osten; nach Osten; östlich"
+        ],
+        "why": "„west“ heißt Westen; nach Westen; westlich. west ist das Gegenteil von east.",
+        "w": 26,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Westen; nach Westen; westlich“ auf Englisch?",
+        "a": "west",
+        "wrong": [
+          "north",
+          "south",
+          "east"
+        ],
+        "why": "„west“ heißt Westen; nach Westen; westlich. west ist das Gegenteil von east.",
+        "w": 26,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Nordwesten",
+        "kind": "gap",
+        "s": "Liverpool is in the ___ of England.",
+        "a": "north-west",
+        "wrong": [
+          "north-east",
+          "south-west",
+          "south-east"
+        ],
+        "why": "„north-west“ heißt Nordwesten. Erst die Nord-Richtung, dann die West-Richtung: north-west.",
+        "w": 27
+      },
+      {
+        "q": "Was bedeutet „north-west“?",
+        "s": "Im Satz: Liverpool is in the north-west of England.",
+        "a": "Nordwesten",
+        "wrong": [
+          "Nordosten",
+          "Südwesten",
+          "Südosten"
+        ],
+        "why": "„north-west“ heißt Nordwesten. Erst die Nord-Richtung, dann die West-Richtung: north-west.",
+        "w": 27,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Nordwesten“ auf Englisch?",
+        "a": "north-west",
+        "wrong": [
+          "north-east",
+          "south-west",
+          "south-east"
+        ],
+        "why": "„north-west“ heißt Nordwesten. Erst die Nord-Richtung, dann die West-Richtung: north-west.",
+        "w": 27,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Nordosten",
+        "kind": "gap",
+        "s": "Newcastle is in the ___ of England.",
+        "a": "north-east",
+        "wrong": [
+          "south-west",
+          "south-east",
+          "north-west"
+        ],
+        "why": "„north-east“ heißt Nordosten. Erst north, dann east: north-east.",
+        "w": 28
+      },
+      {
+        "q": "Was bedeutet „north-east“?",
+        "s": "Im Satz: Newcastle is in the north-east of England.",
+        "a": "Nordosten",
+        "wrong": [
+          "Südwesten",
+          "Südosten",
+          "Nordwesten"
+        ],
+        "why": "„north-east“ heißt Nordosten. Erst north, dann east: north-east.",
+        "w": 28,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Nordosten“ auf Englisch?",
+        "a": "north-east",
+        "wrong": [
+          "south-west",
+          "south-east",
+          "north-west"
+        ],
+        "why": "„north-east“ heißt Nordosten. Erst north, dann east: north-east.",
+        "w": 28,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Südwesten",
+        "kind": "gap",
+        "s": "Cornwall is in the ___ of England.",
+        "a": "south-west",
+        "wrong": [
+          "south-east",
+          "north-west",
+          "north-east"
+        ],
+        "why": "„south-west“ heißt Südwesten. Erst south, dann west: south-west.",
+        "w": 29
+      },
+      {
+        "q": "Was bedeutet „south-west“?",
+        "s": "Im Satz: Cornwall is in the south-west of England.",
+        "a": "Südwesten",
+        "wrong": [
+          "Südosten",
+          "Nordwesten",
+          "Nordosten"
+        ],
+        "why": "„south-west“ heißt Südwesten. Erst south, dann west: south-west.",
+        "w": 29,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Südwesten“ auf Englisch?",
+        "a": "south-west",
+        "wrong": [
+          "south-east",
+          "north-west",
+          "north-east"
+        ],
+        "why": "„south-west“ heißt Südwesten. Erst south, dann west: south-west.",
+        "w": 29,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Südosten",
+        "kind": "gap",
+        "s": "Dover is in the ___ of England.",
+        "a": "south-east",
+        "wrong": [
+          "north-west",
+          "north-east",
+          "south-west"
+        ],
+        "why": "„south-east“ heißt Südosten. Erst south, dann east: south-east.",
+        "w": 30
+      },
+      {
+        "q": "Was bedeutet „south-east“?",
+        "s": "Im Satz: Dover is in the south-east of England.",
+        "a": "Südosten",
+        "wrong": [
+          "Nordwesten",
+          "Nordosten",
+          "Südwesten"
+        ],
+        "why": "„south-east“ heißt Südosten. Erst south, dann east: south-east.",
+        "w": 30,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Südosten“ auf Englisch?",
+        "a": "south-east",
+        "wrong": [
+          "north-west",
+          "north-east",
+          "south-west"
+        ],
+        "why": "„south-east“ heißt Südosten. Erst south, dann east: south-east.",
+        "w": 30,
+        "label": "Deutsch → Englisch"
+      }
+    ],
+    "vok-3": [
+      {
+        "q": "zusammenpassen",
+        "kind": "gap",
+        "s": "Red and green do not ___ together.",
+        "a": "go",
+        "wrong": [
+          "Tube",
+          "underground",
+          "stay"
+        ],
+        "why": "„(to) go together“ heißt zusammenpassen. Wörtlich „zusammengehen“: Dinge, die gut zusammen aussehen, go together.",
+        "w": 31
+      },
+      {
+        "q": "Was bedeutet „(to) go together“?",
+        "s": "Im Satz: Red and green do not go together.",
+        "a": "zusammenpassen",
+        "wrong": [
+          "die U-Bahn (in London)",
+          "die U-Bahn",
+          "(vorübergehend) wohnen, übernachten (in/bei)"
+        ],
+        "why": "„(to) go together“ heißt zusammenpassen. Wörtlich „zusammengehen“: Dinge, die gut zusammen aussehen, go together.",
+        "w": 31,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „zusammenpassen“ auf Englisch?",
+        "a": "(to) go together",
+        "wrong": [
+          "the Tube",
+          "the underground",
+          "(to) stay (at/with)"
+        ],
+        "why": "„(to) go together“ heißt zusammenpassen. Wörtlich „zusammengehen“: Dinge, die gut zusammen aussehen, go together.",
+        "w": 31,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "die U-Bahn (in London)",
+        "kind": "gap",
+        "s": "We went to the football match on the ___.",
+        "a": "Tube",
+        "wrong": [
+          "stay",
+          "timetable",
+          "gallery"
+        ],
+        "why": "„the Tube“ heißt die U-Bahn (in London). Im Englischen fährst du on the Tube, im Deutschen in der U-Bahn. Die Präposition ist anders.",
+        "w": 32
+      },
+      {
+        "q": "Was bedeutet „the Tube“?",
+        "s": "Im Satz: We went to the football match on the Tube.",
+        "a": "die U-Bahn (in London)",
+        "wrong": [
+          "(vorübergehend) wohnen, übernachten (in/bei)",
+          "1. Stundenplan; 2. Fahrplan",
+          "Galerie"
+        ],
+        "why": "„the Tube“ heißt die U-Bahn (in London). Im Englischen fährst du on the Tube, im Deutschen in der U-Bahn. Die Präposition ist anders.",
+        "w": 32,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „die U-Bahn (in London)“ auf Englisch?",
+        "a": "the Tube",
+        "wrong": [
+          "(to) stay (at/with)",
+          "timetable",
+          "gallery"
+        ],
+        "why": "„the Tube“ heißt die U-Bahn (in London). Im Englischen fährst du on the Tube, im Deutschen in der U-Bahn. Die Präposition ist anders.",
+        "w": 32,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "die U-Bahn",
+        "kind": "gap",
+        "s": "In London, the ___ is also called \"the Tube\".",
+        "a": "underground",
+        "wrong": [
+          "stay",
+          "timetable",
+          "gallery"
+        ],
+        "why": "„the underground“ heißt die U-Bahn. under heißt unter und ground heißt Boden: die Bahn unter dem Boden. Es gibt dieses Wort nur im Singular.",
+        "w": 33
+      },
+      {
+        "q": "Was bedeutet „the underground“?",
+        "s": "Im Satz: In London, the underground is also called \"the Tube\".",
+        "a": "die U-Bahn",
+        "wrong": [
+          "(vorübergehend) wohnen, übernachten (in/bei)",
+          "1. Stundenplan; 2. Fahrplan",
+          "Galerie"
+        ],
+        "why": "„the underground“ heißt die U-Bahn. under heißt unter und ground heißt Boden: die Bahn unter dem Boden. Es gibt dieses Wort nur im Singular.",
+        "w": 33,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „die U-Bahn“ auf Englisch?",
+        "a": "the underground",
+        "wrong": [
+          "(to) stay (at/with)",
+          "timetable",
+          "gallery"
+        ],
+        "why": "„the underground“ heißt die U-Bahn. under heißt unter und ground heißt Boden: die Bahn unter dem Boden. Es gibt dieses Wort nur im Singular.",
+        "w": 33,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "(vorübergehend) wohnen, übernachten (in/bei)",
+        "kind": "gap",
+        "s": "We always ___ with my grandma at Christmas.",
+        "a": "stay",
+        "wrong": [
+          "timetable",
+          "gallery",
+          "restaurant"
+        ],
+        "why": "„(to) stay (at/with)“ heißt (vorübergehend) wohnen, übernachten (in/bei). Du übernachtest at a hotel (in einem Hotel) oder with a person (bei einer Person).",
+        "w": 34
+      },
+      {
+        "q": "Was bedeutet „(to) stay (at/with)“?",
+        "s": "Im Satz: We always stay with my grandma at Christmas.",
+        "a": "(vorübergehend) wohnen, übernachten (in/bei)",
+        "wrong": [
+          "1. Stundenplan; 2. Fahrplan",
+          "Galerie",
+          "Restaurant (Gaststätte)"
+        ],
+        "why": "„(to) stay (at/with)“ heißt (vorübergehend) wohnen, übernachten (in/bei). Du übernachtest at a hotel (in einem Hotel) oder with a person (bei einer Person).",
+        "w": 34,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „(vorübergehend) wohnen, übernachten (in/bei)“ auf Englisch?",
+        "a": "(to) stay (at/with)",
+        "wrong": [
+          "timetable",
+          "gallery",
+          "restaurant"
+        ],
+        "why": "„(to) stay (at/with)“ heißt (vorübergehend) wohnen, übernachten (in/bei). Du übernachtest at a hotel (in einem Hotel) oder with a person (bei einer Person).",
+        "w": 34,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "1. Stundenplan; 2. Fahrplan",
+        "kind": "gap",
+        "s": "Look at the bus ___ to see when the next bus leaves.",
+        "a": "timetable",
+        "wrong": [
+          "gallery",
+          "restaurant",
+          "stress"
+        ],
+        "why": "„timetable“ heißt 1. Stundenplan; 2. Fahrplan. table heißt hier Tabelle: die Zeiten (time) in einer Tabelle. Betone das Wort auf der ersten Silbe.",
+        "w": 35
+      },
+      {
+        "q": "Was bedeutet „timetable“?",
+        "s": "Im Satz: Look at the bus timetable to see when the next bus leaves.",
+        "a": "1. Stundenplan; 2. Fahrplan",
+        "wrong": [
+          "Galerie",
+          "Restaurant (Gaststätte)",
+          "Betonung"
+        ],
+        "why": "„timetable“ heißt 1. Stundenplan; 2. Fahrplan. table heißt hier Tabelle: die Zeiten (time) in einer Tabelle. Betone das Wort auf der ersten Silbe.",
+        "w": 35,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „1. Stundenplan; 2. Fahrplan“ auf Englisch?",
+        "a": "timetable",
+        "wrong": [
+          "gallery",
+          "restaurant",
+          "stress"
+        ],
+        "why": "„timetable“ heißt 1. Stundenplan; 2. Fahrplan. table heißt hier Tabelle: die Zeiten (time) in einer Tabelle. Betone das Wort auf der ersten Silbe.",
+        "w": 35,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Galerie",
+        "kind": "gap",
+        "s": "There are many paintings in the art ___.",
+        "a": "gallery",
+        "wrong": [
+          "restaurant",
+          "stress",
+          "small talk"
+        ],
+        "why": "„gallery“ heißt Galerie. Betone die erste Silbe: GÄläri. Im Französischen: la galerie.",
+        "w": 36
+      },
+      {
+        "q": "Was bedeutet „gallery“?",
+        "s": "Im Satz: There are many paintings in the art gallery.",
+        "a": "Galerie",
+        "wrong": [
+          "Restaurant (Gaststätte)",
+          "Betonung",
+          "Betonungszeichen"
+        ],
+        "why": "„gallery“ heißt Galerie. Betone die erste Silbe: GÄläri. Im Französischen: la galerie.",
+        "w": 36,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Galerie“ auf Englisch?",
+        "a": "gallery",
+        "wrong": [
+          "restaurant",
+          "stress",
+          "stress mark"
+        ],
+        "why": "„gallery“ heißt Galerie. Betone die erste Silbe: GÄläri. Im Französischen: la galerie.",
+        "w": 36,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "ein Lokal zum Essen",
+        "kind": "gap",
+        "s": "Let us have dinner in the new Italian ___.",
+        "a": "restaurant",
+        "wrong": [
+          "stress",
+          "small talk",
+          "culture"
+        ],
+        "why": "„restaurant“ heißt Restaurant (Gaststätte). Schreibe restaurant mit au. Sprich es „RESstront“ und betone die erste Silbe.",
+        "w": 37
+      },
+      {
+        "q": "Was bedeutet „restaurant“?",
+        "s": "Im Satz: Let us have dinner in the new Italian restaurant.",
+        "a": "Restaurant (Gaststätte)",
+        "wrong": [
+          "Betonung",
+          "Betonungszeichen",
+          "Smalltalk; Gespräch in umgangssprachlichem Ton"
+        ],
+        "why": "„restaurant“ heißt Restaurant (Gaststätte). Schreibe restaurant mit au. Sprich es „RESstront“ und betone die erste Silbe.",
+        "w": 37,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt ein Lokal, in dem du isst, auf Englisch?",
+        "a": "restaurant",
+        "wrong": [
+          "stress",
+          "stress mark",
+          "small talk"
+        ],
+        "why": "„restaurant“ heißt Restaurant (Gaststätte). Schreibe restaurant mit au. Sprich es „RESstront“ und betone die erste Silbe.",
+        "w": 37,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Betonung",
+        "kind": "gap",
+        "s": "The ___ in the word \"gallery\" is on the first syllable.",
+        "a": "stress",
+        "wrong": [
+          "small talk",
+          "culture",
+          "expect"
+        ],
+        "why": "„stress“ heißt Betonung. Hier ist stress nicht Ärger, sondern die Betonung. Im Buch steht das Zeichen für die betonte Silbe.",
+        "w": 38
+      },
+      {
+        "q": "Was bedeutet „stress“?",
+        "s": "Im Satz: The stress in the word \"gallery\" is on the first syllable.",
+        "a": "Betonung",
+        "wrong": [
+          "Smalltalk; Gespräch in umgangssprachlichem Ton",
+          "Kultur",
+          "etwas erwarten"
+        ],
+        "why": "„stress“ heißt Betonung. Hier ist stress nicht Ärger, sondern die Betonung. Im Buch steht das Zeichen für die betonte Silbe.",
+        "w": 38,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Betonung“ auf Englisch?",
+        "a": "stress",
+        "wrong": [
+          "small talk",
+          "culture",
+          "(to) expect sth."
+        ],
+        "why": "„stress“ heißt Betonung. Hier ist stress nicht Ärger, sondern die Betonung. Im Buch steht das Zeichen für die betonte Silbe.",
+        "w": 38,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Was bedeutet „stress mark“?",
+        "a": "Betonungszeichen",
+        "wrong": [
+          "Smalltalk; Gespräch in umgangssprachlichem Ton",
+          "Kultur",
+          "etwas erwarten"
+        ],
+        "why": "„stress mark“ heißt Betonungszeichen. Das kleine Zeichen vor einer Silbe in der Lautschrift zeigt, welche Silbe du betonst.",
+        "w": 39,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Betonungszeichen“ auf Englisch?",
+        "a": "stress mark",
+        "wrong": [
+          "small talk",
+          "culture",
+          "(to) expect sth."
+        ],
+        "why": "„stress mark“ heißt Betonungszeichen. Das kleine Zeichen vor einer Silbe in der Lautschrift zeigt, welche Silbe du betonst.",
+        "w": 39,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Smalltalk; Gespräch in umgangssprachlichem Ton",
+        "kind": "gap",
+        "s": "At the party we made ___ about the weather.",
+        "a": "small talk",
+        "wrong": [
+          "culture",
+          "expect",
+          "go"
+        ],
+        "why": "„small talk“ heißt Smalltalk; Gespräch in umgangssprachlichem Ton. Small talk ist ein lockeres Gespräch über kleine Dinge, wie das Wetter.",
+        "w": 40
+      },
+      {
+        "q": "Was bedeutet „small talk“?",
+        "s": "Im Satz: At the party we made small talk about the weather.",
+        "a": "Smalltalk; Gespräch in umgangssprachlichem Ton",
+        "wrong": [
+          "Kultur",
+          "etwas erwarten",
+          "zusammenpassen"
+        ],
+        "why": "„small talk“ heißt Smalltalk; Gespräch in umgangssprachlichem Ton. Small talk ist ein lockeres Gespräch über kleine Dinge, wie das Wetter.",
+        "w": 40,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Smalltalk; Gespräch in umgangssprachlichem Ton“ auf Englisch?",
+        "a": "small talk",
+        "wrong": [
+          "culture",
+          "(to) expect sth.",
+          "(to) go together"
+        ],
+        "why": "„small talk“ heißt Smalltalk; Gespräch in umgangssprachlichem Ton. Small talk ist ein lockeres Gespräch über kleine Dinge, wie das Wetter.",
+        "w": 40,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Kultur",
+        "kind": "gap",
+        "s": "London has a lot of ___: museums, music and theatres.",
+        "a": "culture",
+        "wrong": [
+          "expect",
+          "go",
+          "Tube"
+        ],
+        "why": "„culture“ heißt Kultur. Betone die erste Silbe: KALtscha. Im Französischen heißt es la culture.",
+        "w": 41
+      },
+      {
+        "q": "Was bedeutet „culture“?",
+        "s": "Im Satz: London has a lot of culture: museums, music and theatres.",
+        "a": "Kultur",
+        "wrong": [
+          "etwas erwarten",
+          "zusammenpassen",
+          "die U-Bahn (in London)"
+        ],
+        "why": "„culture“ heißt Kultur. Betone die erste Silbe: KALtscha. Im Französischen heißt es la culture.",
+        "w": 41,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Kultur“ auf Englisch?",
+        "a": "culture",
+        "wrong": [
+          "(to) expect sth.",
+          "(to) go together",
+          "the Tube"
+        ],
+        "why": "„culture“ heißt Kultur. Betone die erste Silbe: KALtscha. Im Französischen heißt es la culture.",
+        "w": 41,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "etwas erwarten",
+        "kind": "gap",
+        "s": "I did not ___ so many tourists at the museum.",
+        "a": "expect",
+        "wrong": [
+          "go",
+          "Tube",
+          "underground"
+        ],
+        "why": "„(to) expect sth.“ heißt etwas erwarten. expect heißt erwarten. Nicht verwechseln mit except (außer).",
+        "w": 42
+      },
+      {
+        "q": "Was bedeutet „(to) expect sth.“?",
+        "s": "Im Satz: I did not expect so many tourists at the museum.",
+        "a": "etwas erwarten",
+        "wrong": [
+          "zusammenpassen",
+          "die U-Bahn (in London)",
+          "die U-Bahn"
+        ],
+        "why": "„(to) expect sth.“ heißt etwas erwarten. expect heißt erwarten. Nicht verwechseln mit except (außer).",
+        "w": 42,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „etwas erwarten“ auf Englisch?",
+        "a": "(to) expect sth.",
+        "wrong": [
+          "(to) go together",
+          "the Tube",
+          "the underground"
+        ],
+        "why": "„(to) expect sth.“ heißt etwas erwarten. expect heißt erwarten. Nicht verwechseln mit except (außer).",
+        "w": 42,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Wofür steht ein stress mark in der Lautschrift?",
+        "a": "Es zeigt, welche Silbe man betont.",
+        "wrong": [
+          "Es zeigt, wie viele Silben ein Wort hat.",
+          "Es zeigt, dass ein Wort falsch geschrieben ist.",
+          "Es zeigt, dass der Satz eine Frage ist."
+        ],
+        "why": "Das Betonungszeichen steht vor der Silbe, die du lauter und länger sprichst, zum Beispiel bei culture oder gallery.",
+        "w": 39
+      }
+    ],
+    "vok-4": [
+      {
+        "q": "Attraktion; Anziehungspunkt",
+        "kind": "gap",
+        "s": "Tower Bridge is a famous tourist ___.",
+        "a": "attraction",
+        "wrong": [
+          "Natural History",
+          "Entry",
+          "in fact"
+        ],
+        "why": "„attraction“ heißt Attraktion; Anziehungspunkt. attract heißt anziehen. Eine attraction zieht viele Besucher an.",
+        "w": 43
+      },
+      {
+        "q": "Was bedeutet „attraction“?",
+        "s": "Im Satz: Tower Bridge is a famous tourist attraction.",
+        "a": "Attraktion; Anziehungspunkt",
+        "wrong": [
+          "Naturkunde",
+          "Eintritt, Zutritt",
+          "eigentlich, in Wirklichkeit"
+        ],
+        "why": "„attraction“ heißt Attraktion; Anziehungspunkt. attract heißt anziehen. Eine attraction zieht viele Besucher an.",
+        "w": 43,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Attraktion; Anziehungspunkt“ auf Englisch?",
+        "a": "attraction",
+        "wrong": [
+          "natural history",
+          "entry",
+          "in fact"
+        ],
+        "why": "„attraction“ heißt Attraktion; Anziehungspunkt. attract heißt anziehen. Eine attraction zieht viele Besucher an.",
+        "w": 43,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Naturkunde",
+        "kind": "gap",
+        "s": "The ___ Museum in London shows dinosaur bones.",
+        "a": "Natural History",
+        "wrong": [
+          "Entry",
+          "in fact",
+          "fact"
+        ],
+        "why": "„natural history“ heißt Naturkunde. natural heißt natürlich, history heißt Geschichte: die Geschichte der Natur.",
+        "w": 44
+      },
+      {
+        "q": "Was bedeutet „natural history“?",
+        "s": "Im Satz: The Natural History Museum in London shows dinosaur bones.",
+        "a": "Naturkunde",
+        "wrong": [
+          "Eintritt, Zutritt",
+          "eigentlich, in Wirklichkeit",
+          "Tatsache, Fakt"
+        ],
+        "why": "„natural history“ heißt Naturkunde. natural heißt natürlich, history heißt Geschichte: die Geschichte der Natur.",
+        "w": 44,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Naturkunde“ auf Englisch?",
+        "a": "natural history",
+        "wrong": [
+          "entry",
+          "in fact",
+          "fact"
+        ],
+        "why": "„natural history“ heißt Naturkunde. natural heißt natürlich, history heißt Geschichte: die Geschichte der Natur.",
+        "w": 44,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Eintritt, Zutritt",
+        "kind": "gap",
+        "s": "___ to the museum is free.",
+        "a": "Entry",
+        "wrong": [
+          "in fact",
+          "fact",
+          "UK"
+        ],
+        "why": "„entry“ heißt Eintritt, Zutritt. Das Wort kommt von enter (eintreten). Entry ist der Eintritt oder Zutritt.",
+        "w": 45
+      },
+      {
+        "q": "Was bedeutet „entry“?",
+        "s": "Im Satz: Entry to the museum is free.",
+        "a": "Eintritt, Zutritt",
+        "wrong": [
+          "eigentlich, in Wirklichkeit",
+          "Tatsache, Fakt",
+          "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)"
+        ],
+        "why": "„entry“ heißt Eintritt, Zutritt. Das Wort kommt von enter (eintreten). Entry ist der Eintritt oder Zutritt.",
+        "w": 45,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Eintritt, Zutritt“ auf Englisch?",
+        "a": "entry",
+        "wrong": [
+          "in fact",
+          "fact",
+          "the UK (the United Kingdom)"
+        ],
+        "why": "„entry“ heißt Eintritt, Zutritt. Das Wort kommt von enter (eintreten). Entry ist der Eintritt oder Zutritt.",
+        "w": 45,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "eigentlich, in Wirklichkeit",
+        "kind": "gap",
+        "s": "I thought it was easy, but ___ it was very difficult.",
+        "a": "in fact",
+        "wrong": [
+          "fact",
+          "UK",
+          "step"
+        ],
+        "why": "„in fact“ heißt eigentlich, in Wirklichkeit. in fact stellt etwas richtig: Man dachte A, in Wirklichkeit ist es B.",
+        "w": 46
+      },
+      {
+        "q": "Was bedeutet „in fact“?",
+        "s": "Im Satz: I thought it was easy, but in fact it was very difficult.",
+        "a": "eigentlich, in Wirklichkeit",
+        "wrong": [
+          "Tatsache, Fakt",
+          "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)",
+          "1. Stufe; 2. Schritt"
+        ],
+        "why": "„in fact“ heißt eigentlich, in Wirklichkeit. in fact stellt etwas richtig: Man dachte A, in Wirklichkeit ist es B.",
+        "w": 46,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „eigentlich, in Wirklichkeit“ auf Englisch?",
+        "a": "in fact",
+        "wrong": [
+          "fact",
+          "the UK (the United Kingdom)",
+          "step"
+        ],
+        "why": "„in fact“ heißt eigentlich, in Wirklichkeit. in fact stellt etwas richtig: Man dachte A, in Wirklichkeit ist es B.",
+        "w": 46,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Tatsache, Fakt",
+        "kind": "gap",
+        "s": "Here is a fun ___: tortoises can live for over a hundred years.",
+        "a": "fact",
+        "wrong": [
+          "UK",
+          "step",
+          "chance"
+        ],
+        "why": "„fact“ heißt Tatsache, Fakt. fact heißt Tatsache. Im Lateinischen heißt factum „das Gemachte“.",
+        "w": 47
+      },
+      {
+        "q": "Was bedeutet „fact“?",
+        "s": "Im Satz: Here is a fun fact: tortoises can live for over a hundred years.",
+        "a": "Tatsache, Fakt",
+        "wrong": [
+          "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)",
+          "1. Stufe; 2. Schritt",
+          "Gelegenheit, Möglichkeit, Chance"
+        ],
+        "why": "„fact“ heißt Tatsache, Fakt. fact heißt Tatsache. Im Lateinischen heißt factum „das Gemachte“.",
+        "w": 47,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Tatsache, Fakt“ auf Englisch?",
+        "a": "fact",
+        "wrong": [
+          "the UK (the United Kingdom)",
+          "step",
+          "chance"
+        ],
+        "why": "„fact“ heißt Tatsache, Fakt. fact heißt Tatsache. Im Lateinischen heißt factum „das Gemachte“.",
+        "w": 47,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)",
+        "kind": "gap",
+        "s": "England, Scotland, Wales and Northern Ireland are part of the ___.",
+        "a": "UK",
+        "wrong": [
+          "step",
+          "chance",
+          "reserve"
+        ],
+        "why": "„the UK (the United Kingdom)“ heißt das Vereinigte Königreich (England, Schottland, Wales, Nordirland). UK steht für United Kingdom. Zum UK gehören vier Länder.",
+        "w": 48,
+        "accept": [
+          "United Kingdom",
+          "the UK",
+          "the United Kingdom"
+        ]
+      },
+      {
+        "q": "Was bedeutet „the UK (the United Kingdom)“?",
+        "s": "Im Satz: England, Scotland, Wales and Northern Ireland are part of the UK.",
+        "a": "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)",
+        "wrong": [
+          "1. Stufe; 2. Schritt",
+          "Gelegenheit, Möglichkeit, Chance",
+          "reservieren, buchen"
+        ],
+        "why": "„the UK (the United Kingdom)“ heißt das Vereinigte Königreich (England, Schottland, Wales, Nordirland). UK steht für United Kingdom. Zum UK gehören vier Länder.",
+        "w": 48,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „das Vereinigte Königreich (England, Schottland, Wales, Nordirland)“ auf Englisch?",
+        "a": "the UK (the United Kingdom)",
+        "wrong": [
+          "step",
+          "chance",
+          "(to) reserve"
+        ],
+        "why": "„the UK (the United Kingdom)“ heißt das Vereinigte Königreich (England, Schottland, Wales, Nordirland). UK steht für United Kingdom. Zum UK gehören vier Länder.",
+        "w": 48,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "1. Stufe; 2. Schritt",
+        "kind": "gap",
+        "s": "Be careful, the last ___ of the stairs is wet.",
+        "a": "step",
+        "wrong": [
+          "chance",
+          "reserve",
+          "figure"
+        ],
+        "why": "„step“ heißt 1. Stufe; 2. Schritt. step hat zwei Bedeutungen: Stufe einer Treppe und Schritt (zum Beispiel in einem Plan).",
+        "w": 49
+      },
+      {
+        "q": "Was bedeutet „step“?",
+        "s": "Im Satz: Be careful, the last step of the stairs is wet.",
+        "a": "1. Stufe; 2. Schritt",
+        "wrong": [
+          "Gelegenheit, Möglichkeit, Chance",
+          "reservieren, buchen",
+          "Zahl, Ziffer"
+        ],
+        "why": "„step“ heißt 1. Stufe; 2. Schritt. step hat zwei Bedeutungen: Stufe einer Treppe und Schritt (zum Beispiel in einem Plan).",
+        "w": 49,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „1. Stufe; 2. Schritt“ auf Englisch?",
+        "a": "step",
+        "wrong": [
+          "chance",
+          "(to) reserve",
+          "figure"
+        ],
+        "why": "„step“ heißt 1. Stufe; 2. Schritt. step hat zwei Bedeutungen: Stufe einer Treppe und Schritt (zum Beispiel in einem Plan).",
+        "w": 49,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "eine Gelegenheit",
+        "kind": "gap",
+        "s": "This is your ___ to win a free ticket!",
+        "a": "chance",
+        "wrong": [
+          "reserve",
+          "figure",
+          "less"
+        ],
+        "why": "„chance“ heißt Gelegenheit, Möglichkeit, Chance. Sprich es „tschaans“. Du hast eine chance heißt: Du hast eine Gelegenheit.",
+        "w": 50
+      },
+      {
+        "q": "Was bedeutet „chance“?",
+        "s": "Im Satz: This is your chance to win a free ticket!",
+        "a": "Gelegenheit, Möglichkeit, Chance",
+        "wrong": [
+          "reservieren, buchen",
+          "Zahl, Ziffer",
+          "weniger (als)"
+        ],
+        "why": "„chance“ heißt Gelegenheit, Möglichkeit, Chance. Sprich es „tschaans“. Du hast eine chance heißt: Du hast eine Gelegenheit.",
+        "w": 50,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt eine Gelegenheit, etwas zu tun, auf Englisch?",
+        "a": "chance",
+        "wrong": [
+          "(to) reserve",
+          "figure",
+          "less (than)"
+        ],
+        "why": "„chance“ heißt Gelegenheit, Möglichkeit, Chance. Sprich es „tschaans“. Du hast eine chance heißt: Du hast eine Gelegenheit.",
+        "w": 50,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "reservieren, buchen",
+        "kind": "gap",
+        "s": "I want to ___ a table for four people.",
+        "a": "reserve",
+        "wrong": [
+          "figure",
+          "less",
+          "tortoise"
+        ],
+        "why": "„(to) reserve“ heißt reservieren, buchen. Im Französischen heißt es réserver, im Englischen reserve. Das s klingt wie ein „s“ mit z.",
+        "w": 51
+      },
+      {
+        "q": "Was bedeutet „(to) reserve“?",
+        "s": "Im Satz: I want to reserve a table for four people.",
+        "a": "reservieren, buchen",
+        "wrong": [
+          "Zahl, Ziffer",
+          "weniger (als)",
+          "(Land-)Schildkröte"
+        ],
+        "why": "„(to) reserve“ heißt reservieren, buchen. Im Französischen heißt es réserver, im Englischen reserve. Das s klingt wie ein „s“ mit z.",
+        "w": 51,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „reservieren, buchen“ auf Englisch?",
+        "a": "(to) reserve",
+        "wrong": [
+          "figure",
+          "less (than)",
+          "tortoise"
+        ],
+        "why": "„(to) reserve“ heißt reservieren, buchen. Im Französischen heißt es réserver, im Englischen reserve. Das s klingt wie ein „s“ mit z.",
+        "w": 51,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Zahl, Ziffer",
+        "kind": "gap",
+        "s": "The ___ 7 is painted on the door.",
+        "a": "figure",
+        "wrong": [
+          "less",
+          "tortoise",
+          "attraction"
+        ],
+        "why": "„figure“ heißt Zahl, Ziffer. Hier ist figure eine Zahl. Betone die erste Silbe: FIGGa.",
+        "w": 52
+      },
+      {
+        "q": "Was bedeutet „figure“?",
+        "s": "Im Satz: The figure 7 is painted on the door.",
+        "a": "Zahl, Ziffer",
+        "wrong": [
+          "weniger (als)",
+          "(Land-)Schildkröte",
+          "Attraktion; Anziehungspunkt"
+        ],
+        "why": "„figure“ heißt Zahl, Ziffer. Hier ist figure eine Zahl. Betone die erste Silbe: FIGGa.",
+        "w": 52,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Zahl, Ziffer“ auf Englisch?",
+        "a": "figure",
+        "wrong": [
+          "less (than)",
+          "tortoise",
+          "attraction"
+        ],
+        "why": "„figure“ heißt Zahl, Ziffer. Hier ist figure eine Zahl. Betone die erste Silbe: FIGGa.",
+        "w": 52,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "weniger (als)",
+        "kind": "gap",
+        "s": "I have ___ money than you.",
+        "a": "less",
+        "wrong": [
+          "tortoise",
+          "attraction",
+          "Natural History"
+        ],
+        "why": "„less (than)“ heißt weniger (als). less ist das Gegenteil von more. Es gehört zu Dingen, die du nicht zählst, wie money.",
+        "w": 53
+      },
+      {
+        "q": "Was bedeutet „less (than)“?",
+        "s": "Im Satz: I have less money than you.",
+        "a": "weniger (als)",
+        "wrong": [
+          "(Land-)Schildkröte",
+          "Attraktion; Anziehungspunkt",
+          "Naturkunde"
+        ],
+        "why": "„less (than)“ heißt weniger (als). less ist das Gegenteil von more. Es gehört zu Dingen, die du nicht zählst, wie money.",
+        "w": 53,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „weniger (als)“ auf Englisch?",
+        "a": "less (than)",
+        "wrong": [
+          "tortoise",
+          "attraction",
+          "natural history"
+        ],
+        "why": "„less (than)“ heißt weniger (als). less ist das Gegenteil von more. Es gehört zu Dingen, die du nicht zählst, wie money.",
+        "w": 53,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "(Land-)Schildkröte",
+        "kind": "gap",
+        "s": "A ___ is slow and has a hard shell.",
+        "a": "tortoise",
+        "wrong": [
+          "attraction",
+          "Natural History",
+          "Entry"
+        ],
+        "why": "„tortoise“ heißt (Land-)Schildkröte. Sprich es „TOHtess“. Das Wort ist schwer zu schreiben: tor-toi-se.",
+        "w": 54
+      },
+      {
+        "q": "Was bedeutet „tortoise“?",
+        "s": "Im Satz: A tortoise is slow and has a hard shell.",
+        "a": "(Land-)Schildkröte",
+        "wrong": [
+          "Attraktion; Anziehungspunkt",
+          "Naturkunde",
+          "Eintritt, Zutritt"
+        ],
+        "why": "„tortoise“ heißt (Land-)Schildkröte. Sprich es „TOHtess“. Das Wort ist schwer zu schreiben: tor-toi-se.",
+        "w": 54,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „(Land-)Schildkröte“ auf Englisch?",
+        "a": "tortoise",
+        "wrong": [
+          "attraction",
+          "natural history",
+          "entry"
+        ],
+        "why": "„tortoise“ heißt (Land-)Schildkröte. Sprich es „TOHtess“. Das Wort ist schwer zu schreiben: tor-toi-se.",
+        "w": 54,
+        "label": "Deutsch → Englisch"
+      }
+    ],
+    "vok-5": [
+      {
+        "q": "übereinander; aufeinander",
+        "kind": "gap",
+        "s": "The boxes are ___ in the corner.",
+        "a": "on top of each other",
+        "wrong": [
+          "Parliament",
+          "at one time",
+          "Christmas"
+        ],
+        "why": "„on top of each other“ heißt übereinander; aufeinander. Wörtlich: auf der Spitze voneinander. Du sagst es, wenn Dinge gestapelt sind.",
+        "w": 55
+      },
+      {
+        "q": "Was bedeutet „on top of each other“?",
+        "s": "Im Satz: The boxes are on top of each other in the corner.",
+        "a": "übereinander; aufeinander",
+        "wrong": [
+          "Parlament",
+          "zur selben Zeit, gleichzeitig",
+          "Weihnachten"
+        ],
+        "why": "„on top of each other“ heißt übereinander; aufeinander. Wörtlich: auf der Spitze voneinander. Du sagst es, wenn Dinge gestapelt sind.",
+        "w": 55,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „übereinander; aufeinander“ auf Englisch?",
+        "a": "on top of each other",
+        "wrong": [
+          "parliament",
+          "at one time",
+          "Christmas"
+        ],
+        "why": "„on top of each other“ heißt übereinander; aufeinander. Wörtlich: auf der Spitze voneinander. Du sagst es, wenn Dinge gestapelt sind.",
+        "w": 55,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Parlament",
+        "kind": "gap",
+        "s": "The Houses of ___ stand next to the River Thames.",
+        "a": "Parliament",
+        "wrong": [
+          "at one time",
+          "Christmas",
+          "ticket office"
+        ],
+        "why": "„parliament“ heißt Parlament. Betone die erste Silbe: PAALament. Im Französischen: le parlement.",
+        "w": 56
+      },
+      {
+        "q": "Was bedeutet „parliament“?",
+        "s": "Im Satz: The Houses of Parliament stand next to the River Thames.",
+        "a": "Parlament",
+        "wrong": [
+          "zur selben Zeit, gleichzeitig",
+          "Weihnachten",
+          "Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)"
+        ],
+        "why": "„parliament“ heißt Parlament. Betone die erste Silbe: PAALament. Im Französischen: le parlement.",
+        "w": 56,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Parlament“ auf Englisch?",
+        "a": "parliament",
+        "wrong": [
+          "at one time",
+          "Christmas",
+          "ticket office"
+        ],
+        "why": "„parliament“ heißt Parlament. Betone die erste Silbe: PAALament. Im Französischen: le parlement.",
+        "w": 56,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "zur selben Zeit, gleichzeitig",
+        "kind": "gap",
+        "s": "Please do not all talk ___!",
+        "a": "at one time",
+        "wrong": [
+          "Christmas",
+          "ticket office",
+          "detail"
+        ],
+        "why": "„at one time“ heißt zur selben Zeit, gleichzeitig. Wörtlich „zu einer Zeit“: alles zur gleichen Zeit.",
+        "w": 57
+      },
+      {
+        "q": "Was bedeutet „at one time“?",
+        "s": "Im Satz: Please do not all talk at one time!",
+        "a": "zur selben Zeit, gleichzeitig",
+        "wrong": [
+          "Weihnachten",
+          "Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)",
+          "Detail, Einzelheit"
+        ],
+        "why": "„at one time“ heißt zur selben Zeit, gleichzeitig. Wörtlich „zu einer Zeit“: alles zur gleichen Zeit.",
+        "w": 57,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „zur selben Zeit, gleichzeitig“ auf Englisch?",
+        "a": "at one time",
+        "wrong": [
+          "Christmas",
+          "ticket office",
+          "detail"
+        ],
+        "why": "„at one time“ heißt zur selben Zeit, gleichzeitig. Wörtlich „zu einer Zeit“: alles zur gleichen Zeit.",
+        "w": 57,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Weihnachten",
+        "kind": "gap",
+        "s": "In Britain, people eat a big dinner on ___ Day.",
+        "a": "Christmas",
+        "wrong": [
+          "ticket office",
+          "detail",
+          "adult"
+        ],
+        "why": "„Christmas“ heißt Weihnachten. Das t in Christmas hörst du nicht: „Krissmes“. Schreibe es trotzdem mit t.",
+        "w": 58
+      },
+      {
+        "q": "Was bedeutet „Christmas“?",
+        "s": "Im Satz: In Britain, people eat a big dinner on Christmas Day.",
+        "a": "Weihnachten",
+        "wrong": [
+          "Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)",
+          "Detail, Einzelheit",
+          "Erwachsene(r)"
+        ],
+        "why": "„Christmas“ heißt Weihnachten. Das t in Christmas hörst du nicht: „Krissmes“. Schreibe es trotzdem mit t.",
+        "w": 58,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Weihnachten“ auf Englisch?",
+        "a": "Christmas",
+        "wrong": [
+          "ticket office",
+          "detail",
+          "adult"
+        ],
+        "why": "„Christmas“ heißt Weihnachten. Das t in Christmas hörst du nicht: „Krissmes“. Schreibe es trotzdem mit t.",
+        "w": 58,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)",
+        "kind": "gap",
+        "s": "You can buy your train ticket at the ___.",
+        "a": "ticket office",
+        "wrong": [
+          "detail",
+          "adult",
+          "a family of four"
+        ],
+        "why": "„ticket office“ heißt Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten). Ein office ist ein Büro, ein ticket ist eine Karte: das Büro, in dem du Karten kaufst.",
+        "w": 59
+      },
+      {
+        "q": "Was bedeutet „ticket office“?",
+        "s": "Im Satz: You can buy your train ticket at the ticket office.",
+        "a": "Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)",
+        "wrong": [
+          "Detail, Einzelheit",
+          "Erwachsene(r)",
+          "eine vierköpfige Familie"
+        ],
+        "why": "„ticket office“ heißt Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten). Ein office ist ein Büro, ein ticket ist eine Karte: das Büro, in dem du Karten kaufst.",
+        "w": 59,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)“ auf Englisch?",
+        "a": "ticket office",
+        "wrong": [
+          "detail",
+          "adult",
+          "a family of four"
+        ],
+        "why": "„ticket office“ heißt Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten). Ein office ist ein Büro, ein ticket ist eine Karte: das Büro, in dem du Karten kaufst.",
+        "w": 59,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "eine kleine Einzelheit",
+        "kind": "gap",
+        "s": "Please tell me every ___ of your trip.",
+        "a": "detail",
+        "wrong": [
+          "adult",
+          "a family of four",
+          "during"
+        ],
+        "why": "„detail“ heißt Detail, Einzelheit. Betone die erste Silbe: DIIteil bei Britinnen und Briten. Im Französischen: le détail.",
+        "w": 60
+      },
+      {
+        "q": "Was bedeutet „detail“?",
+        "s": "Im Satz: Please tell me every detail of your trip.",
+        "a": "Detail, Einzelheit",
+        "wrong": [
+          "Erwachsene(r)",
+          "eine vierköpfige Familie",
+          "während (vor einem Nomen)"
+        ],
+        "why": "„detail“ heißt Detail, Einzelheit. Betone die erste Silbe: DIIteil bei Britinnen und Briten. Im Französischen: le détail.",
+        "w": 60,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt eine kleine Einzelheit auf Englisch?",
+        "a": "detail",
+        "wrong": [
+          "adult",
+          "a family of four",
+          "during"
+        ],
+        "why": "„detail“ heißt Detail, Einzelheit. Betone die erste Silbe: DIIteil bei Britinnen und Briten. Im Französischen: le détail.",
+        "w": 60,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "Erwachsene(r)",
+        "kind": "gap",
+        "s": "An ___ ticket costs more than a child ticket.",
+        "a": "adult",
+        "wrong": [
+          "a family of four",
+          "during",
+          "while"
+        ],
+        "why": "„adult“ heißt Erwachsene(r). Betone die erste Silbe: ÄDalt. Das Gegenteil von adult ist child.",
+        "w": 61
+      },
+      {
+        "q": "Was bedeutet „adult“?",
+        "s": "Im Satz: An adult ticket costs more than a child ticket.",
+        "a": "Erwachsene(r)",
+        "wrong": [
+          "eine vierköpfige Familie",
+          "während (vor einem Nomen)",
+          "während (vor einem Nebensatz)"
+        ],
+        "why": "„adult“ heißt Erwachsene(r). Betone die erste Silbe: ÄDalt. Das Gegenteil von adult ist child.",
+        "w": 61,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „Erwachsene(r)“ auf Englisch?",
+        "a": "adult",
+        "wrong": [
+          "a family of four",
+          "during",
+          "while"
+        ],
+        "why": "„adult“ heißt Erwachsene(r). Betone die erste Silbe: ÄDalt. Das Gegenteil von adult ist child.",
+        "w": 61,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "eine vierköpfige Familie",
+        "kind": "gap",
+        "s": "My mum, my dad, my brother and I are ___.",
+        "a": "a family of four",
+        "wrong": [
+          "during",
+          "while",
+          "on top of each other"
+        ],
+        "why": "„a family of four“ heißt eine vierköpfige Familie. Wörtlich „eine Familie von vier“. Du sagst die Zahl der Personen mit of.",
+        "w": 62
+      },
+      {
+        "q": "Was bedeutet „a family of four“?",
+        "s": "Im Satz: My mum, my dad, my brother and I are a family of four.",
+        "a": "eine vierköpfige Familie",
+        "wrong": [
+          "während (vor einem Nomen)",
+          "während (vor einem Nebensatz)",
+          "übereinander; aufeinander"
+        ],
+        "why": "„a family of four“ heißt eine vierköpfige Familie. Wörtlich „eine Familie von vier“. Du sagst die Zahl der Personen mit of.",
+        "w": 62,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „eine vierköpfige Familie“ auf Englisch?",
+        "a": "a family of four",
+        "wrong": [
+          "during",
+          "while",
+          "on top of each other"
+        ],
+        "why": "„a family of four“ heißt eine vierköpfige Familie. Wörtlich „eine Familie von vier“. Du sagst die Zahl der Personen mit of.",
+        "w": 62,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "während (vor einem Nomen)",
+        "kind": "gap",
+        "s": "I fell asleep ___ the film.",
+        "a": "during",
+        "wrong": [
+          "on top of each other",
+          "Parliament",
+          "at one time"
+        ],
+        "why": "„during“ heißt während (vor einem Nomen). during steht vor einem Nomen: during the film. Vor einem ganzen Satz nimmst du while.",
+        "w": 63
+      },
+      {
+        "q": "Was bedeutet „during“?",
+        "s": "Im Satz: I fell asleep during the film.",
+        "a": "während (vor einem Nomen)",
+        "wrong": [
+          "übereinander; aufeinander",
+          "Parlament",
+          "zur selben Zeit, gleichzeitig"
+        ],
+        "why": "„during“ heißt während (vor einem Nomen). during steht vor einem Nomen: during the film. Vor einem ganzen Satz nimmst du while.",
+        "w": 63,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „während (vor einem Nomen)“ auf Englisch?",
+        "a": "during",
+        "wrong": [
+          "on top of each other",
+          "parliament",
+          "at one time"
+        ],
+        "why": "„during“ heißt während (vor einem Nomen). during steht vor einem Nomen: during the film. Vor einem ganzen Satz nimmst du while.",
+        "w": 63,
+        "label": "Deutsch → Englisch"
+      },
+      {
+        "q": "während (vor einem Nebensatz)",
+        "kind": "gap",
+        "s": "I fell asleep ___ we were watching the film.",
+        "a": "while",
+        "wrong": [
+          "on top of each other",
+          "Parliament",
+          "at one time"
+        ],
+        "why": "„while“ heißt während (vor einem Nebensatz). while steht vor einem Satz mit Subjekt und Verb: while we were watching.",
+        "w": 64
+      },
+      {
+        "q": "Was bedeutet „while“?",
+        "s": "Im Satz: I fell asleep while we were watching the film.",
+        "a": "während (vor einem Nebensatz)",
+        "wrong": [
+          "übereinander; aufeinander",
+          "Parlament",
+          "zur selben Zeit, gleichzeitig"
+        ],
+        "why": "„while“ heißt während (vor einem Nebensatz). while steht vor einem Satz mit Subjekt und Verb: while we were watching.",
+        "w": 64,
+        "label": "Englisch → Deutsch"
+      },
+      {
+        "q": "Wie heißt „während (vor einem Nebensatz)“ auf Englisch?",
+        "a": "while",
+        "wrong": [
+          "on top of each other",
+          "parliament",
+          "at one time"
+        ],
+        "why": "„while“ heißt während (vor einem Nebensatz). while steht vor einem Satz mit Subjekt und Verb: while we were watching.",
+        "w": 64,
+        "label": "Deutsch → Englisch"
+      }
+    ],
+    "luecke-1": [
+      {
+        "q": "Verb: visit",
+        "kind": "gap",
+        "s": "Last summer we ___ Tower Bridge.",
+        "a": "visited",
+        "wrong": [
+          "have visited",
+          "visit",
+          "visiting"
+        ],
+        "why": "last summer ist eine feste Zeit in der Vergangenheit. Dann steht der Simple Past: visited."
+      },
+      {
+        "q": "Verb: see",
+        "kind": "gap",
+        "s": "Have you ever ___ a real tortoise?",
+        "a": "seen",
+        "wrong": [
+          "saw",
+          "see",
+          "seeing"
+        ],
+        "why": "ever ohne feste Zeit verlangt das Present Perfect. Nach have steht die 3. Form: see, saw, seen."
+      },
+      {
+        "q": "Verb: go",
+        "kind": "gap",
+        "s": "My dad ___ to London two years ago.",
+        "a": "went",
+        "wrong": [
+          "gone",
+          "has gone",
+          "go"
+        ],
+        "why": "two years ago nennt eine feste Zeit. Dann steht der Simple Past: go, went."
+      },
+      {
+        "q": "Verb: take",
+        "kind": "gap",
+        "s": "We have never ___ the Tube before.",
+        "a": "taken",
+        "wrong": [
+          "took",
+          "take",
+          "taking"
+        ],
+        "why": "never und before gehören zum Present Perfect. Nach have steht die 3. Form: take, took, taken."
+      },
+      {
+        "q": "Verb: meet",
+        "kind": "gap",
+        "s": "Yesterday we ___ a girl from Wales.",
+        "a": "met",
+        "wrong": [
+          "have met",
+          "meet",
+          "meeted"
+        ],
+        "why": "yesterday ist eine feste Zeit. Dann steht der Simple Past. Die Form von meet ist unregelmäßig: met."
+      },
+      {
+        "q": "Verb: write",
+        "kind": "gap",
+        "s": "I ___ you an email on Monday, but you did not reply.",
+        "a": "wrote",
+        "wrong": [
+          "have written",
+          "written",
+          "writed"
+        ],
+        "why": "on Monday ist eine feste Zeit. Dann steht der Simple Past. Die Form von write ist unregelmäßig: wrote."
+      },
+      {
+        "q": "Hilfsverb für die Frage nach einer Erfahrung",
+        "kind": "gap",
+        "s": "___ you ever been to a cathedral?",
+        "a": "Have",
+        "wrong": [
+          "Did",
+          "Has",
+          "Are"
+        ],
+        "why": "Die Frage nach einer Erfahrung ohne feste Zeit steht im Present Perfect. Zu you gehört have."
+      },
+      {
+        "q": "Verb: give",
+        "kind": "gap",
+        "s": "My teacher has already ___ us the dates of the test.",
+        "a": "given",
+        "wrong": [
+          "gave",
+          "give",
+          "giving"
+        ],
+        "why": "already gehört zum Present Perfect. Nach has steht die 3. Form: give, gave, given."
+      },
+      {
+        "q": "Verb: buy",
+        "kind": "gap",
+        "s": "We ___ the tickets an hour ago.",
+        "a": "bought",
+        "wrong": [
+          "have bought",
+          "buyed",
+          "buy"
+        ],
+        "why": "an hour ago nennt eine feste Zeit. Dann steht der Simple Past. Die Form von buy ist unregelmäßig: bought."
+      },
+      {
+        "q": "Verb: finish",
+        "kind": "gap",
+        "s": "I have not ___ my homework yet.",
+        "a": "finished",
+        "wrong": [
+          "finish",
+          "finishing",
+          "finishes"
+        ],
+        "why": "yet gehört zum Present Perfect. Nach have not steht die 3. Form, bei regelmäßigen Verben mit -ed."
+      },
+      {
+        "q": "Hilfsverb für die Frage nach dem Zeitpunkt",
+        "kind": "gap",
+        "s": "When ___ you arrive in London?",
+        "a": "did",
+        "wrong": [
+          "have",
+          "do",
+          "were"
+        ],
+        "why": "Mit when fragst du nach dem Zeitpunkt. Dann steht der Simple Past, die Frage bildest du mit did."
+      },
+      {
+        "q": "Verb: eat",
+        "kind": "gap",
+        "s": "She has never ___ fish and chips.",
+        "a": "eaten",
+        "wrong": [
+          "ate",
+          "eat",
+          "eating"
+        ],
+        "why": "never gehört zum Present Perfect. Nach has steht die 3. Form: eat, ate, eaten."
+      }
+    ],
+    "luecke-2": [
+      {
+        "q": "Satz 1, Verb: arrive",
+        "kind": "gap",
+        "s": "Hi Sam, I ___ in London last Friday.",
+        "a": "arrived",
+        "wrong": [
+          "have arrived",
+          "arrive",
+          "arriving"
+        ],
+        "why": "last Friday ist eine feste Zeit. Dann steht der Simple Past: arrived."
+      },
+      {
+        "q": "Satz 2, Verb: be (verneint)",
+        "kind": "gap",
+        "s": "I ___ here before, so everything is new.",
+        "a": "haven't been",
+        "wrong": [
+          "didn't be",
+          "wasn't",
+          "haven't was"
+        ],
+        "why": "before ohne feste Zeit verlangt das Present Perfect: have not been. be, was, been.",
+        "accept": [
+          "have not been"
+        ]
+      },
+      {
+        "q": "Satz 3, Verb: visit",
+        "kind": "gap",
+        "s": "On Saturday we ___ the Natural History Museum.",
+        "a": "visited",
+        "wrong": [
+          "have visited",
+          "visit",
+          "visiting"
+        ],
+        "why": "On Saturday nennt eine feste Zeit. Dann steht der Simple Past."
+      },
+      {
+        "q": "Satz 4, Verb: see",
+        "kind": "gap",
+        "s": "There I ___ a huge dinosaur.",
+        "a": "saw",
+        "wrong": [
+          "have seen",
+          "seen",
+          "see"
+        ],
+        "why": "Der Satz erzählt weiter, was am Samstag geschah. Dann steht der Simple Past: see, saw."
+      },
+      {
+        "q": "Satz 5, Verb: take",
+        "kind": "gap",
+        "s": "Afterwards we ___ the Tube to a restaurant.",
+        "a": "took",
+        "wrong": [
+          "have taken",
+          "taken",
+          "take"
+        ],
+        "why": "Afterwards erzählt weiter, was damals geschah. Dann steht der Simple Past: take, took."
+      },
+      {
+        "q": "Satz 6, Verb: eat",
+        "kind": "gap",
+        "s": "I have never ___ fish and chips before, but now I love them.",
+        "a": "eaten",
+        "wrong": [
+          "ate",
+          "eat",
+          "eating"
+        ],
+        "why": "never und before gehören zum Present Perfect. Nach have steht die 3. Form: eaten."
+      },
+      {
+        "q": "Satz 7, Verb: reserve",
+        "kind": "gap",
+        "s": "My aunt has just ___ a table for tomorrow.",
+        "a": "reserved",
+        "wrong": [
+          "reserve",
+          "reserving",
+          "reserves"
+        ],
+        "why": "just gehört zum Present Perfect. Nach has steht die 3. Form, hier mit -ed: reserved."
+      },
+      {
+        "q": "Satz 8, Verb: rain",
+        "kind": "gap",
+        "s": "Yesterday it ___ all day, so we stayed inside.",
+        "a": "rained",
+        "wrong": [
+          "has rained",
+          "rain",
+          "raining"
+        ],
+        "why": "yesterday ist eine feste Zeit. Dann steht der Simple Past: rained."
+      },
+      {
+        "q": "Satz 9, Verb: finish (verneint)",
+        "kind": "gap",
+        "s": "I ___ my postcards yet.",
+        "a": "haven't finished",
+        "wrong": [
+          "didn't finished",
+          "hasn't finished",
+          "haven't finish"
+        ],
+        "why": "yet verlangt das Present Perfect: have not plus die 3. Form.",
+        "accept": [
+          "have not finished"
+        ]
+      },
+      {
+        "q": "Satz 10, Verb: go",
+        "kind": "gap",
+        "s": "Last night we ___ to the cinema.",
+        "a": "went",
+        "wrong": [
+          "have gone",
+          "gone",
+          "go"
+        ],
+        "why": "Last night ist eine feste Zeit. Dann steht der Simple Past: go, went."
+      },
+      {
+        "q": "Satz 11, Verb: write",
+        "kind": "gap",
+        "s": "I have already ___ three postcards to my friends.",
+        "a": "written",
+        "wrong": [
+          "wrote",
+          "write",
+          "writing"
+        ],
+        "why": "already gehört zum Present Perfect. Nach have steht die 3. Form: write, wrote, written."
+      },
+      {
+        "q": "Satz 12, Verb: genießen",
+        "kind": "gap",
+        "s": "Did you ___ your trip to Wales last year?",
+        "a": "enjoy",
+        "wrong": [
+          "enjoyed",
+          "enjoying",
+          "enjoys"
+        ],
+        "why": "Nach did steht die Grundform. last year ist eine feste Zeit, deshalb Simple Past mit did."
+      }
+    ],
+    "mail-aufbau": [
+      {
+        "q": "In welcher Reihenfolge schreibst du die Teile einer E-Mail?",
+        "a": "Betreff, Anrede, Einleitung, Hauptteil, Schluss, Gruß",
+        "wrong": [
+          "Gruß, Anrede, Hauptteil, Betreff, Schluss",
+          "Hauptteil, Einleitung, Betreff, Gruß, Anrede",
+          "Anrede, Gruß, Betreff, Schluss, Einleitung"
+        ],
+        "why": "Du beginnst oben mit dem Betreff und der Anrede, dann folgen Einleitung, Hauptteil und Schluss, am Ende der Gruß mit deinem Namen."
+      },
+      {
+        "q": "Was schreibst du in die Betreffzeile (Subject)?",
+        "a": "Einen kurzen Titel zum Thema, zum Beispiel „My weekend in London“",
+        "wrong": [
+          "Den ganzen Text der E-Mail",
+          "Deine Adresse und dein Geburtsdatum",
+          "Nichts, die Zeile bleibt leer"
+        ],
+        "why": "Der Betreff fasst das Thema in wenigen Wörtern zusammen. So weiß die Empfängerin gleich, worum es geht."
+      },
+      {
+        "q": "Welche Anrede passt zu einer E-Mail an eine Freundin?",
+        "a": "Hi Sophie,",
+        "wrong": [
+          "Sophie Hi,",
+          "To Sophie:",
+          "Hi. Sophie."
+        ],
+        "why": "Eine freundliche Anrede besteht aus Hi, dem Namen und einem Komma."
+      },
+      {
+        "q": "Welcher Satz ist eine gute Einleitung?",
+        "a": "Thanks for your email! It was great to hear from you.",
+        "wrong": [
+          "Best wishes, Anna",
+          "The London Eye is a big wheel.",
+          "Write back soon!"
+        ],
+        "why": "Die Einleitung bedankt sich oder nennt den Grund der E-Mail. Informationen gehören in den Hauptteil."
+      },
+      {
+        "q": "Welcher Satz gehört in den Schluss?",
+        "a": "Write back soon and tell me about your holiday!",
+        "wrong": [
+          "Hi Sophie,",
+          "Subject: My weekend in London",
+          "Last Saturday I visited Tower Bridge."
+        ],
+        "why": "Im Schluss bittest du um eine Antwort oder stellst eine Frage. Die anderen Sätze gehören an den Anfang oder in den Hauptteil."
+      },
+      {
+        "q": "Womit beendest du eine E-Mail an eine Freundin?",
+        "a": "Best wishes, und dein Name",
+        "wrong": [
+          "Hi Sophie, und dein Name",
+          "Subject: und dein Name",
+          "Thanks for your email! und dein Name"
+        ],
+        "why": "Ein freundlicher Gruß wie Best wishes, oder Yours, steht vor deinem Namen."
+      },
+      {
+        "q": "Wie lang soll deine E-Mail in der Arbeit sein?",
+        "a": "Etwa 120 Wörter",
+        "wrong": [
+          "Etwa 20 Wörter",
+          "Etwa 500 Wörter",
+          "Zwei Sätze"
+        ],
+        "why": "Auf deinem Zettel steht 120 Wörter. Mit Einleitung, Hauptteil und Schluss erreichst du das gut."
+      },
+      {
+        "q": "Wie viele Attraktionen in London nennst du mindestens?",
+        "a": "Mindestens drei",
+        "wrong": [
+          "Genau eine",
+          "Mindestens zehn",
+          "Keine, nur Restaurants"
+        ],
+        "why": "Auf deinem Zettel stehen drei Punkte für die Attraktionen. Du solltest also mindestens drei nennen."
+      },
+      {
+        "q": "Du erzählst von einem Ausflug am letzten Samstag. Welcher Satz ist richtig?",
+        "a": "Last Saturday I visited Tower Bridge.",
+        "wrong": [
+          "Last Saturday I have visited Tower Bridge.",
+          "Last Saturday I visit Tower Bridge.",
+          "Last Saturday I am visiting Tower Bridge."
+        ],
+        "why": "Last Saturday ist eine feste Zeit. Dann steht der Simple Past."
+      },
+      {
+        "q": "Du sagst, dass du schon einmal oben auf einem Turm warst, ohne Zeitpunkt. Welcher Satz ist richtig?",
+        "a": "I have been up the Shard.",
+        "wrong": [
+          "I was up the Shard yesterday.",
+          "I have go up the Shard.",
+          "I am been up the Shard."
+        ],
+        "why": "Ohne Zeitpunkt, aber mit Bezug zu heute, steht das Present Perfect: have been."
+      },
+      {
+        "q": "Du hast deine E-Mail fertig geschrieben. Was machst du zuletzt?",
+        "a": "Ich lese sie noch einmal und suche Fehler.",
+        "wrong": [
+          "Ich schicke sie sofort ab.",
+          "Ich lösche den Gruß.",
+          "Ich schreibe sie auf Deutsch neu."
+        ],
+        "why": "Gute E-Mails sind freundlich, klar und kurz, und du prüfst sie auf Fehler: Zeitformen, Rechtschreibung und alle Teile."
+      },
+      {
+        "q": "Welche Zeitform nimmst du für „Ich habe die Dinosaurier gesehen, als wir letzte Woche dort waren“?",
+        "a": "Simple Past: I saw the dinosaurs last week.",
+        "wrong": [
+          "Present Perfect: I have seen the dinosaurs last week.",
+          "Present: I see the dinosaurs last week.",
+          "Future: I will see the dinosaurs last week."
+        ],
+        "why": "Mit last week steht eine feste Zeit im Satz. Dafür brauchst du den Simple Past."
+      }
+    ],
+    "mail-london": [
+      {
+        "q": "Which attraction is a huge wheel next to the River Thames?",
+        "a": "the London Eye",
+        "wrong": [
+          "Tower Bridge",
+          "the British Museum",
+          "Buckingham Palace"
+        ],
+        "why": "Das London Eye ist das große Riesenrad an der Themse."
+      },
+      {
+        "q": "Where can you see dinosaur bones in London?",
+        "a": "the Natural History Museum",
+        "wrong": [
+          "the London Eye",
+          "Tower Bridge",
+          "St Paul's Cathedral"
+        ],
+        "why": "Das Natural History Museum zeigt Dinosaurier. natural history heißt Naturkunde."
+      },
+      {
+        "q": "Which bridge has two big towers and can open for tall ships?",
+        "a": "Tower Bridge",
+        "wrong": [
+          "London Bridge",
+          "the Shard",
+          "the Tube"
+        ],
+        "why": "Tower Bridge hat zwei Türme in der Mitte und lässt sich für hohe Schiffe öffnen."
+      },
+      {
+        "q": "Where do British politicians work in a famous building next to the Thames?",
+        "a": "the Houses of Parliament",
+        "wrong": [
+          "Tate Modern",
+          "the British Museum",
+          "the London Eye"
+        ],
+        "why": "Die Houses of Parliament sind das Parlament. Dort arbeiten die Politikerinnen und Politiker."
+      },
+      {
+        "q": "Where does the royal family have its home in London?",
+        "a": "Buckingham Palace",
+        "wrong": [
+          "St Paul's Cathedral",
+          "the Shard",
+          "Tower Bridge"
+        ],
+        "why": "Buckingham Palace ist der Palast in London. palace heißt Palast."
+      },
+      {
+        "q": "Which huge museum in London is a famous attraction, and entry is free?",
+        "a": "the British Museum",
+        "wrong": [
+          "the Shard",
+          "the London Eye",
+          "Tower Bridge"
+        ],
+        "why": "Der Eintritt in die großen Museen ist in Großbritannien meistens frei. Das British Museum ist eine der bekanntesten Attraktionen."
+      },
+      {
+        "q": "Which very tall building gives you an amazing view of the skyline?",
+        "a": "the Shard",
+        "wrong": [
+          "the British Museum",
+          "Tate Modern",
+          "the Tube"
+        ],
+        "why": "Vom Shard aus siehst du die ganze Skyline von London."
+      },
+      {
+        "q": "What do people in London call the underground?",
+        "a": "the Tube",
+        "wrong": [
+          "the lift",
+          "the gallery",
+          "the timetable"
+        ],
+        "why": "Die U-Bahn in London heißt the Tube. Du fährst on the Tube."
+      },
+      {
+        "q": "Which cathedral in London has a big dome?",
+        "a": "St Paul's Cathedral",
+        "wrong": [
+          "the Shard",
+          "Tower Bridge",
+          "the London Eye"
+        ],
+        "why": "St Paul's Cathedral ist die berühmte Kathedrale mit der großen Kuppel."
+      },
+      {
+        "q": "Which attraction was a palace, a prison and even a zoo?",
+        "a": "the Tower of London",
+        "wrong": [
+          "Big Ben",
+          "the London Eye",
+          "the Natural History Museum"
+        ],
+        "why": "Der Tower of London war im Laufe seiner Geschichte Palast, Gefängnis und sogar Zoo. Dort wohnen auch die Raben."
+      },
+      {
+        "q": "Which attraction is a clock tower with a huge bell, and what is the bell called?",
+        "a": "Big Ben",
+        "wrong": [
+          "the Shard",
+          "Tower Bridge",
+          "the British Museum"
+        ],
+        "why": "Big Ben ist eigentlich der Name der großen Glocke. Der Turm heißt Elizabeth Tower, alle sagen aber Big Ben."
+      },
+      {
+        "q": "Where do the Beefeaters take care of the ravens?",
+        "a": "at the Tower of London",
+        "wrong": [
+          "at Big Ben",
+          "at the London Eye",
+          "at Tower Bridge"
+        ],
+        "why": "Die Beefeaters bewachen den Tower of London und kümmern sich um die Raben. raven heißt Rabe."
+      },
+      {
+        "q": "Which attraction is as slow as a tortoise, so you have lots of time to look at the sights?",
+        "a": "the London Eye",
+        "wrong": [
+          "the Tube",
+          "Big Ben",
+          "the Natural History Museum"
+        ],
+        "why": "Das London Eye dreht sich sehr langsam. Eine Fahrt dauert etwa eine halbe Stunde."
+      },
+      {
+        "q": "Why can you walk into the Natural History Museum without paying?",
+        "a": "Entry is free.",
+        "wrong": [
+          "Entry is only for children.",
+          "It is always closed.",
+          "It is only open at night."
+        ],
+        "why": "Der Eintritt ist frei. free heißt hier kostenlos, nicht frei im Sinn von unbesetzt."
+      },
+      {
+        "q": "Which sentence is a good sentence about the London Eye for your email?",
+        "a": "Last Saturday we went on the London Eye and had an amazing view of the city.",
+        "wrong": [
+          "Last Saturday we have been on the London Eye.",
+          "Last Saturday we go on the London Eye.",
+          "London Eye."
+        ],
+        "why": "Mit Last Saturday steht eine feste Zeit: Simple Past, go, went. Ein ganzer Satz mit Einzelheit bringt Punkte."
+      },
+      {
+        "q": "Which sentence about a visit is a good sentence for your email?",
+        "a": "Last Sunday we visited the Natural History Museum and saw a huge dinosaur.",
+        "wrong": [
+          "Last Sunday we have visited the Natural History Museum.",
+          "Last Sunday we visit the Natural History Museum.",
+          "Last Sunday we visiting the Natural History Museum."
+        ],
+        "why": "Mit Last Sunday steht eine feste Zeit. Dann braucht der Satz den Simple Past: visited, saw."
+      },
+      {
+        "q": "Which sentence about an experience is correct?",
+        "a": "I have never been up the Shard.",
+        "wrong": [
+          "I have never went up the Shard.",
+          "I has never been up the Shard.",
+          "I am never been up the Shard."
+        ],
+        "why": "Present Perfect: have plus die 3. Form. Die 3. Form von go ist gone, von be ist been. Zu I gehört have."
+      },
+      {
+        "q": "Which art gallery is in a former power station?",
+        "a": "Tate Modern",
+        "wrong": [
+          "the British Museum",
+          "the Natural History Museum",
+          "Buckingham Palace"
+        ],
+        "why": "Tate Modern ist die große Galerie für moderne Kunst in einem früheren Kraftwerk."
+      }
+    ]
+  }
+}

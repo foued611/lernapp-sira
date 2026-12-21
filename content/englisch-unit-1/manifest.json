@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "id": "englisch-unit-1",
+  "title": "Englisch-Arbeit Unit 1",
+  "greeting": "Hi",
+  "intro": "Diese Seiten bereiten dich auf den Vokabeltest und die Englischarbeit nach Unit 1 (This is London) von English G Access 3 vor: die Vokabeln von Seite 173 bis „during“ auf Seite 175, Lückentexte mit Simple Past und Present Perfect und das Schreiben einer E-Mail. Erst die Lektion, dann die Übung. Die Seiten bauen aufeinander auf.",
+  "bossTitle": "Final Check",
+  "catalog": {
+    "fach": "englisch",
+    "klassen": [
+      7
+    ],
+    "lehrwerk": "English G Access 3",
+    "subject": "Englisch",
+    "desc": "Vokabeln Unit 1 (S. 173 bis 175), Lückentexte mit Simple Past und Present Perfect und E-Mail-Training für die Englischarbeit.",
+    "order": 14
+  },
+  "groups": [
+    {
+      "id": "vokabeln-unit-1",
+      "title": "Vokabeln · Unit 1, S. 173 bis 175"
+    },
+    {
+      "id": "lueckentext",
+      "title": "Lückentext · Simple Past oder Present Perfect"
+    },
+    {
+      "id": "e-mail",
+      "title": "Writing · E-Mail"
+    }
+  ],
+  "units": [
+    {
+      "id": "vok-1",
+      "group": "vokabeln-unit-1",
+      "color": "#3DD6B0",
+      "ic": "v1",
+      "title": "Palast, Kathedrale, Aufzug",
+      "de": "Wörter von S. 173 oben · Unit 1",
+      "card": {
+        "name": "Britisches Englisch",
+        "fact": "Den Aufzug nennt man in Großbritannien lift, und ein Palast heißt palace."
+      }
+    },
+    {
+      "id": "vok-2",
+      "group": "vokabeln-unit-1",
+      "color": "#3DD6B0",
+      "ic": "v2",
+      "title": "Hinweise, Karneval, Skyline",
+      "de": "Wörter von S. 173 unten · Unit 1",
+      "card": {
+        "name": "Das richtige Wort",
+        "fact": "Mit by the way wechselst du locker das Thema."
+      }
+    },
+    {
+      "id": "vok-kompass",
+      "group": "vokabeln-unit-1",
+      "color": "#3DD6B0",
+      "ic": "vk",
+      "title": "Himmelsrichtungen",
+      "de": "Kompass von S. 173 · Unit 1",
+      "card": {
+        "name": "Zusammengesetzt",
+        "fact": "north-west heißt Nordwesten: erst Norden, dann Westen."
+      }
+    },
+    {
+      "id": "vok-3",
+      "group": "vokabeln-unit-1",
+      "color": "#3DD6B0",
+      "ic": "v3",
+      "title": "U-Bahn, Galerie, Smalltalk",
+      "de": "Wörter von S. 174 oben · Unit 1",
+      "card": {
+        "name": "In London unterwegs",
+        "fact": "In London fährst du on the Tube, im Deutschen in der U-Bahn."
+      }
+    },
+    {
+      "id": "vok-4",
+      "group": "vokabeln-unit-1",
+      "color": "#3DD6B0",
+      "ic": "v4",
+      "title": "Attraktion, Fakt, Schildkröte",
+      "de": "Wörter von S. 174, Part B · Unit 1",
+      "card": {
+        "name": "Zwei Bedeutungen",
+        "fact": "step heißt Stufe und Schritt."
+      }
+    },
+    {
+      "id": "vok-5",
+      "group": "vokabeln-unit-1",
+      "color": "#3DD6B0",
+      "ic": "v5",
+      "title": "Parlament, Weihnachten, während",
+      "de": "Wörter von S. 175 bis during · Unit 1",
+      "card": {
+        "name": "Während",
+        "fact": "Vor einem Nomen steht during, vor einem Nebensatz steht while."
+      }
+    },
+    {
+      "id": "luecke-1",
+      "group": "lueckentext",
+      "color": "#FF9F43",
+      "ic": "l1",
+      "title": "Lückensätze: Simple Past oder Present Perfect?",
+      "de": "Die Zeitangabe entscheidet · Unit 1",
+      "card": {
+        "name": "Foto mit Datum",
+        "fact": "Mit einer festen Zeit wie last summer steht der Simple Past, ohne feste Zeit das Present Perfect."
+      }
+    },
+    {
+      "id": "luecke-2",
+      "group": "lueckentext",
+      "color": "#FF9F43",
+      "ic": "l2",
+      "title": "Lückentext: eine E-Mail aus London",
+      "de": "Beide Zeiten in einem Text · Unit 1",
+      "card": {
+        "name": "Jeder Satz hat sein Signal",
+        "fact": "In einem Lückentext prüfst du für jeden Satz einzeln, ob eine feste Zeit dasteht."
+      },
+      "needs": [
+        "luecke-1"
+      ]
+    },
+    {
+      "id": "mail-aufbau",
+      "group": "e-mail",
+      "color": "#9B7BFF",
+      "ic": "m1",
+      "title": "E-Mail: Aufbau und Wendungen",
+      "de": "Betreff bis Gruß · Writing",
+      "card": {
+        "name": "Sandwich",
+        "fact": "Eine E-Mail hat Betreff, Anrede, Einleitung, Hauptteil, Schluss und Gruß."
+      }
+    },
+    {
+      "id": "mail-london",
+      "group": "e-mail",
+      "color": "#9B7BFF",
+      "ic": "m2",
+      "title": "E-Mail: Attraktionen in London",
+      "de": "Mindestens drei nennen · Writing",
+      "card": {
+        "name": "Drei Orte",
+        "fact": "In deiner E-Mail nennst du mindestens drei Attraktionen und schreibst zu jeder einen Satz."
+      },
+      "needs": [
+        "mail-aufbau"
+      ]
+    }
+  ],
+  "notes": {
+    "vok-1": [
+      [
+        "huge",
+        "riesig, sehr groß"
+      ],
+      [
+        "as soon as",
+        "sobald, sowie"
+      ],
+      [
+        "cathedral",
+        "Kathedrale, Dom"
+      ],
+      [
+        "palace",
+        "Palast, Schloss"
+      ],
+      [
+        "Welsh",
+        "Walisisch; walisisch"
+      ],
+      [
+        "(to) reply (to)",
+        "antworten (auf); erwidern, entgegnen"
+      ],
+      [
+        "Europe",
+        "Europa"
+      ],
+      [
+        "western",
+        "westlich, West-"
+      ],
+      [
+        "I see.",
+        "Aha! / Verstehe."
+      ],
+      [
+        "lift",
+        "Fahrstuhl, Aufzug"
+      ],
+      [
+        "amazing",
+        "erstaunlich, unglaublich"
+      ]
+    ],
+    "vok-2": [
+      [
+        "How do you know …?",
+        "Woher weißt/kennst du …?"
+      ],
+      [
+        "post",
+        "Posting (auf Blog), Blog-Eintrag"
+      ],
+      [
+        "carnival",
+        "Karneval, Fasching"
+      ],
+      [
+        "test",
+        "Test (Prüfung)"
+      ],
+      [
+        "(to) be into sth.",
+        "etwas mögen, auf etwas stehen"
+      ],
+      [
+        "(to) enjoy",
+        "genießen"
+      ],
+      [
+        "by the way",
+        "übrigens"
+      ],
+      [
+        "south",
+        "Süden; nach Süden; südlich"
+      ],
+      [
+        "darkness",
+        "Dunkelheit, Finsternis"
+      ],
+      [
+        "clue",
+        "(Lösungs-)Hinweis; Anhaltspunkt"
+      ],
+      [
+        "skyline",
+        "Skyline; Horizont"
+      ],
+      [
+        "false",
+        "falsch"
+      ]
+    ],
+    "vok-kompass": [
+      [
+        "north",
+        "Norden; nach Norden; nördlich"
+      ],
+      [
+        "south",
+        "Süden; nach Süden; südlich"
+      ],
+      [
+        "east",
+        "Osten; nach Osten; östlich"
+      ],
+      [
+        "west",
+        "Westen; nach Westen; westlich"
+      ],
+      [
+        "north-west",
+        "Nordwesten"
+      ],
+      [
+        "north-east",
+        "Nordosten"
+      ],
+      [
+        "south-west",
+        "Südwesten"
+      ],
+      [
+        "south-east",
+        "Südosten"
+      ]
+    ],
+    "vok-3": [
+      [
+        "(to) go together",
+        "zusammenpassen"
+      ],
+      [
+        "the Tube",
+        "die U-Bahn (in London)"
+      ],
+      [
+        "the underground",
+        "die U-Bahn"
+      ],
+      [
+        "(to) stay (at/with)",
+        "(vorübergehend) wohnen, übernachten (in/bei)"
+      ],
+      [
+        "timetable",
+        "1. Stundenplan; 2. Fahrplan"
+      ],
+      [
+        "gallery",
+        "Galerie"
+      ],
+      [
+        "restaurant",
+        "Restaurant (Gaststätte)"
+      ],
+      [
+        "stress",
+        "Betonung"
+      ],
+      [
+        "stress mark",
+        "Betonungszeichen"
+      ],
+      [
+        "small talk",
+        "Smalltalk; Gespräch in umgangssprachlichem Ton"
+      ],
+      [
+        "culture",
+        "Kultur"
+      ],
+      [
+        "(to) expect sth.",
+        "etwas erwarten"
+      ]
+    ],
+    "vok-4": [
+      [
+        "attraction",
+        "Attraktion; Anziehungspunkt"
+      ],
+      [
+        "natural history",
+        "Naturkunde"
+      ],
+      [
+        "entry",
+        "Eintritt, Zutritt"
+      ],
+      [
+        "in fact",
+        "eigentlich, in Wirklichkeit"
+      ],
+      [
+        "fact",
+        "Tatsache, Fakt"
+      ],
+      [
+        "the UK (the United Kingdom)",
+        "das Vereinigte Königreich (England, Schottland, Wales, Nordirland)"
+      ],
+      [
+        "step",
+        "1. Stufe; 2. Schritt"
+      ],
+      [
+        "chance",
+        "Gelegenheit, Möglichkeit, Chance"
+      ],
+      [
+        "(to) reserve",
+        "reservieren, buchen"
+      ],
+      [
+        "figure",
+        "Zahl, Ziffer"
+      ],
+      [
+        "less (than)",
+        "weniger (als)"
+      ],
+      [
+        "tortoise",
+        "(Land-)Schildkröte"
+      ]
+    ],
+    "vok-5": [
+      [
+        "on top of each other",
+        "übereinander; aufeinander"
+      ],
+      [
+        "parliament",
+        "Parlament"
+      ],
+      [
+        "at one time",
+        "zur selben Zeit, gleichzeitig"
+      ],
+      [
+        "Christmas",
+        "Weihnachten"
+      ],
+      [
+        "ticket office",
+        "Fahrkartenschalter; Kasse (für den Verkauf von Eintrittskarten)"
+      ],
+      [
+        "detail",
+        "Detail, Einzelheit"
+      ],
+      [
+        "adult",
+        "Erwachsene(r)"
+      ],
+      [
+        "a family of four",
+        "eine vierköpfige Familie"
+      ],
+      [
+        "during",
+        "während (vor einem Nomen)"
+      ],
+      [
+        "while",
+        "während (vor einem Nebensatz)"
+      ]
+    ],
+    "luecke-1": [
+      [
+        "Simple Past",
+        "Feste Zeit: yesterday, last summer, ago, in 2019. Frage nach dem Zeitpunkt: When did you …?"
+      ],
+      [
+        "Present Perfect",
+        "Ohne Zeitpunkt oder mit ever, never, just, already, yet: have oder has plus 3. Form."
+      ],
+      [
+        "Unregelmäßig",
+        "go, went, gone · see, saw, seen · take, took, taken · eat, ate, eaten · write, wrote, written"
+      ]
+    ],
+    "luecke-2": [
+      [
+        "Jeder Satz einzeln",
+        "Suche in jedem Satz das Signal und entscheide neu."
+      ],
+      [
+        "Nach did",
+        "Nach did und didn't steht die Grundform: Did you enjoy …?"
+      ]
+    ],
+    "mail-aufbau": [
+      [
+        "Teile",
+        "Betreff, Anrede, Einleitung, Hauptteil, Schluss, Gruß, Name."
+      ],
+      [
+        "Umfang",
+        "Etwa 120 Wörter, mindestens drei Attraktionen."
+      ],
+      [
+        "Wendungen",
+        "Hi …, Thanks for your email! · Best wishes, · Write back soon!"
+      ]
+    ],
+    "mail-london": [
+      [
+        "Part B",
+        "Natural History Museum, Big Ben, London Eye, Tower of London. Zu jeder: ein ganzer Satz mit Einzelheit."
+      ],
+      [
+        "Weitere",
+        "Tower Bridge, British Museum, the Shard, Houses of Parliament."
+      ],
+      [
+        "Zeitformen",
+        "Last Sunday we visited …. I have never been up …"
+      ]
+    ]
+  }
+}

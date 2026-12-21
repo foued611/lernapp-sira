@@ -54,3 +54,25 @@ Der Vorschlag zur Bewertung steht auf dem Test: gelernt ab 207 von 229 Wörtern 
 - Farbcodierung im Wörterverzeichnis: Das Buch unterscheidet Wörter, die aus dem Schülerbuch zu lernen sind, von Wörtern, die nur in der Lektüre vorkommen. Auf den Fotos war das nicht sicher lesbar. Die App behandelt alle Wörter gleich. Wenn die Lehrkraft nur einen Teil prüft, muss der Test angepasst werden.
 - Die Merkgeschichten sind in einfachem Englisch und enthalten nicht jedes Wort.
 - Alle Inhalte sollte eine Lehrkraft gegenlesen, besonders die Beispielsätze und die deutschen Bedeutungen, die nur in Kurzform übernommen sind.
+
+## English G Access 3, Unit 1 „This is London“ (App englisch-unit-1)
+
+Quelle: Fotos und Scans von Foued: Grammar File 1.1 bis 1.5 (S. 155 bis 157), Vokabeln S. 173 bis 175 bis „during“, Part A Practice, Part B (Texte A bis D), Text „The Notting Hill Carnival Parade“ und der handschriftliche Zettel „Themen Klassenarbeit Englisch“. Der Bildungsplan wurde für diese App nicht neu geprüft.
+
+Themen laut Zettel: Listening, Vocabulary (Small Talk und City Holidays), Grammar (Present Perfect und Simple Past), Writing (E-Mail, etwa 120 Wörter, drei Punkte zu Attraktionen in London).
+
+| Seite in der App | Zettel-Thema | Buchbezug |
+|---|---|---|
+| vok-1 bis vok-5, vok-kompass | Vocabulary | S. 173 bis 175 bis „during“ (65 Einträge, dazu „while“ aus dem Kasten) |
+| luecke-1 | Grammar | Grammar File 1.4, Simple Past oder Present Perfect |
+| luecke-2 | Grammar | Aufbau wie Part A Practice 4 (Nachricht aus London), eigener Text |
+| mail-aufbau | Writing | Infoseite „An Email – Key Features“ |
+| mail-london | Writing | Part B, Texte A bis D (vier Attraktionen), nur Sachinhalte, eigene Sätze |
+
+Nicht übernommen oder nicht abgedeckt:
+
+- Listening: In der App gibt es keinen Ton. Das muss mit dem Buch und den Hörtexten geübt werden.
+- Buchtexte und Übungen sind nicht kopiert. Wörter und Bedeutungen sind übernommen, Beispielsätze, Merkhilfen und Lückentexte sind eigen.
+- Progressive-Zeiten (Grammar File 1.2 und 1.5) stehen nicht auf dem Zettel und sind nicht in dieser App.
+- Das Schreiben der E-Mail lässt sich nicht automatisch bewerten. Der Ferienplan gibt eine Checkliste und einen Eltern-Blick vor.
+- Eine Lehrkraft sollte die Inhalte gegenlesen.
