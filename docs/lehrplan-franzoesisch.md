@@ -89,7 +89,7 @@ Découvertes 1 gehört zu Klasse 6. Die App ist deshalb mit `klassen: [6]` einge
 
 ## Französisch-Berichtigung (App `franzoesisch-arbeit`)
 
-Quelle: vier Fotos der Arbeit „Interrogation écrite no. 1 (NT)“ vom 20.11.2026 (Klasse 7, 2. Lernjahr, Découvertes 2). Ergebnis 7 von 48 Punkten. Die Berichtigung dient dazu, dass Sira nach den Ferien die falsch gemachten Aufgaben beherrscht.
+Quelle: vier Fotos der Arbeit „Interrogation écrite no. 1 (NT)“ vom 20.11.2026 (Klasse 7, 2. Lernjahr, Découvertes 2). Ergebnis 7 von 48 Punkten. Die Berichtigung dient dazu, dass die Lernende nach den Ferien die falsch gemachten Aufgaben beherrscht.
 
 | Aufgabe der Arbeit | Seite in der App | Inhalt |
 |---|---|---|
@@ -102,6 +102,6 @@ Grundlage der Auswahl: Die Fehler, die auf den Fotos zu sehen sind (Zahlen 69, 9
 
 Nicht geprüft oder nicht erkennbar:
 - Die Lehrerpunkte bei Aufgabe 2 und 5 waren auf den Fotos nicht lesbar. Die Auswahl stützt sich auf die sichtbaren Fehler.
-- Siras genaue Antworten bei Aufgabe 3 und 5 waren nicht vollständig zu sehen. Die Seiten üben deshalb das ganze Muster, nicht nur den einzelnen Fehler.
+- Die genauen Antworten bei Aufgabe 3 und 5 waren nicht vollständig zu sehen. Die Seiten üben deshalb das ganze Muster, nicht nur den einzelnen Fehler.
 - Eine Lehrkraft sollte die Aufgaben gegenlesen. Die Berichtigung auf dem Originalblatt zeigt die Lehrkraft am besten selbst durch.
 - Hörverstehen und Aussprache lassen sich in der App nicht üben. Der Text „Mes activités“ wird nicht automatisch bewertet. Die Eltern-Karte am Ende des Plans führt durch die Durchsicht.

@@ -57,7 +57,7 @@ Der Vorschlag zur Bewertung steht auf dem Test: gelernt ab 207 von 229 Wörtern 
 
 ## English G Access 3, Unit 1 „This is London“ (App englisch-unit-1)
 
-Quelle: Fotos und Scans von Foued: Grammar File 1.1 bis 1.5 (S. 155 bis 157), Vokabeln S. 173 bis 175 bis „during“, Part A Practice, Part B (Texte A bis D), Text „The Notting Hill Carnival Parade“ und der handschriftliche Zettel „Themen Klassenarbeit Englisch“. Der Bildungsplan wurde für diese App nicht neu geprüft.
+Quelle: Fotos und Scans der Eltern: Grammar File 1.1 bis 1.5 (S. 155 bis 157), Vokabeln S. 173 bis 175 bis „during“, Part A Practice, Part B (Texte A bis D), Text „The Notting Hill Carnival Parade“ und der handschriftliche Zettel „Themen Klassenarbeit Englisch“. Der Bildungsplan wurde für diese App nicht neu geprüft.
 
 Themen laut Zettel: Listening, Vocabulary (Small Talk und City Holidays), Grammar (Present Perfect und Simple Past), Writing (E-Mail, etwa 120 Wörter, drei Punkte zu Attraktionen in London).
 
