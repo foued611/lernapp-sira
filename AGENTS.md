@@ -12,7 +12,7 @@ Anweisungen für Coding-Agenten und Mitwirkende. Lies diese Datei vor jeder Änd
 - Daten und Logik sind getrennt: Inhalte liegen als JSON in `content/<id>/`, Code in `modernized/modulare-reimagined/`. Siehe "Inhalte und Daten".
 - Läuft über GitHub Pages. Ein Push auf `main` veröffentlicht (`.github/workflows/pages.yml`).
 - ES-Module brauchen http(s). Lokal testen im Neubau mit `npm run dev`. Ein Doppelklick auf die HTML-Datei (file://) funktioniert nicht.
-- Node (Tests und Build): `npm install`, `npm test`, `npm run build`, alles im Neubau.
+- Node (Tests und Build): `npm ci`, `npm test`, `npm run build`, alles im Neubau. `package-lock.json` ist eingecheckt und legt die Versionen fest, auch in der CI. `npm install` nur, um Abhängigkeiten zu ändern, dann die Lockfile mit committen.
 - Alle Pfade im HTML und in Imports sind relativ, weil die Seite unter `/lernapp-sira/` liegt.
 - Schriften liegen selbst gehostet in `seiten/design/fonts/` (WOFF2, Lizenzen OFL daneben), es gibt keine Anfragen an Google. Neue externe Skripte oder Dienste nur nach Absprache (Datenschutz, DSGVO).
 

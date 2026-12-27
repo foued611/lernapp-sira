@@ -22,7 +22,7 @@ Der Neubau liegt in `modernized/modulare-reimagined/`. Dort sind alle fünf Live
 
 ```
 cd modernized/modulare-reimagined
-npm install
+npm ci
 npm run dev         # Entwicklungsserver
 npm test            # alle Tests, inkl. Smoke über alle Apps
 npm run build       # erzeugt dist/
