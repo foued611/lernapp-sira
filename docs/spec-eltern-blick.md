@@ -1,223 +1,188 @@
-# Spec: Eltern-Blick (Lernstand und Arbeitsweise der Lernenden)
+# Spec: Eltern-Blick (Lernstand und Arbeitsweise)
 
-Status: Phase 1 (Messpunkte) ist gebaut, Phase 2 bis 4 sind offen. Stand 02.01.2027, mit dem Code abgeglichen. Arbeitspakete: `docs/plan-eltern-blick.md`. Codepfade gelten ab `modernized/modulare-reimagined/`.
+Status: Phase 1 (Messpunkte) ist live, Phase 2 bis 4 sind nicht gebaut. Stand 02.01.2027, mit dem Code abgeglichen. Arbeitspakete: `docs/plan-eltern-blick.md`. Codepfade gelten ab `modernized/modulare-reimagined/`.
 
-## 1. Problem
+Was mit **(Frage n)** markiert ist, ist ein Vorschlag. Es gilt erst, wenn die Eltern die Frage in Abschnitt 9 beantwortet haben.
 
-Als Elternteil will ich wissen,
-1. wie der **Lernstand** ist (was sitzt, was nicht), und
-2. **wie** die Lernende die App nutzt: arbeitet sie gewissenhaft oder klickt sie nur durch?
+## 1. Worum es geht
 
-Die App zeigt der Lernenden Sterne und XP, eine Elternsicht gibt es nicht.
+Die Eltern wollen zwei Dinge wissen:
+1. Wie ist der **Lernstand**: Was sitzt, was nicht?
+2. Arbeitet das Kind **gewissenhaft** oder klickt es nur durch?
 
-## 2. Ist-Stand der Daten (im Code geprüft)
+**Von den Eltern entschieden**
+- Der Eltern-Bereich liegt auf dem Gerät des Kindes, geschützt mit einer PIN. Kein Server, keine Übertragung.
+- „Gewissenhaft“ heißt: (a) Zeit pro Aufgabe und (b) Fehler und Wiederholung.
 
-| Was | Wo | Reicht für |
-|---|---|---|
-| Je Seite: Sterne (`stars`), Genauigkeit der letzten Lektionsrunde (`acc`), letzter Übungstag (`last`), Stufe (`box`) | App-Stand, geschrieben in `regeln/src/round.js` | Lernstand, Fälligkeit |
-| Je Seite: **Themen**, die in der letzten Lektionsrunde im ersten Versuch falsch waren (`missed`) | App-Stand | „zuletzt schwer“ |
-| Ferienplan: Schritte und drei Ampeln je Tag (`plan`) | App-Stand von `ferien-2026` | Planerfüllung |
-| Eine Protokollzeile je beendeter Runde: Genauigkeit, Sterne, `gapDays`, `prevAcc` … | `settleRound` in `seiten/ablauf.js` | Behalten nach Pausen |
-| Zähler je Tag und offene Fehler (`eltern`) | App-Stand, `regeln/src/eltern.js` | Arbeitsweise (5.3, 5.4) |
+**Nicht-Ziele:** kein Konto, kein Tracking durch Dritte, kein „Fleißscore“ als einzelne Zahl, keine Rangliste, kein Sperren oder Bestrafen, keine Überwachung außerhalb der App. Der Bereich soll Gespräche anstoßen, nicht kontrollieren.
 
-`missed` enthält keine Fragetexte, sondern Themen: das Feld `skill` einer Frage, sonst ihr Etikett. Einige Pool-Apps setzen dort mangels `skill` das Wort oder den Satz der Aufgabe ein (`skillOf` in `runde/src/pool.js`).
+## 2. Welche Daten es gibt
 
-## 3. Entscheidungen (vom Elternteil getroffen)
-
-- **Datenweg:** Eltern-Bereich auf dem Gerät der Lernenden, geschützt mit PIN. Kein Server, keine Übertragung.
-- **„Gewissenhaft“ heißt:** (a) Zeit pro Aufgabe und (b) Fehler und Wiederholung.
-
-## 4. Ziele und Nicht-Ziele
-
-Ziele
-- Auf einen Blick: Was sitzt je Fach, wo hakt es?
-- Auf einen Blick: sorgfältig, gemischt oder durchgeklickt, mit sichtbarer Regel dahinter.
-- Gesprächsanlass statt Kontrolle: Der Bereich nennt konkrete Themen.
-
-Nicht-Ziele
-- Kein Server, kein Konto, kein Tracking durch Dritte.
-- Kein „Fleißscore“ als einzelne Zahl, keine Rangliste.
-- Kein Sperren oder Bestrafen durch die App.
-- Keine Überwachung außerhalb der App.
-
-## 5. Metriken
-
-Alle Formeln sind deterministisch und stehen als reine Funktionen in `regeln/`. `heute` ist der Tag aus `boot.state.day`. Ein Zeitraum von D Tagen umfasst heute und die D − 1 Tage davor. Werte werden über alle Apps summiert. Tage nach `heute` (verstellte Uhr) zählen nicht.
-
-**Was zählt als Antwort?** Jede abgeschlossene Frage in Lektion, 2-Minuten-Runde, Kapitel-Test und Endgegner, auch der zweite Versuch und auch in abgebrochenen Runden.
-
-- **Auffrischen ist erfasst.** Es ist im Code eine normale Lektionsrunde auf einer fälligen Seite.
-- **Blitz bleibt draußen.** Dort läuft eine Uhr (45 s). Schnelles Raten gehört zum Spiel und würde die Durchklick-Quote verfälschen. Die Zahl der Blitz-Runden steht im Protokoll.
-- **Mini-Check und Theorie-Spielzeuge bleiben draußen.** Sie sind bewusst ohne Druck und ohne Wertung.
-
-### 5.1 Lernstand
-- **Geübt:** Seiten mit mindestens 1 Stern / alle Seiten. **Sitzt:** Seiten mit mindestens 2 Sternen / alle Seiten (`doneUnits`, dieselbe Grenze wie auf der Startseite).
-- **Fällig:** `isRefreshDue(app, seite, heute)`. Nutzt `last`, `box`, `acc` und `stars`.
-- **Wackelt:** Maßgeblich ist die letzte Protokollzeile der Seite mit `type: 'round'` und `mode: 'lesson'`. Die Seite wackelt, wenn `gapDays ≥ 3` und `round(100·prevAcc) − round(100·accuracy) > RETENTION_DROP`. Gerechnet wird in ganzen Prozentpunkten, sonst kippt die Grenze durch Rundungsfehler. Fehlt `gapDays` oder `prevAcc` (erste Runde), gibt es kein Urteil. Die nächste Runde auf der Seite ersetzt das Urteil.
-
-### 5.2 Fehler und Wiederholung (Wahl b)
-
-**Befund:** Die Phase-1-Daten tragen diese Metrik nicht. Die Zahlen stammen aus einer einmaligen Simulation mit den echten Aufgaben (37 bis 296 Fehler je App), nicht aus echter Nutzung.
-1. *Der zweite Versuch zählt als Abbau.* Eine falsche Frage kommt am Rundenende noch einmal, kurz nachdem die Lösung zu sehen war. In einer Simulation, in der jeder zweite Versuch gelingt, galten je App 72 bis 100 % der Fehler noch in derselben Runde als abgebaut. Die Quote wäre fast immer hoch und sagt nichts.
-2. *Dieselbe Frage kommt oft nicht wieder.* `mathe` und `info-zahlen` würfeln die Zahlen neu. In der Simulation (3 Folgerunden auf derselben Seite) kehrte dort dieselbe Frage in 0 bis 2 % der Fälle zurück, dasselbe **Thema** je App in 92 bis 100 %.
-3. *Der offene Fehler kennt weder Seite noch Thema.* Er lässt sich nicht anzeigen.
-
-**Regel (Phase 2):** Gezählt wird je **Thema** einer Seite, und Abbau gibt es erst **ab dem Folgetag**. Erfasst werden Lektion und Kapitel-Test, weil nur dort die Seite bekannt ist. Je Thema steht gespeichert: `d` letzter Fehlertag, `n` Zahl der Tage mit Fehler, `ok` erster späterer Tag mit richtiger Antwort.
-
-| Antwort | Wirkung |
+| Was | Feld im App-Stand |
 |---|---|
-| falsch, Thema neu | `d = heute`, `n = 1` |
-| falsch, `d < heute` | `n + 1`, `d = heute`, `ok` entfällt |
-| falsch, `d = heute` | nur `ok` entfällt |
-| richtig, `d < heute`, `ok` fehlt | `ok = heute` |
-| sonst | keine Änderung |
+| Je Seite: Sterne, Genauigkeit der letzten Lektionsrunde, letzter Übungstag, Auffrisch-Stufe | `stars`, `acc`, `last`, `box` |
+| Je Seite: Themen, die in der letzten Lektionsrunde im ersten Versuch falsch waren | `missed` |
+| Zähler je Tag und offene Fehler je Frage (Phase 1) | `eltern` |
 
-Knapp richtig gilt als richtig, wie in der Runde.
+**Thema** ist das Feld `skill` einer Frage, sonst ihr Etikett (`label`). Wie fein das ist, hängt von der App ab: `mathe`, `geometrie` und `info-zahlen` haben kein `skill`, dort teilen sich die Aufgaben einer Seite nur wenige Etiketten. Viele andere Apps nehmen mangels `skill` das Wort oder den ganzen Satz der Aufgabe (`skillOf` in `runde/src/pool.js`).
 
-- **Abgebaut (A):** Themen mit `ok` im Zeitraum und `dayDiff(d, ok) ≤ REPEAT_WINDOW_DAYS`.
-- **Nicht rechtzeitig (V):** Themen, die nicht innerhalb der Frist ein `ok` bekamen und deren Frist im Zeitraum ablief, also `REPEAT_WINDOW_DAYS + 1 ≤ dayDiff(d, heute) ≤ REPEAT_WINDOW_DAYS + D`.
-- **Fehlerabbau-Quote** = A / (A + V), D = 14. Unter `MIN_CASES` Fällen (A + V) erscheinen nur die Zahlen. Themen mit laufender Frist zählen nicht.
-- **Problemstelle:** Thema ohne `ok` mit `n ≥ 2`, also an mindestens zwei Tagen falsch. Je Seite höchstens 5, nach `n` und dann nach `d` absteigend.
+**Was als Antwort zählt:** jede abgeschlossene Frage in Lektion, Auffrischen, 2-Minuten-Runde, Kapitel-Test und Endgegner, auch der zweite Versuch und auch in abgebrochenen Runden. **Nicht erfasst** sind der Blitz (dort läuft eine Uhr, Raten gehört zum Spiel), der Mini-Check und die Spielzeuge in der Theorie.
 
-### 5.3 Zeit pro Aufgabe (Wahl a)
-`ms` läuft von „Frage erscheint“ bis „Antwort abgeschickt“.
-- **Zu schnell:** `ms < MIN_MS[Fragetyp]`. Genau auf der Schwelle ist nicht zu schnell.
-- **Durchklicken:** zu schnell **und** falsch. Schnell und richtig ist Können.
-- **Serie:** drei Durchklick-Antworten in Folge in einer Runde. Auch eine längere Folge zählt einmal.
-- **Durchklick-Quote** = Σ `bad` / Σ `n`.
+## 3. Metriken
 
-Grenze der Messung: Eine Zuordnung endet nur falsch, wenn dabei das letzte Herz verloren geht. Sonst zählt sie trotz Fehlgriffen als knapp richtig. Durchklicken ist dort praktisch nicht sichtbar.
+Alle Formeln sind reine Funktionen in `regeln/`. `heute` ist `boot.state.day`. „Die letzten D Tage“ sind heute und die D − 1 Tage davor. Spätere Tage (verstellte Uhr) zählen nicht. Tageszähler werden über alle Apps summiert.
 
-### 5.4 Sorgfalt-Status
+### 3.1 Lernstand
+- **Geübt:** Seiten mit mindestens 1 Stern.
+- **Sitzt:** Seiten mit mindestens 2 Sternen (`doneUnits`, wie auf der Startseite).
+- **Wackelt:** Seiten, die sitzen, deren letzte Genauigkeit `acc` aber unter 70 % liegt (`STAR_THRESHOLDS.two`). Genau 70 % wackelt nicht, ohne `acc` gibt es kein Urteil. Nötig, weil Sterne nie sinken.
+- **Fällig:** `isRefreshDue(app, seite, heute)`.
 
-Je Tag, mit N = Σ `n`, B = Σ `bad`, S = Σ `series`. Die erste zutreffende Zeile gilt:
+### 3.2 Zeit pro Aufgabe
+Die Zeit läuft von „Frage erscheint“ bis „Antwort abgeschickt“, bei Zuordnungen bis zum letzten Paar.
+- **Zu schnell:** unter der Mindestzeit des Fragetyps (`MIN_MS`). Genau auf der Schwelle ist nicht zu schnell.
+- **Durchgeklickt** ist eine Antwort nur, wenn sie zu schnell **und** falsch ist. Schnell und richtig ist Können.
+- **Serie:** drei solche Antworten in Folge in einer Runde. Eine längere Folge zählt einmal.
+
+Grenze: Zuordnungen enden nur dann als falsch, wenn dabei das letzte Herz verloren geht. Durchklicken ist dort kaum sichtbar.
+
+### 3.3 Status je Tag
+N = Antworten (`n`), B = zu schnell und falsch (`bad`), S = Serien (`series`). Die erste zutreffende Zeile gilt:
 
 | Status | Regel |
 |---|---|
-| **Keine Aufgaben erfasst** | N = 0 (auch an Tagen, an denen nur Blitz gespielt wurde) |
+| **Keine Aufgaben erfasst** | N = 0 |
 | **Zu wenig Daten** | N < 15 |
-| **Durchgeklickt** | 100·B > 25·N oder S ≥ 2 |
-| **Gemischt** | 100·B > 10·N oder S = 1 |
+| **Durchgeklickt** | 100·B > 25·N, oder S ≥ 2 und 100·B > 10·N |
+| **Gemischt** | 100·B > 10·N oder S ≥ 1 |
 | **Sorgfältig** | sonst |
 
-Für die Woche gibt es keine zweite Formel, sondern die Auszählung der letzten 7 Tage: „5 Tage geübt: 3 sorgfältig, 1 gemischt, 1 mit zu wenig Daten“. Je Fach erscheinen nur die Zahlen (B von N), weil ein Fach pro Tag selten 15 Antworten erreicht.
+Für die Woche werden die Tage ausgezählt, es gibt keine zweite Formel: „5 Tage geübt: 3 sorgfältig, 1 gemischt, 1 mit zu wenig Daten“. Je Fach stehen nur Zahlen, weil ein Fach am Tag selten 15 Antworten erreicht.
 
-**Anfangswerte, nicht belegt.** Sie werden in der Pilotwoche geprüft (Abschnitt 9): `MIN_MS` Auswahl 2 s, Eintippen 3 s, Zuordnung 4 s; `SERIES_LENGTH` 3; `REPEAT_WINDOW_DAYS` 7; `RETENTION_DROP` 20 Prozentpunkte; `MIN_CASES` 5; 10 %, 25 % und 15 Antworten. Die ersten drei stehen in `regeln/src/eltern.js`, die übrigen kommen mit Phase 2 dorthin. Bis zur Kalibrierung zeigt der Bereich nur Zahlen, keinen Status. Eine geänderte Mindestzeit gilt nur für neue Tage, alte Zähler lassen sich nicht umrechnen.
+**Alle Schwellen sind unbelegte Anfangswerte:** Mindestzeit 2 s (Auswahl), 3 s (Eintippen), 4 s (Zuordnung); Serie ab 3; 10 %, 25 % und 15 Antworten. Bis die Pilotwoche ausgewertet ist (Abschnitt 7), zeigt der Bereich nur Zahlen und **kein Status-Wort**.
 
-## 6. Datenmodell
+### 3.4 Fehler und Wiederholung
 
-Gespeichert wird im App-Stand unter `eltern` (Schema in `speicher/src/schema.js`). Es gibt keine Protokollzeile je Antwort: Das Protokoll hat keine Obergrenze und wird beim Lesen ganz geladen (`BACKLOG.md`, A-5). `DEFAULT_EVENT_LIMIT` (200) begrenzt nur das Lesen.
+Die Zähler aus Phase 1 (`open`, `fixed`) beantworten das nicht:
+- Der zweite Versuch am Rundenende zählt als Abbau, obwohl die Lösung kurz vorher zu sehen war.
+- Gezählt wird je Frage. In `mathe` und `info-zahlen` werden die Zahlen neu gewürfelt, dieselbe Frage kommt kaum wieder. In einer Simulation mit den echten Aufgaben (3 Folgerunden, 15 und 30 % Fehler) kehrte dort dieselbe Frage in 1 bis 8 % der Fälle zurück, das Thema in allen. Über alle Apps kam das Thema in 91 bis 100 % wieder.
+- Seite und Thema sind nicht gespeichert, der Fehler lässt sich also nicht benennen.
 
-**Phase 1, gebaut**
+**Vorschlag (Fragen 2 und 3):** Gezählt wird je **Thema einer Seite**, und abgebaut ist ein Fehler erst durch eine richtige Antwort **an einem späteren Tag**. Erfasst werden Lektion und Kapitel-Test, weil nur dort die Seite bekannt ist. Je Thema steht gespeichert: `d` letzter Fehlertag, `n` Fehlertage seit dem letzten Abbau, `ok` Tag des Abbaus.
+
+| Antwort | Wirkung (erste zutreffende Zeile) |
+|---|---|
+| falsch, Thema neu | `d = heute`, `n = 1` |
+| falsch, `d ≥ heute` | `d = heute`, `ok` entfällt, `n` bleibt |
+| falsch, `ok < heute` | neuer Fehler: `d = heute`, `n = 1`, `ok` entfällt |
+| falsch, sonst | `d = heute`, `n + 1`, `ok` entfällt |
+| richtig, `d < heute`, `ok` fehlt | `ok = heute` |
+| richtig, sonst | keine Änderung |
+
+Knapp richtig gilt als richtig, wie in der Runde. Daraus entstehen drei Zahlen, bewusst ohne Quote und ohne Frist: Die App selbst lässt zwischen zwei Übungen einer Seite bis zu 60 Tage Abstand (`REVIEW_STEPS`), eine feste Frist würde also auch ein Kind tadeln, das sich an den Plan hält.
+- **Abgebaut:** Themen mit `ok` in den letzten 14 Tagen.
+- **Offen:** Themen ohne `ok`. Dazu die Angabe, wie viele davon auf fälligen Seiten liegen.
+- **Problemstelle:** offenes Thema mit `n ≥ 2` (Anfangswert, nicht belegt). Je Seite höchstens 5, nach `n`, dann nach `d` absteigend.
+
+## 4. Datenmodell
+
+Alles liegt im App-Stand unter `eltern` (Schema: `speicher/src/schema.js`).
+
+**Phase 1, live**
 - `days[YYYY-MM-DD] = { n, fast, bad, series, wrong, fixed }`, höchstens 60 Tage.
-- `open[hash] = { d, n }`, höchstens 150 offene Fehler je Frage.
+- `open[hash] = { d, n }`, höchstens 150.
 
 **Phase 2, geplant**
-- `topics[hash] = { u, s, d, n, ok? }` ersetzt `open`: `u` Seite, `s` Thema (höchstens 80 Zeichen), Schlüssel `keyHash` aus beidem. Höchstens 150, die mit dem ältesten `d` fallen zuerst heraus. `open` und `fixed` werden nicht mehr geschrieben. Alte Werte fließen nicht ein, der Fehlerabbau beginnt mit diesem Paket neu.
-- `times[fragetyp] = [[n, falsch], …]` mit den Grenzen 1, 2, 3, 4 und 6 s (sechs Klassen). Ohne diese Verteilung ließen sich die Mindestzeiten nicht kalibrieren: Die Tageszähler kennen nur „unter der heutigen Schwelle“.
+- `topics[hash] = { u, s, d, n, ok? }` ersetzt `open`: `u` Seite, `s` Thema im Klartext, für die Anzeige auf 80 Zeichen gekürzt (Frage 3). Der Schlüssel ist `keyHash` aus Seite und **ungekürztem** Thema. Höchstens 150 je App: Beim Schreiben fallen zuerst Themen heraus, deren `ok` 14 Tage oder länger zurückliegt, dann die mit dem ältesten `d`.
+- `open` und `fixed` werden nicht mehr geschrieben. Alte Werte fließen nicht ein, ein Stand mit ihnen bleibt ladbar.
+- `times[fragetyp]`: sechs Paare `[Antworten, falsch]` mit den Grenzen 1, 2, 3, 4 und 6 s (ein Wert auf der Grenze gehört zur höheren Klasse). Nur damit lassen sich die Mindestzeiten prüfen. Nach der Kalibrierung entfällt das Feld.
+- Der Tag einer Antwort kommt aus dem Zeitpunkt der Antwort (`dayOf(now)`), nicht aus dem Laden der Seite. Sonst landen Antworten beim Vortag, wenn die App über Nacht offen bleibt.
 
-Das Thema im Klartext ist vertretbar: `missed` und `seen` enthalten im selben Dokument schon Thema und Fragetext.
+**PIN:** eigener Schlüssel in `localStorage`, wie das Farbschema, und damit nicht in der Sicherung. Gespeichert werden nur Salz und Hash.
 
-**Sicherung:** „Fortschritt sichern“ nimmt `eltern` schon heute mit, weil es ganze Dokumente exportiert. „Zurücksetzen“ einer App löscht auch ihr `eltern`.
+## 5. Oberfläche
 
-**PIN:** liegt wie das Farbschema in `localStorage` unter einem eigenen Schlüssel und ist damit nicht in der Sicherung. Gespeichert werden Salz und PBKDF2-Hash (`crypto.subtle`), nie die PIN.
+**Zugang (Frage 1):** Textlink „Für Eltern“ am Ende der Startseite, Adresse `?ansicht=eltern`. Ohne PIN wird zuerst eine vierstellige PIN festgelegt (zweimal eingeben). Der Bereich sperrt nach 5 Minuten ohne Eingabe und bei jedem Neuladen.
 
-## 7. Oberfläche
+**Eine Seite, drei Abschnitte:**
 
-**Zugang:** Textlink „Für Eltern“ am Ende der Startseite, Adresse `?ansicht=eltern`. Ohne PIN wird zuerst eine vierstellige PIN festgelegt (zweimal eingeben). Der Bereich sperrt nach 5 Minuten ohne Eingabe und bei jedem Neuladen. Einstellungen als eigene Seite gibt es in der App nicht.
+| Abschnitt | Inhalt |
+|---|---|
+| **Übersicht** | Letzte 7 Tage: Tage mit Antworten, Antworten, zu schnell und falsch; nach der Kalibrierung die Auszählung aus 3.3 |
+| | Themen: abgebaut (14 Tage), offen, davon auf fälligen Seiten |
+| | Je Fach: geübt, sitzt, wackelt, fällig, jeweils von allen Seiten; „3 von 64 Antworten zu schnell und falsch (7 Tage)“ |
+| | Bis zu 3 Gesprächsimpulse |
+| **Verlauf** | Tabelle, 14 Tage: Antworten, zu schnell und falsch, Serien, nach der Kalibrierung der Status |
+| **Problemstellen** | Je Seite: letzte Genauigkeit und Problemstellen mit „an n Tagen falsch, zuletzt am …“ |
+| | Darunter „zuletzt schwer“: Themen aus `missed`, die nicht schon darüber stehen |
 
-**Eine Seite, vier Abschnitte** (375 px zuerst, hell und dunkel):
+Je Fach zählen nur Apps, in denen es mindestens einen Stern oder eine erfasste Antwort gibt. Der Ferienplan zählt nicht mit. Neben jedem Status steht seine Regel in einem Satz. Ein Abschnitt ohne Daten sagt das in einem Satz. Ist der Speicher nicht nutzbar, erscheint die Meldung der App statt leerer Zahlen.
 
-| Abschnitt | Inhalt | Quelle |
-|---|---|---|
-| **Übersicht** | Auszählung der letzten 7 Tage (5.4), Fehlerabbau der letzten 14 Tage (5.2) | `eltern.days`, `eltern.topics` |
-| | Je Fach mit Übung (ohne Ferienplan): geübt, sitzt, fällig | `stars`, `last`, `box`, `acc`; Fach und Seiten aus dem Katalog |
-| | Je Fach: Zahl der Seiten, die wackeln | Protokoll (`listEvents`) |
-| | Je Fach: „3 von 64 Antworten zu schnell und falsch (7 Tage)“ | `eltern.days` |
-| | Bis zu 3 Gesprächsimpulse | siehe unten |
-| **Verlauf** | Tabelle, 14 Tage: Antworten, zu schnell und falsch, Serien, Status | `eltern.days` |
-| **Problemstellen** | Je Seite: letzte Genauigkeit, Problemstellen mit „an n Tagen falsch, zuletzt am …“ | `acc`, `eltern.topics` |
-| | Darunter „zuletzt schwer“: Themen der letzten Runde, die nicht schon darüber stehen | `missed` |
-| **Ferienplan** | Je Tag: geschafft oder offen, drei Ampeln als Wort, Link zum Tag. Dort steht bei Rot die Eltern-Karte. | `plan`; Titel aus dem Katalog |
+**Gesprächsimpulse** sind feste Sätze mit eingesetzten Zahlen, keine KI-Texte. In dieser Reihenfolge:
+1. Mindestens 3 Themen abgebaut: „In den letzten 14 Tagen sitzen 6 Themen, die vorher falsch waren. Das ist ein Lob wert.“
+2. Problemstelle mit dem höchsten `n`, bei Gleichstand die jüngste: „‚Ausklammern‘ (Seite …) war an 3 Tagen falsch. Lasst es euch erklären.“
+3. Nach der Kalibrierung, wenn der letzte Tag mit Antworten „Durchgeklickt“ ist: „Am 05.01. gab es viele schnelle Fehlversuche. War es zu schwer, zu viel oder langweilig?“
 
-Neben dem Status steht die Regel in einem Satz. Abschnitte ohne Daten sagen das in einem Satz, der Ferienplan entfällt ohne Daten ganz. Bei Speicherausfall erscheint die Meldung aus `storage.message` statt leerer Zahlen.
+## 6. Risiken
 
-**Gesprächsimpulse** sind feste Sätze mit eingesetzten Zahlen, keine KI-Texte. In dieser Reihenfolge, höchstens drei:
-1. A ≥ 3: „In den letzten 14 Tagen sitzen 6 Themen, die vorher falsch waren. Das ist ein Lob wert.“
-2. Jüngster Ferienplan-Tag mit roter Ampel: „Bei Tag 7 steht die Ampel für Englisch auf Rot. Schaut euch die Eltern-Karte an.“
-3. Problemstelle mit dem höchsten `n`: „Vorzeichen war an 3 Tagen falsch. Lasst euch einen Rechenweg erklären.“
-4. Letzter Tag mit Antworten ist „Durchgeklickt“ (erst nach der Kalibrierung): „Gestern gab es viele schnelle Fehlversuche. War es zu schwer, zu viel oder langweilig?“
+- **Das Kind weiß noch nichts davon.** Phase 1 misst seit der Veröffentlichung am 22.12.2026, und die App sagt es nicht. Der Hinweis ist deshalb das erste Paket. Text: „Die App zählt mit, wie schnell du antwortest und welche Themen noch schwer sind. Das bleibt auf diesem Gerät. Deine Eltern können es ansehen, damit sie dir helfen können.“ Ob die Messung bis dahin pausiert, ist Frage 6.
+- **Die PIN ist kein Sicherheitsmerkmal.** Der Browserspeicher ist mit Werkzeugen lesbar, vier Ziffern sind schnell durchprobiert. Die Oberfläche sagt das und rät von einer PIN ab, die auch anderswo gilt.
+- **Wer zuerst kommt, legt die PIN fest.** Die Eltern sollten sie gleich nach der Veröffentlichung setzen.
+- **Die Sicherungsdatei ist offen lesbar.** „Fortschritt sichern“ nimmt `eltern` mit, mit Phase 2 auch die Themen im Klartext. Die PIN schützt die Datei nicht.
+- **Daten können fehlen.** Der Bereich sieht nur diesen Browser. Das Zurücksetzen einer App löscht auch ihre `eltern`-Daten. Üben mehrere Kinder im selben Browser, vermischen sich die Zahlen.
+- **Fehlalarme.** Zeit ist ein Hinweis, kein Beweis. Auch Problemstellen entstehen durch Zufall: In der Simulation bekam ein Kind, das immer 85 % richtig hat, nach fünf Übungstagen etwa auf jeder zweiten bis fünften Seite eine. Deshalb stehen überall Zahlen und die Seite dabei.
+- **Abbau durch Glück.** Auch am Folgetag kann eine Auswahl geraten sein, und bei breiten Themen genügt eine leichte Aufgabe. Ein neuer Fehler öffnet das Thema wieder.
+- **Messung wird zum Spiel.** Langsamkeit bringt keinen Bonus, „zu schnell“ zählt nur zusammen mit falsch.
 
-## 8. Risiken und Gegenmaßnahmen
+## 7. Pilotwoche und Erfolg
 
-- **Transparenz gegenüber dem Kind.** Phase 1 misst seit dem 21.12.2026, **ohne dass die App es sagt**. Der Hinweis ist deshalb das erste Paket von Phase 2. Text: „Die App zählt mit, wie schnell du antwortest und welche Themen noch schwer sind. Das bleibt auf diesem Gerät. Deine Eltern können es ansehen, damit sie dir helfen können.“ Bis zum Klick auf „Verstanden“ wird nicht gemessen.
-- **Die PIN ist kein Sicherheitsmerkmal.** Der Browserspeicher ist mit Werkzeugen lesbar, und vier Ziffern sind schnell durchprobiert. Die Oberfläche sagt das und rät von einer PIN ab, die auch anderswo gilt.
-- **Ein Gerät.** Der Bereich sieht nur diesen Browser.
-- **Messung wird zum Spiel.** „Zu schnell“ zählt nur zusammen mit falsch. Für Langsamkeit gibt es keinen Bonus.
-- **Falsch-Positive.** Zeit ist ein Hinweis, kein Beweis. Neben jedem Status stehen die Zahlen.
-- **Zufallstreffer.** Auch am Folgetag kann eine Auswahl geraten sein. Ein neuer Fehler öffnet das Thema wieder.
-- **Breite Themen.** Ein Etikett kann mehrere Aufgabenarten umfassen. Die Anzeige nennt deshalb immer die Seite dazu.
+**Pilotwoche (Frage 4):** 7 Übungstage nach Phase 2. Die Eltern notieren an Tagen, an denen sie dabei sind, ob ernsthaft gearbeitet wurde. Es zählen Tage mit mindestens 15 Antworten. Der Status wird eingeschaltet, wenn alles zutrifft:
+- Mindestens 3 Tage sind notiert. Sonst läuft der Pilot weiter.
+- Kein als ernsthaft notierter Tag ergibt „Durchgeklickt“. Sonst Schwellen anpassen und erneut prüfen.
+- Je Fragetyp ist der Fehleranteil unter der Mindestzeit mindestens doppelt so hoch wie darüber, bei mindestens 20 Antworten auf jeder Seite (beides gesetzt, nicht belegt). Sonst eine andere Klassengrenze aus `times` wählen. Ein Fragetyp mit zu wenig Antworten behält den Anfangswert, und das steht im Ergebnis.
 
-## 9. Pilotwoche und Erfolg
+Eine geänderte Mindestzeit gilt nur für neue Tage, alte Zähler lassen sich nicht umrechnen.
 
-**Pilotwoche:** 7 Übungstage nach Phase 2. Die Eltern notieren an Tagen, an denen sie dabei sind, ob ernsthaft gearbeitet wurde. Danach:
-- Kein Tag, der als ernsthaft notiert ist, ergibt „Durchgeklickt“. Sonst Schwellen anpassen.
-- Mindestzeiten anhand von `times`: In den Klassen unter der Schwelle soll der Fehleranteil deutlich höher sein als darüber. Sonst trennt die Schwelle nichts.
-- Weniger als 3 notierte Tage: Pilot verlängern, kein Status.
+**Erfolg nach vier Wochen:** Die Eltern können beide Fragen aus Abschnitt 1 mit dem Bereich beantworten, Themen werden abgebaut, und der Anteil „zu schnell und falsch“ bleibt unter 10 % oder sinkt. Bei einem Kind ist das eine Beobachtung, kein Nachweis.
 
-**Erfolg nach vier Wochen:** Die Fehlerabbau-Quote steigt, die Durchklick-Quote bleibt unter 10 % oder sinkt. Mit einer Lernenden ist das eine Beobachtung, kein Nachweis.
+## 8. Geparkt
 
-## 10. Geparkt
+- **Ferienplan im Eltern-Bereich:** Der Plan endet am 09.01.2027, voraussichtlich bevor der Bereich fertig ist. Schritte, Ampeln und Eltern-Karten stehen schon im Ferienplan selbst.
+- **Ampel-Ehrlichkeit:** Passt die Ampel zur Genauigkeit des Tages?
+- **Verweildauer, Lektion gelesen:** braucht neue Messpunkte.
+- **Ansicht auf einem anderen Gerät, mehrere Geräte zusammenführen.**
 
-- **Ampel-Ehrlichkeit:** passt die Ampel zur Genauigkeit des Tages?
-- **Lektion gelesen, Verweildauer:** braucht neue Ereignisse.
-- **Ansicht auf einem anderen Gerät.** Das Einspielen der Sicherung brächte die Daten schon mit, ersetzt dort aber den vorhandenen Stand.
-- **Mehrere Geräte zusammenführen.**
+## 9. Offene Fragen an die Eltern
 
-## 11. Offene Fragen (bitte entscheiden)
+1. **Sieht das Kind den Eltern-Bereich?** Empfehlung: ja, als Textlink. Wer eine heimliche Messung entdeckt, verliert Vertrauen. Bei Nein entfällt nur der Link, der Hinweis an das Kind bleibt empfohlen.
+2. **Zählt der zweite Versuch derselben Runde als Fehlerabbau?** Heute zählt er. Empfehlung: nein, erst eine richtige Antwort an einem späteren Tag. Nur der Abstand zeigt, ob etwas hängen blieb.
+3. **Fehler je Thema statt je Frage zählen und das Thema im Klartext speichern?** Empfehlung: ja. Sonst bleiben Mathe und die Zahlen-App ohne Aussage, und der Bereich kann keine Stelle nennen. Das Thema kann ein Übungssatz aus der App sein, nie eine Antwort des Kindes. `missed` und `seen` enthalten solche Texte schon heute.
+4. **An welchen Tagen der Pilotwoche könnt ihr mitbeobachten?** Empfehlung: mindestens 3. Ohne Beobachtung bleibt der Status ausgeblendet.
+5. **Was passiert, wenn die PIN vergessen ist?** Empfehlung: Zurücksetzen ohne PIN löscht die PIN und alle `eltern`-Daten, der Lernstand bleibt. So kommt niemand über das Zurücksetzen an die Auswertung, und es fällt auf. Preis: Das Kind kann den Verlauf so auch löschen.
+6. **Pausiert die Messung, bis das Kind den Hinweis bestätigt hat?** Heute läuft sie. Empfehlung: ja, und die bis dahin gesammelten `eltern`-Daten werden bei der Bestätigung gelöscht, weil das Kind nichts davon wusste. Preis: Ohne Bestätigung gibt es keine Daten. Sagen könnt ihr es dem Kind schon jetzt.
 
-1. **Sieht die Lernende den Eltern-Bereich?** Empfehlung: ja, als Textlink mit Hinweis (Abschnitt 8). Wer eine heimliche Messung entdeckt, verliert Vertrauen, und die Daten werden unbrauchbar.
-2. **Zählt der zweite Versuch in derselben Runde als Fehlerabbau?** Heute zählt er. Empfehlung: nein, erst eine richtige Antwort ab dem Folgetag (5.2), auch bei Auswahlfragen. Nur der Abstand zeigt, ob etwas hängen blieb.
-3. **Thema statt Frage zählen und im Klartext speichern?** Empfehlung: ja. Sonst bleiben Mathe und die Zahlenwerkstatt ohne Aussage.
-4. **Pilotwoche: An welchen Tagen könnt ihr mitbeobachten?** Empfehlung: mindestens 3 Tage. Ohne Beobachtung bleiben die Schwellen Platzhalter und der Status ausgeblendet.
-5. **PIN vergessen?** Empfehlung: Zurücksetzen löscht PIN und alle `eltern`-Daten, der Lernstand bleibt. So kommt niemand über das Zurücksetzen an die Auswertung, und ein Zurücksetzen fällt auf. Preis: Der Verlauf ist weg.
+## 10. Phasen und Akzeptanzkriterien
 
-## 12. Phasen
+Kriterien mit einer Frage gelten in der empfohlenen Form und werden angepasst, falls die Antwort anders ausfällt.
 
-| Phase | Inhalt | Stand |
-|---|---|---|
-| 1 | Messpunkte je Antwort, Schema, Anbindung | gebaut, auf `main` |
-| 2 | Hinweis für die Lernende, Messpunkte je Thema, Auswertung | offen |
-| 3 | PIN, Zugang, Ansicht | offen |
-| 4 | Pilotwoche auswerten, Schwellen setzen, Status einschalten | offen |
-
-## 13. Akzeptanzkriterien
-
-**Phase 1 (erfüllt)**
+**Phase 1, Messpunkte je Antwort: live**
 - Jede erfasste Antwort zählt genau einmal in `eltern.days`. Ein Fehler beim Verbuchen stört die Runde nie.
-- Ein ungültiger Tag landet nie im Stand.
-- Ein alter Stand ohne `eltern` bleibt ladbar, die Sicherung nimmt das Feld an.
+- Ein Stand ohne `eltern` bleibt ladbar, die Sicherung nimmt das Feld an.
+- Ein ungültiger Tag landet nie im Stand (bisher nur auf dem Branch `eltern-blick-spec`).
 
-**Phase 2**
-- Vor „Verstanden“ ändert sich `eltern` nicht. Danach erscheint der Hinweis nicht wieder.
-- Falsch und im zweiten Versuch richtig ergibt keinen Abbau. Richtig an Tag 1 und Tag 7 nach dem Fehler ergibt Abbau, an Tag 8 nicht.
-- Jede Formel aus Abschnitt 5 hat Tests mit festen Zahlen: auf der Schwelle, knapp daneben, ohne Daten, zu wenig Daten.
-- Ohne zu schnelle falsche Antwort ist der Status nie „Durchgeklickt“.
-- Ein Stand aus Phase 1 (mit `open`) lädt ohne Verlust von Sternen und XP.
+**Phase 2, Hinweis, Themen, Auswertung: offen**
+- Der Hinweis erscheint bis „Verstanden“ und danach nicht wieder. Vorher ändert sich `eltern` nicht, mit der Bestätigung ist es leer (Frage 6).
+- Falsch und im zweiten Versuch richtig ergibt keinen Abbau, richtig am nächsten Tag schon (Frage 2).
+- Falsch an zwei Tagen ergibt eine Problemstelle. Falsch, an einem späteren Tag richtig, danach wieder falsch ergibt `n = 1` (Frage 3).
+- Jede Zeile der Tabellen in 3.3 und 3.4 hat Tests: auf der Schwelle, knapp daneben, ohne Daten.
+- Ein Stand aus Phase 1 (mit `open`) lädt mit unveränderten Sternen und XP.
 
-**Phase 3**
+**Phase 3, PIN, Zugang, Ansicht: offen**
 - Ohne richtige PIN steht kein Wert des Bereichs im HTML der Seite. Nach 5 Minuten ohne Eingabe und nach Neuladen ist er gesperrt.
 - Die Sicherungsdatei enthält weder PIN noch Hash.
-- Zurücksetzen löscht PIN und `eltern` in allen Apps, Sterne und XP bleiben.
+- Zurücksetzen löscht PIN und `eltern` in allen Apps, Sterne und XP bleiben (Frage 5).
 - Vor der Kalibrierung erscheint kein Status-Wort.
-- 375 px, hell und dunkel: kein horizontaler Überlauf, keine Konsolenfehler, Ziele mindestens 44 px, mit Tastatur bedienbar.
+- 375 px, hell und dunkel: kein horizontaler Überlauf, keine Konsolenfehler, Ziele mindestens 44 px, mit Tastatur bedienbar. Das wird von Hand geprüft, einen Browser-Testlauf hat das Projekt nicht.
 
-**Phase 4**
-- Das Ergebnis der Pilotwoche und die gewählten Schwellen stehen in 5.4, ohne Namen und ohne Rohdaten.
-
-## 14. Teststrategie
-
-- **Regeln** (`regeln/tests/`): reine Funktionen mit festen Tagen, ohne Uhr. Hier liegt der Schwerpunkt.
-- **Speicher** (`speicher/tests/`): Schema nimmt alte und neue Form an, PIN-Modul mit injiziertem Speicher.
-- **Seiten** (`seiten/tests/`, Präfix `SEITE-ELTERN`): Ansichtsmodelle als reine Funktionen und `renderToStaticMarkup`, wie bei den übrigen Seiten.
-- **Im Browser von Hand:** Sperre, Tastatur, 375 px, hell und dunkel. Einen Browser-Testlauf hat das Projekt nicht.
+**Phase 4, Kalibrierung: offen**
+- Die Bedingungen aus Abschnitt 7 sind erfüllt. Ergebnis und Schwellen stehen in 3.3, ohne Namen und ohne Rohdaten. `times` ist entfernt.

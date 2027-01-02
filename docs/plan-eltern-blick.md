@@ -6,7 +6,7 @@ Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare
 
 | Paket | Inhalt | Phase | Braucht | Umfang |
 |---|---|---|---|---|
-| P1 | Hinweis für die Lernende | 2 | – | klein |
+| P1 | Hinweis für das Kind | 2 | Frage 6 | klein |
 | P2 | Messpunkte je Thema und Zeitverteilung | 2 | P1, Fragen 2 und 3 | mittel |
 | P3 | Auswertung | 2 | P2 | mittel |
 | P4 | PIN | 3 | – | klein |
@@ -14,29 +14,31 @@ Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare
 | P6 | Ansicht | 3 | P3, P5 | groß |
 | P7 | Kalibrierung | 4 | P2, 7 Übungstage, Frage 4 | klein |
 
-Die Fragen stehen in Abschnitt 11 des Specs. P1 und P2 zuerst und zusammen veröffentlichen: Was bis dahin nicht gemessen wird, fehlt der Pilotwoche. Die Pilotwoche läuft, während P3 bis P6 entstehen.
+Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlene Antwort. Fällt sie anders aus, wird zuerst das Spec angepasst. P1 und P2 zuerst und zusammen veröffentlichen: Was bis dahin nicht gemessen wird, fehlt der Pilotwoche. Die Pilotwoche läuft, während P3 bis P6 entstehen.
 
-**Für jedes Paket gilt (Definition of Done):** `npm test` und `npm run build` sind grün, neue Logik hat Tests, `AGENTS.md` (Abschnitt Speicher) und die Phasentabelle im Spec stimmen wieder, keine Namen im Repo. Veröffentlicht wird nur nach Freigabe, denn ein Push auf `main` geht sofort live.
+**Für jedes Paket gilt (Definition of Done):** `npm test` und `npm run build` sind grün, neue Logik hat Tests, `AGENTS.md` (Abschnitt Speicher) und der Phasenstand im Spec (Abschnitt 10) stimmen wieder, keine Namen im Repo. Veröffentlicht wird nur nach Freigabe, denn ein Push auf `main` geht sofort live.
 
 **Testtitel:** in `seiten/tests/` immer `SEITE-ELTERN …` (steht schon in `PREFIXES` von `traceability.test.js`, die Kennung endet vor dem ersten Leerzeichen). In `regeln/tests/` wie bisher `ELTERN: …`, in `speicher/tests/` `SCHEMA: …` und `PIN: …`.
 
 ## Phase 2
 
-### P1 Hinweis für die Lernende
+### P1 Hinweis für das Kind
 - **Dateien:** `seiten/hinweis.js` (neu), `seiten/startseite.js`, `seiten/rahmen.js`, `speicher/src/schema.js`
-- **Funktionen:** Profilfeld `messHinweis` (Tag der Bestätigung, in `PROFILE_TYPES` mit `isOptionalDate`). `needsHint(profile)`, `confirmHint(profileStore, day)`, Komponente `MessHinweis` auf der Startseite und der App-Startseite. `answer()` in `rahmen.js` ruft `noteAnswer` nur nach Bestätigung auf.
-- **Tests:** `SEITE-ELTERN`: Hinweis erscheint ohne Feld und verschwindet danach; ohne Bestätigung bleibt `eltern` unverändert; ohne Speicher kein Fehler. `SCHEMA:` Feldtyp.
+- **Funktionen:** Profilfeld `messHinweis` (Tag der Bestätigung, in `PROFILE_TYPES` mit `isOptionalDate`). `needsHint(profile)`, `confirmHint(profileStore, appStores, day)`, Komponente `MessHinweis` auf der Startseite und der App-Startseite. `confirmHint` leert dabei `eltern` in allen App-Ständen (Frage 6). Auf der App-Startseite ist nur der eigene Stand geladen, deshalb bestätigt dort ein Link zur Startseite. `answer()` in `rahmen.js` ruft `noteAnswer` nur nach Bestätigung auf.
+- **Tests:** `SEITE-ELTERN`: Hinweis erscheint ohne Feld und verschwindet danach; ohne Bestätigung bleibt `eltern` unverändert; die Bestätigung leert `eltern` und lässt Sterne und XP stehen; ohne Speicher kein Fehler. `SCHEMA:` Feldtyp.
 - **Risiko:** Wer den Hinweis nicht bestätigt, liefert keine Daten. Gewollt, aber für die Pilotwoche ansprechen.
-- **Fertig, wenn** die Kriterien zum Hinweis in Abschnitt 13 erfüllt sind.
+- **Fertig, wenn** das Kriterium zum Hinweis in Abschnitt 10 erfüllt ist.
 
 ### P2 Messpunkte je Thema und Zeitverteilung
 - **Dateien:** `regeln/src/eltern.js`, `seiten/ablauf.js`, `seiten/rahmen.js`, `speicher/src/schema.js`
 - **Funktionen:**
-  - `recordAnswer` bekommt `unit` und `topic` statt `key` und pflegt `topics` nach der Tabelle in 5.2. Ohne `unit` (2-Minuten-Runde, Endgegner) bleibt `topics` unberührt. `open` und `fixed` entfallen beim Schreiben.
+  - `recordAnswer` bekommt `unit` und `topic` statt `key` und pflegt `topics` nach der Tabelle in 3.4. Der Schlüssel entsteht aus dem ungekürzten Thema. Ohne `unit` (2-Minuten-Runde, Endgegner) bleibt `topics` unberührt. `open` und `fixed` entfallen beim Schreiben.
   - `recordTime(times, { kind, ms, wrong })` für die sechs Zeitklassen.
   - `noteAnswer` bekommt `unitId`. `rahmen.js` übergibt `question.unitId ?? session.unit?.id ?? null` (Kapitel-Test, Lektion, sonst). Thema ist `question.skill ?? question.label`, wie in `runde/src/round.js`.
+  - `noteAnswer` nimmt als Tag `dayOf(now)` statt `day`. Die vorhandenen Tests in `gemerkt.test.js` übergeben `now` als kleine Zahl und müssen mit.
+  - Kommentare in `eltern.js` und `schema.js` sowie `AGENTS.md` sagen „kein Fragetext“. Das stimmt mit Themen im Klartext nicht mehr und wird angepasst.
   - Schema: `topics` und `times` prüfen, `open` und `fixed` weiter annehmen.
-- **Tests:** `ELTERN:` jede Zeile der Tabelle, Tag 1, 7 und 8, Obergrenze 150, Zeitklassen auf der Grenze. `SCHEMA:` alte und neue Form. `SEITE-ELTERN`: zweiter Versuch baut nichts ab; Lektion und Kapitel-Test liefern die Seite.
+- **Tests:** `ELTERN:` jede Zeile der Tabelle, verstellte Uhr, Obergrenze 150 mit Reihenfolge beim Entfernen, Zeitklassen auf der Grenze. `SCHEMA:` alte und neue Form. `SEITE-ELTERN`: zweiter Versuch baut nichts ab; Lektion und Kapitel-Test liefern die Seite; eine Antwort nach Mitternacht zählt zum neuen Tag.
 - **Risiko:** Ein zu strenges Schema verwirft beim Laden den **ganzen** App-Stand (Sterne, XP), er bleibt nur als Rohkopie erhalten. Deshalb ein Test, der geschriebene Stände aus `noteAnswer` wieder durch `firstBadField` schickt.
 - **Fertig, wenn** ein Phase-1-Stand lädt und nach einer Runde `topics` statt `open` enthält.
 
@@ -45,12 +47,13 @@ Die Fragen stehen in Abschnitt 11 des Specs. P1 und P2 zuerst und zusammen verö
 - **Funktionen**, alle rein. `apps` ist eine Liste von App-Ständen:
   - `dayCounts(apps, today, count)`: Summen je Tag, auch leere Tage
   - `careStatus({ n, bad, series })`: `none`, `few`, `clicked`, `mixed`, `careful`
-  - `repairRate(apps, today, count)`: `{ fixed, missed, rate }`, `rate` ist `null` unter `MIN_CASES`
+  - `topicCounts(app, today)`: `{ fixed, open, openDue }` (3.4)
   - `troubleSpots(app)`: Problemstellen je Seite
-  - `isShaky(rows, appId, unitId)`: 5.1 aus Protokollzeilen
-- **Tests:** `ELTERN:` je Funktion mit festen Zahlen. Auf der Schwelle: 10 von 100 ist sorgfältig, 11 gemischt, 25 gemischt, 26 durchgeklickt; 14 und 15 Antworten; 1 und 2 Serien; 90 % auf 70 % wackelt nicht, auf 69 % schon; Tage in der Zukunft.
+  - `isShaky(app, unitId)`: 3.1, aus `stars` und `acc`
+  - `REPEAT_WINDOW_DAYS` entfällt mit `fixed`.
+- **Tests:** `ELTERN:` je Funktion mit festen Zahlen. Auf der Schwelle: 10 von 100 ist sorgfältig, 11 gemischt, 25 gemischt, 26 durchgeklickt; 14 und 15 Antworten; 1 Serie bei 3 von 100 ist gemischt, 2 Serien bei 6 von 100 gemischt, bei 11 von 100 durchgeklickt; Genauigkeit 70 % wackelt nicht, 69 % schon; Abbau vor 13 und vor 14 Tagen; Tage in der Zukunft.
 - **Risiko:** gering, keine Oberfläche.
-- **Fertig, wenn** jede Formel aus Abschnitt 5 eine Funktion mit Grenzfall-Tests hat.
+- **Fertig, wenn** jede Formel aus Abschnitt 3 eine Funktion mit Grenzfall-Tests hat.
 
 ## Phase 3
 
@@ -66,21 +69,21 @@ Die Fragen stehen in Abschnitt 11 des Specs. P1 und P2 zuerst und zusammen verö
 - **Funktionen:** `Eltern({ state })` mit PIN festlegen, eingeben, entsperrt. Sperre nach `LOCK_MS` (5 Minuten) ohne Eingabe. `resetEltern(apps)` löscht `eltern` in jedem `appStore` und speichert, Ablauf zweistufig mit `resetStep`.
 - **Tests:** `SEITE-ELTERN`: Adresse führt zur PIN; gesperrt steht kein Wert im Markup; Zurücksetzen lässt Sterne und XP stehen; ohne Speicher steht die Meldung da.
 - **Risiko:** Ohne `?app=` lädt `boot.js` schon heute alle App-Stände. Das muss für die neue Adresse so bleiben.
-- **Fertig, wenn** die Kriterien zu PIN, Sperre und Zurücksetzen in Abschnitt 13 erfüllt sind.
+- **Fertig, wenn** die Kriterien zu PIN, Sperre und Zurücksetzen in Abschnitt 10 erfüllt sind.
 
 ### P6 Ansicht
 - **Dateien:** `seiten/elternmodell.js` (neu, ohne React), `seiten/eltern.js`, `seiten/design/styles/eltern.css` (neu, Import in `app.css`)
-- **Funktionen:** `elternModel({ apps, rows, day })` liefert die vier Abschnitte aus Abschnitt 7, `impulse(model)` höchstens drei Sätze. Die Zeilen kommen aus `storage.handle.listEvents({ limit: Infinity })`, weil der Standard nur 200 liest. Den Status schaltet die Konstante `CALIBRATED` in `regeln/src/eltern.js`, Startwert `false`.
-- **Wiederverwenden:** `doneUnits`, `isRefreshDue`, `isPlanDayDone`, `ampelOf`, `searchOf`. Fach, Titel und Seiten stehen in `app.entry`, Inhalte werden nicht geladen.
-- **Tests:** `SEITE-ELTERN`: Modell mit vollen, leeren und zu wenigen Daten; Reihenfolge und Obergrenze der Impulse; kein Status-Wort bei `CALIBRATED = false`; Ampel als Wort. Von Hand: 375 px, hell und dunkel, Tastatur.
-- **Risiko:** größtes Paket. Reihenfolge darin: Übersicht und Verlauf, dann Problemstellen, dann Ferienplan und Impulse. Jeder Schritt ist für sich nutzbar.
-- **Fertig, wenn** jede Zeile der Tabelle in Abschnitt 7 zu sehen ist und die Kriterien der Phase 3 erfüllt sind.
+- **Funktionen:** `elternModel({ apps, day })` liefert die drei Abschnitte aus Abschnitt 5 des Specs, `impulse(model)` höchstens drei Sätze. Der Ferienplan (`entry.fach === 'ferienplan'`) bleibt außen vor. Den Status schaltet die Konstante `CALIBRATED` in `regeln/src/eltern.js`, Startwert `false`.
+- **Wiederverwenden:** `doneUnits`, `isRefreshDue`. Fach, Titel und Seiten stehen in `app.entry`, Inhalte werden nicht geladen.
+- **Tests:** `SEITE-ELTERN`: Modell mit vollen, leeren und zu wenigen Daten; Reihenfolge und Obergrenze der Impulse; kein Status-Wort bei `CALIBRATED = false`. Von Hand: 375 px, hell und dunkel, Tastatur.
+- **Risiko:** größtes Paket. Reihenfolge darin: Übersicht und Verlauf, dann Problemstellen, dann Impulse. Jeder Schritt ist für sich nutzbar.
+- **Fertig, wenn** jede Zeile der Tabelle in Abschnitt 5 zu sehen ist und die Kriterien der Phase 3 erfüllt sind.
 
 ## Phase 4
 
 ### P7 Kalibrierung
-- **Dateien:** `regeln/src/eltern.js` (Schwellen, `CALIBRATED`), Spec 5.4
-- **Vorgehen:** Nach 7 Übungstagen eine Sicherung auswerten (`times`, `days`) und mit den Notizen der Eltern vergleichen (Spec, Abschnitt 9). Die Datei bleibt außerhalb des Repos.
+- **Dateien:** `regeln/src/eltern.js` (Schwellen, `CALIBRATED`, `times` entfernen), Spec 3.3
+- **Vorgehen:** Nach 7 Übungstagen eine Sicherung auswerten (`times`, `days`) und mit den Notizen der Eltern vergleichen (Spec, Abschnitt 7). Die Datei bleibt außerhalb des Repos.
 - **Tests:** Grenzfälle aus P3 an die neuen Werte anpassen.
 - **Risiko:** zu wenige beobachtete Tage. Dann bleibt `CALIBRATED = false`, und der Pilot läuft weiter.
 - **Fertig, wenn** das Kriterium der Phase 4 erfüllt ist und der Status erscheint.
