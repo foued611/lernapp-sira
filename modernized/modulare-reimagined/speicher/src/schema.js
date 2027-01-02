@@ -38,7 +38,8 @@ const PROFILE_TYPES = {
   lastApp: isShortText(40),
   day: (value) => isPlain(value) && Object.entries(value).every(([field, item]) => !DAY_TYPES[field] || DAY_TYPES[field](item)),
   goal: isInt,
-  week: isWeekBlock
+  week: isWeekBlock,
+  messHinweis: isOptionalDate
 };
 
 // Ein Tag des Tagesplans (regeln/src/plan.js): abgehakte Schritte und die gewählte Ampelfarbe. Die Namen stehen hier noch einmal,
@@ -48,13 +49,19 @@ const isAmpel = (value) => value === undefined || value === null || ['green', 'y
 const isPlanDay = (value) => isPlain(value) && Array.isArray(value.done) && value.done.every((step) => PLAN_STEPS.includes(step))
   && value.ampel !== undefined && isAmpel(value.ampel) && isAmpel(value.ampelEn) && isAmpel(value.ampelFr);
 
-// Messpunkte für den Eltern-Blick (regeln/src/eltern.js): Zähler je Tag und offene Fehler. Kein Fragetext, nur Kennungen.
+// Messpunkte für den Eltern-Blick (regeln/src/eltern.js): Zähler je Tag, Themen mit Fehlern, Zeitklassen je Fragetyp.
+// fixed und open schreibt die App nicht mehr. Ein Stand oder eine Sicherung mit ihnen muss aber ladbar bleiben.
 const DAY_COUNTS = ['n', 'fast', 'bad', 'series', 'wrong', 'fixed'];
 const isElternDay = (value) => isPlain(value) && DAY_COUNTS.every((field) => value[field] === undefined || isInt(value[field]));
 const isOpenError = (value) => isPlain(value) && isDate(value.d) && isInt(value.n);
+const isTopic = (value) => isPlain(value) && isShortText(200)(value.u) && isShortText(200)(value.s) && isDate(value.d) && isInt(value.n)
+  && (value.ok === undefined || isDate(value.ok));
+const isTimes = (value) => Array.isArray(value) && value.every((pair) => Array.isArray(pair) && pair.length === 2 && pair.every(isInt));
 const isEltern = (value) => isPlain(value)
   && (value.days === undefined || (isPlain(value.days) && Object.entries(value.days).every(([day, item]) => isDate(day) && isElternDay(item))))
-  && (value.open === undefined || mapOf(isOpenError)(value.open));
+  && (value.open === undefined || mapOf(isOpenError)(value.open))
+  && (value.topics === undefined || mapOf(isTopic)(value.topics))
+  && (value.times === undefined || mapOf(isTimes)(value.times));
 
 const APP_TYPES = {
   xp: isInt,

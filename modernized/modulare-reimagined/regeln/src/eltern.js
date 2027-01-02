@@ -1,32 +1,37 @@
-// Messpunkte für den Eltern-Blick (Phase 1, siehe docs/spec-eltern-blick.md). Reine Funktionen: Sie ändern nichts am
+// Messpunkte für den Eltern-Blick (siehe docs/spec-eltern-blick.md). Reine Funktionen: Sie ändern nichts am
 // übergebenen Stand und lesen keine Uhr. Zeit und Tag bekommen sie von außen.
-// Gespeichert wird nichts Persönliches und kein Fragetext, nur Zähler je Tag und die Kennung offener Fehler.
+// Gespeichert werden Zähler je Tag, die Themen mit Fehlern und die Verteilung der Antwortzeiten. Ein Thema kann ein
+// Übungssatz aus der App sein. Nie gespeichert wird, was die Lernende geantwortet hat.
 import { assertDay, dayDiff } from './dates.js';
 
 /**
  * Mindestzeit je Fragetyp in Millisekunden. Antworten darunter sind "zu schnell".
- * ANFANGSWERTE, nicht belegt: Sie werden in der Pilotwoche an echten Daten geprüft (Spec 5.4).
+ * ANFANGSWERTE, nicht belegt: Sie werden in der Pilotwoche an echten Daten geprüft (Spec 3.3 und 7).
  */
 export const MIN_MS = Object.freeze({ choice: 2000, type: 3000, match: 4000 });
 /** Mindestzeit, wenn der Fragetyp unbekannt ist. */
 export const MIN_MS_DEFAULT = 2000;
 /** So viele "zu schnell und falsch" in Folge sind eine Durchklick-Serie. */
 export const SERIES_LENGTH = 3;
-/** Ein Fehler zählt als abgebaut, wenn er innerhalb dieser Tage richtig beantwortet wird. */
-export const REPEAT_WINDOW_DAYS = 7;
 /** Obergrenzen, damit der Stand klein bleibt. */
 export const MAX_DAYS = 60;
-export const MAX_OPEN = 150;
+export const MAX_TOPICS = 150;
+/** So viele Tage zählt ein abgebautes Thema in der Auswertung. Danach fällt es bei Platzmangel zuerst heraus. */
+export const FIXED_DAYS = 14;
+/** So viele Zeichen eines Themas werden für die Anzeige gespeichert. */
+export const TOPIC_TEXT_MAX = 80;
+/** Grenzen der Zeitklassen in Millisekunden. Ein Wert auf der Grenze gehört zur höheren Klasse. Nur zur Kalibrierung. */
+export const TIME_EDGES = Object.freeze([1000, 2000, 3000, 4000, 6000]);
 
-const EMPTY_DAY = Object.freeze({ n: 0, fast: 0, bad: 0, series: 0, wrong: 0, fixed: 0 });
+const EMPTY_DAY = Object.freeze({ n: 0, fast: 0, bad: 0, series: 0, wrong: 0 });
 
-/** Der gespeicherte Eltern-Stand, ergänzt um fehlende Felder. */
+/** Der gespeicherte Eltern-Stand, ergänzt um fehlende Felder. Das frühere Feld open wird nicht übernommen. */
 export function elternOf(app) {
   const e = (app && app.eltern) || {};
-  return { days: { ...(e.days || {}) }, open: { ...(e.open || {}) } };
+  return { days: { ...(e.days || {}) }, topics: { ...(e.topics || {}) }, times: { ...(e.times || {}) } };
 }
 
-/** Kurze Kennung einer Frage (djb2 über den Schlüsseltext). Kein Klartext im Speicher. */
+/** Kurze Kennung eines Textes (djb2). */
 export function keyHash(text) {
   let h = 5381;
   for (const ch of String(text)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
@@ -39,11 +44,12 @@ export const minMsOf = (kind) => (Object.hasOwn(MIN_MS, kind) ? MIN_MS[kind] : M
 /**
  * Verbucht eine beantwortete Frage.
  * @param {object} eltern  Stand aus elternOf
- * @param {object} a       { day, ms, kind, outcome ('ok'|'almost'|'bad'), key (keyHash), run }
+ * @param {object} a       { day, ms, kind, outcome ('ok'|'almost'|'bad'), unit, topic, run }
+ *                         unit: Seite, ohne sie (2-Minuten-Runde, Endgegner) bleiben die Themen unberührt
  *                         run: laufende Zahl "zu schnell und falsch" in Folge innerhalb der Runde
  * @returns {{ eltern: object, run: number }}
  */
-export function recordAnswer(eltern, { day, ms, kind, outcome, key, run = 0 }) {
+export function recordAnswer(eltern, { day, ms, kind, outcome, unit = null, topic = null, run = 0 }) {
   // Ein ungültiger Tag im Stand fiele beim nächsten Laden durch das Schema, und der ganze App-Stand finge neu an.
   assertDay(day);
   if (!Number.isFinite(ms) || ms < 0) throw new RangeError(`ms muss eine Zahl ab 0 sein: ${ms}`);
@@ -58,18 +64,41 @@ export function recordAnswer(eltern, { day, ms, kind, outcome, key, run = 0 }) {
   if (fastBad && nextRun === SERIES_LENGTH) d.series += 1; // genau einmal je Serie
   if (wrong) d.wrong += 1;
 
-  const open = { ...eltern.open };
-  const prev = Object.hasOwn(open, key) ? open[key] : null;
-  if (wrong) {
-    open[key] = { d: day, n: (prev ? prev.n : 0) + 1 };
-  } else if (prev) {
-    // Richtig nach einem Fehler: nur im Zeitfenster ist es ein Abbau. Danach ist der Fehler erledigt, aber nicht belegt.
-    if (dayDiff(prev.d, day) <= REPEAT_WINDOW_DAYS) d.fixed += 1;
-    delete open[key];
-  }
+  return {
+    eltern: {
+      days: trimDays({ ...eltern.days, [day]: d }),
+      topics: unit && topic ? recordTopic(eltern.topics, { day, unit, topic, wrong }) : eltern.topics,
+      times: recordTime(eltern.times, { kind, ms, wrong })
+    },
+    run: nextRun
+  };
+}
 
-  const days = { ...eltern.days, [day]: d };
-  return { eltern: { days: trimDays(days), open: trimOpen(open) }, run: nextRun };
+/**
+ * Führt das Thema einer Seite nach (Tabelle im Spec, 3.4): d letzter Fehlertag, n Fehlertage seit dem letzten Abbau,
+ * ok Tag des Abbaus. Abgebaut ist ein Fehler erst durch eine richtige Antwort an einem späteren Tag.
+ */
+export function recordTopic(topics, { day, unit, topic, wrong }) {
+  const key = keyHash(JSON.stringify([unit, topic]));
+  const prev = Object.hasOwn(topics, key) ? topics[key] : null;
+  if (!wrong) {
+    return prev && !prev.ok && prev.d < day ? { ...topics, [key]: { ...prev, ok: day } } : topics;
+  }
+  const s = [...String(topic)].slice(0, TOPIC_TEXT_MAX).join('');
+  return trimTopics({ ...topics, [key]: { u: unit, s, d: day, n: wrongDays(prev, day) } }, day);
+}
+
+function wrongDays(prev, day) {
+  if (!prev) return 1;
+  if (prev.d >= day) return prev.n; // derselbe Tag oder eine zurückgestellte Uhr
+  return prev.ok && prev.ok < day ? 1 : prev.n + 1;
+}
+
+/** Zählt eine Antwort in ihre Zeitklasse: je Fragetyp sechs Paare [Antworten, falsch]. */
+export function recordTime(times, { kind, ms, wrong }) {
+  const at = TIME_EDGES.filter((edge) => ms >= edge).length;
+  const row = Object.hasOwn(times, kind) ? times[kind] : Array.from({ length: TIME_EDGES.length + 1 }, () => [0, 0]);
+  return { ...times, [kind]: row.map(([n, bad], i) => (i === at ? [n + 1, bad + (wrong ? 1 : 0)] : [n, bad])) };
 }
 
 function trimDays(days) {
@@ -77,10 +106,11 @@ function trimDays(days) {
   return keys.length <= MAX_DAYS ? days : Object.fromEntries(keys.slice(keys.length - MAX_DAYS).map((k) => [k, days[k]]));
 }
 
-// Die ältesten offenen Fehler fallen zuerst heraus.
-function trimOpen(open) {
-  const keys = Object.keys(open);
-  if (keys.length <= MAX_OPEN) return open;
-  const sorted = keys.sort((a, b) => (open[a].d < open[b].d ? -1 : open[a].d > open[b].d ? 1 : 0));
-  return Object.fromEntries(sorted.slice(sorted.length - MAX_OPEN).map((k) => [k, open[k]]));
+// Zuerst fallen Themen heraus, deren Abbau nicht mehr zählt, dann die mit dem ältesten Fehler.
+function trimTopics(topics, day) {
+  const entries = Object.entries(topics);
+  if (entries.length <= MAX_TOPICS) return topics;
+  const settled = (t) => Boolean(t.ok) && dayDiff(t.ok, day) >= FIXED_DAYS;
+  const byAge = (a, b) => (settled(a[1]) === settled(b[1]) ? a[1].d.localeCompare(b[1].d) : settled(a[1]) ? -1 : 1);
+  return Object.fromEntries(entries.sort(byAge).slice(entries.length - MAX_TOPICS));
 }

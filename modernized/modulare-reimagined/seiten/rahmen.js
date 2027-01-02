@@ -56,7 +56,7 @@ export function TheoryScreen({ config, unit, onBack, onStart, practised = false,
  * Die App-Seite. Hält den Ablauf der Ansicht: Start, Spiel, Speichern, Ergebnis. Die Entscheidungen
  * stehen in den Modellfunktionen oben. Ohne Speicher läuft die Seite mit einem Stand im Arbeitsspeicher.
  */
-export function AppFrame({ app, profileStore, day, storage, startUnit = null }) {
+export function AppFrame({ app, profileStore, day, storage, startUnit = null, hint = null }) {
   const { config, appStore, entry } = app;
   const words = wordsFor(config);
   const [memoryProfile] = useState(profileDefaults);
@@ -86,7 +86,7 @@ export function AppFrame({ app, profileStore, day, storage, startUnit = null }) 
   // Die Taste des Browsers folgt der Adresse. Der Ref hält followAddress aktuell, die Anmeldung bleibt einmalig.
   const followRef = useRef(null);
   useEffect(() => onAddressBack((search) => followRef.current(search)), []);
-  // Eltern-Blick Phase 1: wann die aktuelle Frage erschien und wie viele "zu schnell und falsch" in Folge kamen.
+  // Eltern-Blick: wann die aktuelle Frage erschien und wie viele "zu schnell und falsch" in Folge kamen.
   const askedAt = useRef({ at: 0, run: 0 });
   const logRow = (row) => (storage.handle ? storage.handle.logEvent(row) : Promise.resolve({ ok: false, error: NO_STORAGE }));
 
@@ -121,7 +121,7 @@ export function AppFrame({ app, profileStore, day, storage, startUnit = null }) 
     const step = session.round.submit(response);
     if (step.accepted && RIGHT.has(step.outcome)) rememberRight(appState, question, appStore);
     if (step.accepted && step.outcome === 'bad' && question?.unitId) session.weak.add(question.unitId);
-    if (step.accepted && step.outcome && question) askedAt.current = noteAnswer({ app: appState, appStore, day, question, outcome: step.outcome, asked: askedAt.current, now: Date.now() });
+    if (step.accepted && step.outcome && question) askedAt.current = noteAnswer({ profile, app: appState, appStore, day, question, unit: session.unit, outcome: step.outcome, asked: askedAt.current, now: Date.now() });
     bump();
   }
 
@@ -310,6 +310,7 @@ export function AppFrame({ app, profileStore, day, storage, startUnit = null }) 
     onReset: reset,
     onName: saveNameAndRedraw,
     focusId: station,
+    hint,
     footer: h(Sicherung, { handle: storage.handle, day, includeName: true })
   }));
 }

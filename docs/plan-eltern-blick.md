@@ -7,8 +7,8 @@ Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare
 | Paket | Inhalt | Phase | Braucht | Umfang |
 |---|---|---|---|---|
 | P0 | Korrekturen an Phase 1 | 1 | – | **live** |
-| P1 | Hinweis für das Kind | 2 | Frage 6 | klein |
-| P2 | Messpunkte je Thema und Zeitverteilung | 2 | P1, Fragen 2 und 3 | mittel |
+| P1 | Hinweis für das Kind | 2 | Freigabe | **gebaut** |
+| P2 | Messpunkte je Thema und Zeitverteilung | 2 | Freigabe | **gebaut** |
 | P3 | Auswertung | 2 | P2 | mittel |
 | P4 | PIN | 3 | – | klein |
 | P5 | Zugang, Sperre, neue PIN | 3 | P4, Frage 1 | mittel |
@@ -19,7 +19,7 @@ Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlen
 
 **Veröffentlichungen**, jede nach Freigabe:
 1. **P0**: live seit dem 02.01.2027.
-2. **P1 und P2** zusammen. Danach beginnt die Pilotwoche, sie läuft, während P3 bis P6 entstehen.
+2. **P1 und P2** zusammen: gebaut auf `eltern-blick-messung`, warten auf Freigabe. Danach beginnt die Pilotwoche, sie läuft, während P3 bis P6 entstehen.
 3. **P3 bis P6** zusammen: Der Eltern-Bereich erscheint, zuerst nur mit Zahlen.
 4. **P7**: Der Status erscheint.
 
@@ -36,24 +36,18 @@ Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlen
 
 ## Phase 2
 
-### P1 Hinweis für das Kind
-- **Dateien:** `seiten/hinweis.js` (neu), `seiten/startseite.js`, `seiten/rahmen.js`, `speicher/src/schema.js`
-- **Funktionen:** Profilfeld `messHinweis` (Tag der Bestätigung, in `PROFILE_TYPES` mit `isOptionalDate`). `needsHint(profile)`, `confirmHint(profileStore, appStores, day)`, Komponente `MessHinweis` auf der Startseite und der App-Startseite. `confirmHint` leert dabei `eltern` in allen App-Ständen (Frage 6). Auf der App-Startseite ist nur der eigene Stand geladen, deshalb bestätigt dort ein Link zur Startseite. `answer()` in `rahmen.js` ruft `noteAnswer` nur nach Bestätigung auf.
-- **Tests:** `SEITE-ELTERN`: Hinweis erscheint ohne Feld und verschwindet danach; ohne Bestätigung bleibt `eltern` unverändert; die Bestätigung leert `eltern` und lässt Sterne und XP stehen; ohne Speicher kein Fehler. `SCHEMA:` Feldtyp.
-- **Risiko:** Wer den Hinweis nicht bestätigt, liefert keine Daten. Gewollt, aber für die Pilotwoche ansprechen.
-- **Fertig, wenn** das Kriterium zum Hinweis in Abschnitt 10 erfüllt ist.
+### P1 Hinweis für das Kind (gebaut)
+- `seiten/hinweis.js`: Karte `MessHinweis` auf der Startseite, `MessVerweis` in jeder App und im Ferienplan. Bestätigt wird auf der Startseite, nur dort sind alle App-Stände geladen.
+- `confirmHint` löscht `eltern` in allen Apps und setzt danach das Profilfeld `messHinweis`. Scheitert das Löschen, bleibt der Hinweis stehen.
+- `noteAnswer` misst ohne Bestätigung nichts (`needsHint`). Ohne dauerhaften Speicher gibt es weder Hinweis noch Messung.
+- **Risiko:** Wer nicht bestätigt, liefert keine Daten. Für die Pilotwoche ansprechen.
 
-### P2 Messpunkte je Thema und Zeitverteilung
-- **Dateien:** `regeln/src/eltern.js`, `seiten/ablauf.js`, `seiten/rahmen.js`, `speicher/src/schema.js`
-- **Funktionen:**
-  - `recordAnswer` bekommt `unit` und `topic` statt `key` und pflegt `topics` nach der Tabelle in 3.4. Der Schlüssel entsteht aus dem ungekürzten Thema. Ohne `unit` (2-Minuten-Runde, Endgegner) bleibt `topics` unberührt. `open` und `fixed` entfallen beim Schreiben.
-  - `recordTime(times, { kind, ms, wrong })` für die sechs Zeitklassen.
-  - `noteAnswer` bekommt `unitId`. `rahmen.js` übergibt `question.unitId ?? session.unit?.id ?? null` (Kapitel-Test, Lektion, sonst). Thema ist `question.skill ?? question.label`, wie in `runde/src/round.js`.
-  - Kommentare in `eltern.js` und `schema.js` sowie `AGENTS.md` sagen „kein Fragetext“. Das stimmt mit Themen im Klartext nicht mehr und wird angepasst.
-  - Schema: `topics` und `times` prüfen, `open` und `fixed` weiter annehmen.
-- **Tests:** `ELTERN:` jede Zeile der Tabelle, verstellte Uhr, Obergrenze 150 mit Reihenfolge beim Entfernen, Zeitklassen auf der Grenze. `SCHEMA:` alte und neue Form. `SEITE-ELTERN`: zweiter Versuch baut nichts ab; Lektion und Kapitel-Test liefern die Seite.
-- **Risiko:** Ein zu strenges Schema verwirft beim Laden den **ganzen** App-Stand (Sterne, XP), er bleibt nur als Rohkopie erhalten. Deshalb ein Test, der geschriebene Stände aus `noteAnswer` wieder durch `firstBadField` schickt.
-- **Fertig, wenn** ein Phase-1-Stand lädt und nach einer Runde `topics` statt `open` enthält.
+### P2 Messpunkte je Thema und Zeitverteilung (gebaut)
+- `regeln/src/eltern.js`: `recordTopic` nach der Tabelle im Spec (3.4), `recordTime` für die sechs Zeitklassen. `open` und `fixed` schreibt die App nicht mehr, das Schema nimmt sie weiter an.
+- **Grenze:** In Apps ohne `skill` ist das Thema ein ganzer Übungssatz, etwa in `franzoesisch-arbeit`. Dort entstehen viele kleine Themen. Für P6 prüfen, ob solche Aufgaben ein `skill` bekommen sollen.
+- Im Browser geprüft: alte Daten gelöscht, Sterne und XP unverändert, Messung erst nach der Bestätigung.
+
+**Lehre für P3 bis P6:** `npm test` zeichnet Ansichten, klickt aber nicht. Ein fehlender Import in `rahmen.js` fiel erst im Browser auf. Vor jeder Veröffentlichung eine Runde im Browser spielen.
 
 ### P3 Auswertung
 - **Dateien:** `regeln/src/elternblick.js` (neu), `regeln/src/eltern.js` (Schwellen), `regeln/index.js`
@@ -63,7 +57,6 @@ Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlen
   - `topicCounts(app, today)`: `{ fixed, open, openDue }` (3.4)
   - `troubleSpots(app)`: Problemstellen je Seite
   - `isShaky(app, unitId)`: 3.1, aus `stars` und `acc`
-  - `REPEAT_WINDOW_DAYS` entfällt mit `fixed`.
 - **Tests:** `ELTERN:` je Funktion mit festen Zahlen. Auf der Schwelle: 10 von 100 ist sorgfältig, 11 gemischt, 25 gemischt, 26 durchgeklickt; 14 und 15 Antworten; 1 Serie bei 3 von 100 ist gemischt, 2 Serien bei 6 von 100 gemischt, bei 11 von 100 durchgeklickt; Genauigkeit 70 % wackelt nicht, 69 % schon; Abbau vor 13 und vor 14 Tagen; Tage in der Zukunft.
 - **Risiko:** gering, keine Oberfläche.
 - **Fertig, wenn** jede Formel aus Abschnitt 3 eine Funktion mit Grenzfall-Tests hat.

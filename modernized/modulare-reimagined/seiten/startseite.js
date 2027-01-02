@@ -14,8 +14,9 @@ import { ThemeToggle } from './thema.js';
 import { Suche } from './suche.js';
 import { searchOf } from './adresse.js';
 import { useDay } from './tag.js';
+import { MessHinweis, MessVerweis, confirmHint } from './hinweis.js';
 import { LIVE, SUBJECT_COLORS, beforeKlasse, inKlasse, klassenOf, subjectsOf } from './registry.js';
-import { DEFAULT_KLASSE } from './ablauf.js';
+import { DEFAULT_KLASSE, needsHint } from './ablauf.js';
 import { MSG } from './boot.js';
 
 const h = createElement;
@@ -273,11 +274,15 @@ function TodayCard({ today }) {
   );
 }
 
+// Ohne dauerhaften Speicher wird nicht gemessen, also gibt es auch nichts zu bestätigen.
+const hintFor = (state) => state.storage.status === 'ok' && Boolean(state.profileStore) && needsHint(state.profileStore.state);
+
 /** Die Startseite. Hält nur Fach- und Klassenwahl und eine Meldung zum Tagesziel. Alles andere kommt aus dem Modell. */
 export function Startseite({ state }) {
   const [subject, setSubject] = useState(ALL);
   const [klasse, setKlasse] = useState(null);
   const [goalNote, setGoalNote] = useState(null);
+  const [hintNote, setHintNote] = useState(null);
   const [, bump] = useReducer((n) => n + 1, 0);
   const model = startseiteModel({ day: state.day, storage: state.storage, profileStore: state.profileStore, apps: state.apps, subject, klasse });
   const full = model.mode === 'full';
@@ -297,11 +302,17 @@ export function Startseite({ state }) {
     setGoalNote(saved.ok ? null : saved.error || 'Das Tagesziel konnte nicht gespeichert werden.');
     bump();
   }
+  async function acceptHint() {
+    const saved = await confirmHint(state.profileStore, state.apps.map((app) => app.appStore), state.day);
+    setHintNote(saved.ok ? null : saved.error);
+    bump();
+  }
   return h(
     'div',
     { className: 'shell dash' },
     h('div', { className: 'dashtop' }, h('div', { className: 'brand' }, 'Lernwerkstatt'), h(ThemeToggle)),
     h(Suche, { apps: state.apps.map((app) => app.entry) }),
+    hintFor(state) ? h(MessHinweis, { onConfirm: acceptHint, note: hintNote }) : null,
     // Wer wiederkommt, will weitermachen. Deshalb steht der Weg zurück über Begrüßung und Zahlen.
     full && model.today.total ? h(TodayCard, { today: model.today }) : null,
     cont
@@ -376,9 +387,11 @@ export function Seiten({ boot }) {
     const app = state.apps.find((item) => item.entry.id === state.route.appId);
     if (!app || app.entry.status !== LIVE) return h(Notice, { title: 'Diese App gibt es nicht.', message: 'Wähle eine App auf der Startseite.' });
     if (app.error) return h(Notice, { title: 'Das hat nicht geklappt', message: app.error });
+    // Bestätigt wird auf der Startseite, nur dort sind die Stände aller Apps geladen.
+    const hint = hintFor(state) ? h(MessVerweis) : null;
     // Ein Tagesplan (z. B. der Ferienplan) hat keine Fragenrunden und eine eigene Ansicht.
-    if (app.config.plan) return h(Ferienplan, { app, day: state.day, storage: state.storage, startUnit: state.route.unitId });
-    return h(AppFrame, { app, profileStore: state.profileStore, day: state.day, storage: state.storage, startUnit: state.route.unitId });
+    if (app.config.plan) return h(Ferienplan, { app, hint, day: state.day, storage: state.storage, startUnit: state.route.unitId });
+    return h(AppFrame, { app, hint, profileStore: state.profileStore, day: state.day, storage: state.storage, startUnit: state.route.unitId });
   }
   return h(Startseite, { state });
 }

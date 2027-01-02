@@ -129,3 +129,19 @@ test('SCHEMA: Die Messpunkte des Eltern-Blicks haben feste Typen', () => {
   assert.equal(firstBadField(key, { eltern: { open: { abc: { d: 'x', n: 1 } } } }), 'eltern');
   assert.equal(firstBadField(key, { eltern: 'x' }), 'eltern');
 });
+
+test('SCHEMA: Themen und Zeitklassen des Eltern-Blicks haben feste Typen', () => {
+  const thema = { u: 'terme', s: 'Ausklammern', d: '2027-01-04', n: 2 };
+  const mit = (feld) => firstBadField(APP_KEY, { eltern: feld });
+  assert.equal(mit({ topics: { a: thema, b: { ...thema, ok: '2027-01-05' } }, times: { choice: [[3, 1], [0, 0]] } }), null);
+  assert.equal(mit({ topics: { a: { ...thema, ok: 'morgen' } } }), 'eltern');
+  assert.equal(mit({ topics: { a: { ...thema, s: 5 } } }), 'eltern');
+  assert.equal(mit({ topics: { a: { ...thema, d: '2027-02-30' } } }), 'eltern');
+  assert.equal(mit({ times: { choice: [[3, -1]] } }), 'eltern');
+  assert.equal(mit({ times: { choice: 'x' } }), 'eltern');
+});
+
+test('SCHEMA: Der Tag der Bestätigung des Messhinweises ist ein Datum', () => {
+  assert.equal(firstBadField('lernwerkstatt:profile', { messHinweis: '2027-01-04' }), null);
+  assert.equal(firstBadField('lernwerkstatt:profile', { messHinweis: true }), 'messHinweis');
+});

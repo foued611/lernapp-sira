@@ -1,14 +1,14 @@
 // Tests für die Messpunkte des Eltern-Blicks: schnell und falsch, Serien, Fehlerabbau, Grenzen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_DAYS, MAX_OPEN, MIN_MS, REPEAT_WINDOW_DAYS, SERIES_LENGTH, elternOf, keyHash, minMsOf, recordAnswer } from '../src/eltern.js';
+import { MAX_DAYS, MAX_TOPICS, MIN_MS, SERIES_LENGTH, TOPIC_TEXT_MAX, elternOf, keyHash, minMsOf, recordAnswer, recordTime, recordTopic } from '../src/eltern.js';
 
 const leer = () => elternOf({});
-const antwort = (e, extra) => recordAnswer(e, { day: '2026-12-23', ms: 5000, kind: 'choice', outcome: 'ok', key: 'a', run: 0, ...extra });
+const antwort = (e, extra) => recordAnswer(e, { day: '2026-12-23', ms: 5000, kind: 'choice', outcome: 'ok', unit: 'u', topic: 'a', run: 0, ...extra });
 
 test('ELTERN: eine langsame richtige Antwort zählt nur als Antwort', () => {
   const { eltern, run } = antwort(leer());
-  assert.deepEqual(eltern.days['2026-12-23'], { n: 1, fast: 0, bad: 0, series: 0, wrong: 0, fixed: 0 });
+  assert.deepEqual(eltern.days['2026-12-23'], { n: 1, fast: 0, bad: 0, series: 0, wrong: 0 });
   assert.equal(run, 0);
 });
 
@@ -38,42 +38,74 @@ test('ELTERN: die Mindestzeit gilt je Fragetyp und genau auf der Schwelle ist di
 test('ELTERN: drei schnelle Fehler in Folge sind genau eine Serie, eine richtige Antwort unterbricht sie', () => {
   let e = leer();
   let run = 0;
-  for (let i = 0; i < SERIES_LENGTH + 2; i++) ({ eltern: e, run } = recordAnswer(e, { day: '2026-12-23', ms: 100, kind: 'choice', outcome: 'bad', key: `k${i}`, run }));
+  for (let i = 0; i < SERIES_LENGTH + 2; i++) ({ eltern: e, run } = recordAnswer(e, { day: '2026-12-23', ms: 100, kind: 'choice', outcome: 'bad', topic: `k${i}`, run }));
   assert.equal(e.days['2026-12-23'].series, 1, 'die Serie zählt nur einmal, auch bei fünf Fehlern');
-  ({ eltern: e, run } = recordAnswer(e, { day: '2026-12-23', ms: 100, kind: 'choice', outcome: 'ok', key: 'x', run }));
+  ({ eltern: e, run } = recordAnswer(e, { day: '2026-12-23', ms: 100, kind: 'choice', outcome: 'ok', topic: 'x', run }));
   assert.equal(run, 0);
-  for (let i = 0; i < SERIES_LENGTH; i++) ({ eltern: e, run } = recordAnswer(e, { day: '2026-12-23', ms: 100, kind: 'choice', outcome: 'bad', key: `m${i}`, run }));
+  for (let i = 0; i < SERIES_LENGTH; i++) ({ eltern: e, run } = recordAnswer(e, { day: '2026-12-23', ms: 100, kind: 'choice', outcome: 'bad', topic: `m${i}`, run }));
   assert.equal(e.days['2026-12-23'].series, 2);
 });
 
-test('ELTERN: ein Fehler wird offen, richtig im Zeitfenster zählt als abgebaut und schließt ihn', () => {
-  let { eltern } = antwort(leer(), { outcome: 'bad', key: 'f' });
-  assert.deepEqual(eltern.open.f, { d: '2026-12-23', n: 1 });
-  ({ eltern } = recordAnswer(eltern, { day: '2026-12-30', ms: 5000, kind: 'choice', outcome: 'ok', key: 'f' }));
-  assert.equal(eltern.days['2026-12-30'].fixed, 1);
-  assert.equal(Object.hasOwn(eltern.open, 'f'), false);
-  assert.equal(REPEAT_WINDOW_DAYS, 7);
+// Kurzform für ein Thema über mehrere Antworten: [Tag, falsch?].
+const verlauf = (...schritte) => Object.values(schritte.reduce((topics, [day, wrong]) => recordTopic(topics, { day, unit: 'u', topic: 't', wrong }), {}))[0];
+
+test('ELTERN: Themen folgen der Tabelle im Spec, Zeile für Zeile', () => {
+  const basis = { u: 'u', s: 't' };
+  assert.deepEqual(verlauf(['2027-01-04', true]), { ...basis, d: '2027-01-04', n: 1 }, 'falsch, neu');
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-04', true]), { ...basis, d: '2027-01-04', n: 1 }, 'zweimal am selben Tag ist ein Fehlertag');
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-05', true]), { ...basis, d: '2027-01-05', n: 2 }, 'falsch an einem späteren Tag');
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-05', false]), { ...basis, d: '2027-01-04', n: 1, ok: '2027-01-05' }, 'richtig an einem späteren Tag baut ab');
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-05', false], ['2027-01-05', true]), { ...basis, d: '2027-01-05', n: 2 }, 'am Tag des Abbaus wieder falsch');
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-05', false], ['2027-01-06', true]), { ...basis, d: '2027-01-06', n: 1 }, 'nach dem Abbau beginnt ein neuer Fehler');
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-05', false], ['2027-01-06', false]).ok, '2027-01-05', 'der Tag des Abbaus bleibt');
+  assert.equal(verlauf(['2027-01-04', false]), undefined, 'richtig ohne Fehler legt nichts an');
 });
 
-test('ELTERN: richtig erst nach dem Zeitfenster schließt den Fehler, zählt aber nicht als Abbau', () => {
-  let { eltern } = antwort(leer(), { outcome: 'bad', key: 'f' });
-  ({ eltern } = recordAnswer(eltern, { day: '2027-01-01', ms: 5000, kind: 'choice', outcome: 'ok', key: 'f' }));
-  assert.equal(eltern.days['2027-01-01'].fixed, 0);
-  assert.equal(Object.hasOwn(eltern.open, 'f'), false);
+test('ELTERN: richtig am selben Tag baut nichts ab, auch nicht der zweite Versuch der Runde', () => {
+  assert.equal(verlauf(['2027-01-04', true], ['2027-01-04', false]).ok, undefined);
 });
 
-test('ELTERN: ein wiederholter Fehler erhöht den Zähler, knapp richtig gilt als richtig', () => {
-  let { eltern } = antwort(leer(), { outcome: 'bad', key: 'f' });
-  ({ eltern } = recordAnswer(eltern, { day: '2026-12-24', ms: 5000, kind: 'choice', outcome: 'bad', key: 'f' }));
-  assert.deepEqual(eltern.open.f, { d: '2026-12-24', n: 2 });
-  ({ eltern } = recordAnswer(eltern, { day: '2026-12-24', ms: 5000, kind: 'choice', outcome: 'almost', key: 'f' }));
-  assert.equal(Object.hasOwn(eltern.open, 'f'), false);
+test('ELTERN: eine zurückgestellte Uhr zählt keinen Fehlertag dazu und baut nichts ab', () => {
+  assert.deepEqual(verlauf(['2027-01-04', true], ['2027-01-02', true]), { u: 'u', s: 't', d: '2027-01-02', n: 1 });
+  assert.equal(verlauf(['2027-01-04', true], ['2027-01-02', false]).ok, undefined);
+});
+
+test('ELTERN: knapp richtig baut ab wie richtig, ohne Seite bleiben die Themen unberührt', () => {
+  let { eltern } = antwort(leer(), { outcome: 'bad' });
+  const ohneSeite = antwort(eltern, { day: '2026-12-24', unit: null }).eltern;
+  assert.deepEqual(ohneSeite.topics, eltern.topics);
+  assert.equal(ohneSeite.days['2026-12-24'].n, 1, 'gezählt wird die Antwort trotzdem');
+  ({ eltern } = antwort(eltern, { day: '2026-12-24', outcome: 'almost' }));
+  assert.equal(Object.values(eltern.topics)[0].ok, '2026-12-24');
+});
+
+test('ELTERN: gleiche Themen auf zwei Seiten und lange Themen mit gleichem Anfang bleiben getrennt', () => {
+  const falsch = (topics, unit, topic) => recordTopic(topics, { day: '2027-01-04', unit, topic, wrong: true });
+  const lang = 'x'.repeat(TOPIC_TEXT_MAX);
+  let topics = falsch(falsch({}, 'u1', 't'), 'u2', 't');
+  topics = falsch(falsch(topics, 'u1', `${lang}1`), 'u1', `${lang}2`);
+  assert.equal(Object.keys(topics).length, 4);
+  assert.ok(Object.values(topics).every((t) => t.s.length <= TOPIC_TEXT_MAX));
+});
+
+test('ELTERN: Zeitklassen: ein Wert auf der Grenze gehört zur höheren Klasse', () => {
+  let times = {};
+  for (const ms of [0, 999, 1000, 1999, 2000, 3000, 4000, 5999, 6000, 90000]) times = recordTime(times, { kind: 'choice', ms, wrong: ms < 2000 });
+  assert.deepEqual(times, { choice: [[2, 2], [2, 2], [1, 0], [1, 0], [2, 0], [2, 0]] });
+  assert.deepEqual(Object.keys(recordTime(times, { kind: 'type', ms: 1, wrong: false })), ['choice', 'type']);
+});
+
+test('ELTERN: ein Stand aus Phase 1 wird weitergeführt, offene Fehler je Frage fallen weg', () => {
+  const alt = { eltern: { days: { '2026-12-22': { n: 3, fast: 0, bad: 0, series: 0, wrong: 1, fixed: 1 } }, open: { abc: { d: '2026-12-22', n: 1 } } } };
+  const { eltern } = antwort(elternOf(alt));
+  assert.equal(eltern.days['2026-12-22'].n, 3);
+  assert.equal(Object.hasOwn(eltern, 'open'), false);
 });
 
 test('ELTERN: Aufruf ändert den übergebenen Stand nicht, und ms muss eine Zahl ab 0 sein', () => {
   const e = leer();
   antwort(e, { outcome: 'bad', key: 'f' });
-  assert.deepEqual(e, { days: {}, open: {} });
+  assert.deepEqual(e, { days: {}, topics: {}, times: {} });
   assert.throws(() => antwort(e, { ms: -1 }), RangeError);
   assert.throws(() => antwort(e, { ms: NaN }), RangeError);
 });
@@ -83,7 +115,7 @@ test('ELTERN: ein ungültiger Tag wirft und landet nie im Stand', () => {
   assert.throws(() => antwort(leer(), { day: '2026-02-31' }), TypeError);
 });
 
-test('ELTERN: der Stand bleibt klein: höchstens 60 Tage und 150 offene Fehler', () => {
+test('ELTERN: der Stand bleibt klein: höchstens 60 Tage und 150 Themen', () => {
   let e = leer();
   for (let i = 0; i < MAX_DAYS + 5; i++) {
     const day = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
@@ -91,9 +123,17 @@ test('ELTERN: der Stand bleibt klein: höchstens 60 Tage und 150 offene Fehler',
   }
   assert.equal(Object.keys(e.days).length, MAX_DAYS);
   assert.equal(Object.hasOwn(e.days, '2026-01-01'), false, 'die ältesten Tage fallen zuerst heraus');
-  let f = leer();
-  for (let i = 0; i < MAX_OPEN + 10; i++) ({ eltern: f } = recordAnswer(f, { day: '2026-12-23', ms: 5000, kind: 'choice', outcome: 'bad', key: `k${i}` }));
-  assert.equal(Object.keys(f.open).length, MAX_OPEN);
+  // Voll: zuerst geht ein Thema, dessen Abbau 14 Tage her ist, dann das mit dem ältesten Fehler.
+  const am = (topics, day, topic, wrong = true) => recordTopic(topics, { day, unit: 'u', topic, wrong });
+  const namen = (topics) => Object.values(topics).map((t) => t.s);
+  let t = am(am({}, '2027-01-01', 'alt'), '2027-01-02', 'abgebaut');
+  t = am(t, '2027-01-03', 'abgebaut', false);
+  for (let i = 0; i < MAX_TOPICS - 2; i++) t = am(t, '2027-01-10', `k${i}`);
+  t = am(t, '2027-01-17', 'neu1');
+  assert.equal(Object.keys(t).length, MAX_TOPICS);
+  assert.deepEqual([namen(t).includes('abgebaut'), namen(t).includes('alt')], [false, true]);
+  t = am(t, '2027-01-17', 'neu2');
+  assert.deepEqual([namen(t).includes('alt'), namen(t).includes('neu1'), namen(t).includes('neu2')], [false, true, true]);
 });
 
 test('ELTERN: keyHash ist stabil, kurz und enthält keinen Klartext', () => {

@@ -1,6 +1,6 @@
 # Spec: Eltern-Blick (Lernstand und Arbeitsweise)
 
-Status: Phase 1 (Messpunkte) ist live, Phase 2 bis 4 sind nicht gebaut. Stand 02.01.2027, mit dem Code abgeglichen. Arbeitspakete: `docs/plan-eltern-blick.md`. Codepfade gelten ab `modernized/modulare-reimagined/`.
+Status: Phase 1 (Messpunkte) ist live. Aus Phase 2 sind Hinweis, Themen und Zeitklassen gebaut, aber nicht veröffentlicht. Der Rest ist offen. Stand 02.01.2027, mit dem Code abgeglichen. Arbeitspakete: `docs/plan-eltern-blick.md`. Codepfade gelten ab `modernized/modulare-reimagined/`.
 
 Was mit **(Frage n)** markiert ist, ist ein Vorschlag. Es gilt erst, wenn die Eltern die Frage in Abschnitt 9 beantwortet haben.
 
@@ -14,6 +14,9 @@ Die Eltern wollen zwei Dinge wissen:
 - Der Eltern-Bereich liegt auf dem Gerät des Kindes, geschützt mit einer PIN. Kein Server, keine Übertragung.
 - „Gewissenhaft“ heißt: (a) Zeit pro Aufgabe und (b) Fehler und Wiederholung.
 - Ist die PIN vergessen, legt man eine neue fest. Alle Daten bleiben erhalten.
+- Ein Fehler gilt erst durch eine richtige Antwort an einem späteren Tag als abgebaut, nicht durch den zweiten Versuch derselben Runde.
+- Fehler werden je Thema gezählt, das Thema steht im Klartext auf dem Gerät.
+- Die Messung pausiert, bis das Kind den Hinweis bestätigt hat. Was vorher gezählt wurde, wird dabei gelöscht.
 
 **Nicht-Ziele:** kein Konto, kein Tracking durch Dritte, kein „Fleißscore“ als einzelne Zahl, keine Rangliste, kein Sperren oder Bestrafen, keine Überwachung außerhalb der App. Der Bereich soll Gespräche anstoßen, nicht kontrollieren.
 
@@ -23,7 +26,7 @@ Die Eltern wollen zwei Dinge wissen:
 |---|---|
 | Je Seite: Sterne, Genauigkeit der letzten Lektionsrunde, letzter Übungstag, Auffrisch-Stufe | `stars`, `acc`, `last`, `box` |
 | Je Seite: Themen, die in der letzten Lektionsrunde im ersten Versuch falsch waren | `missed` |
-| Zähler je Tag und offene Fehler je Frage (Phase 1) | `eltern` |
+| Zähler je Tag, Themen mit Fehlern, Zeitklassen | `eltern` |
 
 **Thema** ist das Feld `skill` einer Frage, sonst ihr Etikett (`label`). Wie fein das ist, hängt von der App ab: `mathe`, `geometrie` und `info-zahlen` haben kein `skill`, dort teilen sich die Aufgaben einer Seite nur wenige Etiketten. Viele andere Apps nehmen mangels `skill` das Wort oder den ganzen Satz der Aufgabe (`skillOf` in `runde/src/pool.js`).
 
@@ -64,12 +67,12 @@ Für die Woche werden die Tage ausgezählt, es gibt keine zweite Formel: „5 Ta
 
 ### 3.4 Fehler und Wiederholung
 
-Die Zähler aus Phase 1 (`open`, `fixed`) beantworten das nicht:
+Die Zähler aus Phase 1 (`open`, `fixed`) beantworteten das nicht, deshalb sind sie ersetzt:
 - Der zweite Versuch am Rundenende zählt als Abbau, obwohl die Lösung kurz vorher zu sehen war.
 - Gezählt wird je Frage. In `mathe` und `info-zahlen` werden die Zahlen neu gewürfelt, dieselbe Frage kommt kaum wieder. In einer Simulation mit den echten Aufgaben (3 Folgerunden, 15 und 30 % Fehler) kehrte dort dieselbe Frage in 1 bis 8 % der Fälle zurück, das Thema in allen. Über alle Apps kam das Thema in 91 bis 100 % wieder.
 - Seite und Thema sind nicht gespeichert, der Fehler lässt sich also nicht benennen.
 
-**Vorschlag (Fragen 2 und 3):** Gezählt wird je **Thema einer Seite**, und abgebaut ist ein Fehler erst durch eine richtige Antwort **an einem späteren Tag**. Erfasst werden Lektion und Kapitel-Test, weil nur dort die Seite bekannt ist. Je Thema steht gespeichert: `d` letzter Fehlertag, `n` Fehlertage seit dem letzten Abbau, `ok` Tag des Abbaus.
+**Regel:** Gezählt wird je **Thema einer Seite**, und abgebaut ist ein Fehler erst durch eine richtige Antwort **an einem späteren Tag**. Erfasst werden Lektion und Kapitel-Test, weil nur dort die Seite bekannt ist. Je Thema steht gespeichert: `d` letzter Fehlertag, `n` Fehlertage seit dem letzten Abbau, `ok` Tag des Abbaus.
 
 | Antwort | Wirkung (erste zutreffende Zeile) |
 |---|---|
@@ -93,8 +96,8 @@ Alles liegt im App-Stand unter `eltern` (Schema: `speicher/src/schema.js`).
 - `days[YYYY-MM-DD] = { n, fast, bad, series, wrong, fixed }`, höchstens 60 Tage.
 - `open[hash] = { d, n }`, höchstens 150.
 
-**Phase 2, geplant**
-- `topics[hash] = { u, s, d, n, ok? }` ersetzt `open`: `u` Seite, `s` Thema im Klartext, für die Anzeige auf 80 Zeichen gekürzt (Frage 3). Der Schlüssel ist `keyHash` aus Seite und **ungekürztem** Thema. Höchstens 150 je App: Beim Schreiben fallen zuerst Themen heraus, deren `ok` 14 Tage oder länger zurückliegt, dann die mit dem ältesten `d`.
+**Phase 2, gebaut** (`regeln/src/eltern.js`)
+- `topics[hash] = { u, s, d, n, ok? }` ersetzt `open`: `u` Seite, `s` Thema im Klartext, für die Anzeige auf 80 Zeichen gekürzt. Der Schlüssel ist `keyHash` aus Seite und **ungekürztem** Thema. Höchstens 150 je App: Beim Schreiben fallen zuerst Themen heraus, deren `ok` 14 Tage oder länger zurückliegt, dann die mit dem ältesten `d`.
 - `open` und `fixed` werden nicht mehr geschrieben. Alte Werte fließen nicht ein, ein Stand mit ihnen bleibt ladbar.
 - `times[fragetyp]`: sechs Paare `[Antworten, falsch]` mit den Grenzen 1, 2, 3, 4 und 6 s (ein Wert auf der Grenze gehört zur höheren Klasse). Nur damit lassen sich die Mindestzeiten prüfen. Nach der Kalibrierung entfällt das Feld.
 
@@ -125,7 +128,7 @@ Je Fach zählen nur Apps, in denen es mindestens einen Stern oder eine erfasste 
 
 ## 6. Risiken
 
-- **Das Kind weiß noch nichts davon.** Phase 1 misst seit der Veröffentlichung am 22.12.2026, und die App sagt es nicht. Der Hinweis ist deshalb das erste Paket. Text: „Die App zählt mit, wie schnell du antwortest und welche Themen noch schwer sind. Das bleibt auf diesem Gerät. Deine Eltern können es ansehen, damit sie dir helfen können.“ Ob die Messung bis dahin pausiert, ist Frage 6.
+- **Das Kind weiß noch nichts davon.** Phase 1 misst seit der Veröffentlichung am 22.12.2026, und die App sagt es nicht. Der Hinweis auf der Startseite ist gebaut, aber noch nicht veröffentlicht. Apps und Ferienplan verweisen auf ihn. Text: „Die App zählt mit, wie schnell du antwortest und welche Themen noch schwer sind. Das bleibt auf diesem Gerät. Deine Eltern können es ansehen, damit sie dir helfen können.“
 - **Die PIN ist kein Sicherheitsmerkmal.** Der Browserspeicher ist mit Werkzeugen lesbar, vier Ziffern sind schnell durchprobiert. Die Oberfläche sagt das und rät von einer PIN ab, die auch anderswo gilt.
 - **Auch das Kind kann eine neue PIN festlegen** und sieht dann die Auswertung. Das folgt aus der Entscheidung, dass bei vergessener PIN die Daten bleiben. Der Bereich zeigt deshalb, seit wann die PIN gilt, so fällt ein Wechsel auf.
 - **Wer zuerst kommt, legt die PIN fest.** Die Eltern sollten sie gleich nach der Veröffentlichung setzen.
@@ -156,11 +159,11 @@ Eine geänderte Mindestzeit gilt nur für neue Tage, alte Zähler lassen sich ni
 ## 9. Offene Fragen an die Eltern
 
 1. **Sieht das Kind den Eltern-Bereich?** Empfehlung: ja, als Textlink. Wer eine heimliche Messung entdeckt, verliert Vertrauen. Bei Nein entfällt nur der Link, der Hinweis an das Kind bleibt empfohlen.
-2. **Zählt der zweite Versuch derselben Runde als Fehlerabbau?** Heute zählt er. Empfehlung: nein, erst eine richtige Antwort an einem späteren Tag. Nur der Abstand zeigt, ob etwas hängen blieb.
-3. **Fehler je Thema statt je Frage zählen und das Thema im Klartext speichern?** Empfehlung: ja. Sonst bleiben Mathe und die Zahlen-App ohne Aussage, und der Bereich kann keine Stelle nennen. Das Thema kann ein Übungssatz aus der App sein, nie eine Antwort des Kindes. `missed` und `seen` enthalten solche Texte schon heute.
+2. **Entschieden am 02.01.2027:** Erst eine richtige Antwort an einem späteren Tag baut ab.
+3. **Entschieden am 02.01.2027:** Fehler je Thema, Thema im Klartext. Es kann ein Übungssatz aus der App sein, nie eine Antwort des Kindes.
 4. **An welchen Tagen der Pilotwoche könnt ihr mitbeobachten?** Empfehlung: mindestens 3. Ohne Beobachtung bleibt der Status ausgeblendet.
 5. **Entschieden am 02.01.2027:** Ist die PIN vergessen, legt man eine neue fest, die Daten bleiben.
-6. **Pausiert die Messung, bis das Kind den Hinweis bestätigt hat?** Heute läuft sie. Empfehlung: ja, und die bis dahin gesammelten `eltern`-Daten werden bei der Bestätigung gelöscht, weil das Kind nichts davon wusste. Preis: Ohne Bestätigung gibt es keine Daten. Sagen könnt ihr es dem Kind schon jetzt.
+6. **Entschieden am 02.01.2027:** Die Messung pausiert bis zur Bestätigung, die bis dahin gesammelten `eltern`-Daten werden gelöscht.
 
 ## 10. Phasen und Akzeptanzkriterien
 
@@ -171,10 +174,10 @@ Kriterien mit einer Frage gelten in der empfohlenen Form und werden angepasst, f
 - Ein Stand ohne `eltern` bleibt ladbar, die Sicherung nimmt das Feld an.
 - Ein ungültiger Tag landet nie im Stand. Bleibt die App über Nacht offen, zählen Antworten zum neuen Tag (höchstens eine Minute verzögert). Beides ist seit dem 02.01.2027 live.
 
-**Phase 2, Hinweis, Themen, Auswertung: offen**
-- Der Hinweis erscheint bis „Verstanden“ und danach nicht wieder. Vorher ändert sich `eltern` nicht, mit der Bestätigung ist es leer (Frage 6).
-- Falsch und im zweiten Versuch richtig ergibt keinen Abbau, richtig am nächsten Tag schon (Frage 2).
-- Falsch an zwei Tagen ergibt eine Problemstelle. Falsch, an einem späteren Tag richtig, danach wieder falsch ergibt `n = 1` (Frage 3).
+**Phase 2, Hinweis und Themen: gebaut, Auswertung: offen**
+- Der Hinweis erscheint bis „Verstanden“ und danach nicht wieder. Vorher ändert sich `eltern` nicht, mit der Bestätigung ist es leer.
+- Falsch und im zweiten Versuch richtig ergibt keinen Abbau, richtig am nächsten Tag schon.
+- Falsch an zwei Tagen ergibt eine Problemstelle. Falsch, an einem späteren Tag richtig, danach wieder falsch ergibt `n = 1`.
 - Jede Zeile der Tabellen in 3.3 und 3.4 hat Tests: auf der Schwelle, knapp daneben, ohne Daten.
 - Ein Stand aus Phase 1 (mit `open`) lädt mit unveränderten Sternen und XP.
 

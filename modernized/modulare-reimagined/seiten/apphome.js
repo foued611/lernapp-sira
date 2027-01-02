@@ -161,9 +161,9 @@ function ResetLine({ phase, onReset }) {
 /**
  * Die App-Startseite. Props: config, app (Stand), profile, day, rec (Empfehlung oder null), open (Endgegner offen),
  * notice, storeMessage, persistent (Speicher bleibt über den Besuch hinaus), resetPhase, profileStore, onStudy, onStart,
- * onChapter, onReset, onName, focusId (Station, von der die Person gerade kommt).
+ * onChapter, onReset, onName, focusId (Station, von der die Person gerade kommt), hint (Verweis auf den Messhinweis).
  */
-export function AppHome({ config, app, profile, day, rec, open, notice, storeMessage, persistent = false, resetPhase, profileStore, onStudy, onStart, onChapter = () => {}, onReset, onName, focusId = null, footer = null }) {
+export function AppHome({ config, app, profile, day, rec, open, notice, storeMessage, persistent = false, resetPhase, profileStore, onStudy, onStart, onChapter = () => {}, onReset, onName, focusId = null, footer = null, hint = null }) {
   const units = config.units;
   const done = doneUnits(app.stars, units.map((u) => u.id));
   const x = dailyXP(profile, day);
@@ -185,6 +185,7 @@ export function AppHome({ config, app, profile, day, rec, open, notice, storeMes
     { className: 'app-home', style: { display: 'grid', gap: '26px' } },
     notice ? h('p', { className: 'notice', role: 'status' }, notice) : null,
     storeMessage ? h('p', { className: 'notice', role: 'status' }, storeMessage) : null,
+    hint,
     h(
       'section',
       { className: 'card hero' },

@@ -145,7 +145,7 @@ function Tag({ model, open, onToggle, onChoose }) {
  * Die Seite eines Tagesplans. app.config.plan hat die Tage, app.appStore den Stand (Schlüssel plan in app.state).
  * Ohne Speicher gilt der Stand nur für diesen Besuch, die Seite sagt das.
  */
-export function Ferienplan({ app, day, storage, startUnit = null }) {
+export function Ferienplan({ app, day, storage, startUnit = null, hint = null }) {
   const { config, appStore } = app;
   const plan = config.plan;
   const [memoryApp] = useState(appDefaults);
@@ -194,6 +194,7 @@ export function Ferienplan({ app, day, storage, startUnit = null }) {
       ? h('p', { className: 'plan-next' }, 'Als Nächstes: ', h('a', { href: `#${next.unit}` }, config.units.find((u) => u.id === next.unit).title))
       : null,
     message ? h('p', { className: 'notice', role: 'status' }, message) : null,
+    hint,
     h('section', { className: 'plan-days', 'aria-label': 'Die Lerntage' },
       ...config.units.map((unit) => {
         const entry = plan.days.find((d) => d.unit === unit.id);
