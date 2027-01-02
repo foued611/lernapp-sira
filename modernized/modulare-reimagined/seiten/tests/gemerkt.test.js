@@ -60,5 +60,6 @@ test('SEITE-ELTERN ein Fehler beim Verbuchen bricht die Runde nicht ab', () => {
   const app = {};
   const stand = noteAnswer({ app, day: 'kein-tag', question: { kind: 'choice' }, outcome: 'ok', asked: { at: 0, run: 2 }, now: 50 });
   assert.equal(stand.run, 0);
+  assert.equal(app.eltern, undefined, 'ein ungültiger Tag würde beim nächsten Laden den ganzen App-Stand verwerfen');
   assert.equal(noteAnswer({ app, day: '2026-12-23', question: null, outcome: 'ok', asked: { at: 0, run: 0 }, now: 5 }).run, 0);
 });

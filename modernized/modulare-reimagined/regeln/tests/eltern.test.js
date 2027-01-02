@@ -78,6 +78,11 @@ test('ELTERN: Aufruf ändert den übergebenen Stand nicht, und ms muss eine Zahl
   assert.throws(() => antwort(e, { ms: NaN }), RangeError);
 });
 
+test('ELTERN: ein ungültiger Tag wirft und landet nie im Stand', () => {
+  assert.throws(() => antwort(leer(), { day: 'kein-tag' }), TypeError);
+  assert.throws(() => antwort(leer(), { day: '2026-02-31' }), TypeError);
+});
+
 test('ELTERN: der Stand bleibt klein: höchstens 60 Tage und 150 offene Fehler', () => {
   let e = leer();
   for (let i = 0; i < MAX_DAYS + 5; i++) {

@@ -1,7 +1,7 @@
 // Messpunkte für den Eltern-Blick (Phase 1, siehe docs/spec-eltern-blick.md). Reine Funktionen: Sie ändern nichts am
 // übergebenen Stand und lesen keine Uhr. Zeit und Tag bekommen sie von außen.
 // Gespeichert wird nichts Persönliches und kein Fragetext, nur Zähler je Tag und die Kennung offener Fehler.
-import { dayDiff } from './dates.js';
+import { assertDay, dayDiff } from './dates.js';
 
 /**
  * Mindestzeit je Fragetyp in Millisekunden. Antworten darunter sind "zu schnell".
@@ -44,6 +44,8 @@ export const minMsOf = (kind) => (Object.hasOwn(MIN_MS, kind) ? MIN_MS[kind] : M
  * @returns {{ eltern: object, run: number }}
  */
 export function recordAnswer(eltern, { day, ms, kind, outcome, key, run = 0 }) {
+  // Ein ungültiger Tag im Stand fiele beim nächsten Laden durch das Schema, und der ganze App-Stand finge neu an.
+  assertDay(day);
   if (!Number.isFinite(ms) || ms < 0) throw new RangeError(`ms muss eine Zahl ab 0 sein: ${ms}`);
   const wrong = outcome === 'bad';
   const fast = ms < minMsOf(kind);
