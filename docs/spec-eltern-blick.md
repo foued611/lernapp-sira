@@ -13,6 +13,7 @@ Die Eltern wollen zwei Dinge wissen:
 **Von den Eltern entschieden**
 - Der Eltern-Bereich liegt auf dem Gerät des Kindes, geschützt mit einer PIN. Kein Server, keine Übertragung.
 - „Gewissenhaft“ heißt: (a) Zeit pro Aufgabe und (b) Fehler und Wiederholung.
+- Ist die PIN vergessen, legt man eine neue fest. Alle Daten bleiben erhalten.
 
 **Nicht-Ziele:** kein Konto, kein Tracking durch Dritte, kein „Fleißscore“ als einzelne Zahl, keine Rangliste, kein Sperren oder Bestrafen, keine Überwachung außerhalb der App. Der Bereich soll Gespräche anstoßen, nicht kontrollieren.
 
@@ -126,6 +127,7 @@ Je Fach zählen nur Apps, in denen es mindestens einen Stern oder eine erfasste 
 
 - **Das Kind weiß noch nichts davon.** Phase 1 misst seit der Veröffentlichung am 22.12.2026, und die App sagt es nicht. Der Hinweis ist deshalb das erste Paket. Text: „Die App zählt mit, wie schnell du antwortest und welche Themen noch schwer sind. Das bleibt auf diesem Gerät. Deine Eltern können es ansehen, damit sie dir helfen können.“ Ob die Messung bis dahin pausiert, ist Frage 6.
 - **Die PIN ist kein Sicherheitsmerkmal.** Der Browserspeicher ist mit Werkzeugen lesbar, vier Ziffern sind schnell durchprobiert. Die Oberfläche sagt das und rät von einer PIN ab, die auch anderswo gilt.
+- **Auch das Kind kann eine neue PIN festlegen** und sieht dann die Auswertung. Das folgt aus der Entscheidung, dass bei vergessener PIN die Daten bleiben. Der Bereich zeigt deshalb, seit wann die PIN gilt, so fällt ein Wechsel auf.
 - **Wer zuerst kommt, legt die PIN fest.** Die Eltern sollten sie gleich nach der Veröffentlichung setzen.
 - **Die Sicherungsdatei ist offen lesbar.** „Fortschritt sichern“ nimmt `eltern` mit, mit Phase 2 auch die Themen im Klartext. Die PIN schützt die Datei nicht.
 - **Daten können fehlen.** Der Bereich sieht nur diesen Browser. Das Zurücksetzen einer App löscht auch ihre `eltern`-Daten. Üben mehrere Kinder im selben Browser, vermischen sich die Zahlen.
@@ -157,7 +159,7 @@ Eine geänderte Mindestzeit gilt nur für neue Tage, alte Zähler lassen sich ni
 2. **Zählt der zweite Versuch derselben Runde als Fehlerabbau?** Heute zählt er. Empfehlung: nein, erst eine richtige Antwort an einem späteren Tag. Nur der Abstand zeigt, ob etwas hängen blieb.
 3. **Fehler je Thema statt je Frage zählen und das Thema im Klartext speichern?** Empfehlung: ja. Sonst bleiben Mathe und die Zahlen-App ohne Aussage, und der Bereich kann keine Stelle nennen. Das Thema kann ein Übungssatz aus der App sein, nie eine Antwort des Kindes. `missed` und `seen` enthalten solche Texte schon heute.
 4. **An welchen Tagen der Pilotwoche könnt ihr mitbeobachten?** Empfehlung: mindestens 3. Ohne Beobachtung bleibt der Status ausgeblendet.
-5. **Was passiert, wenn die PIN vergessen ist?** Empfehlung: Zurücksetzen ohne PIN löscht die PIN und alle `eltern`-Daten, der Lernstand bleibt. So kommt niemand über das Zurücksetzen an die Auswertung, und es fällt auf. Preis: Das Kind kann den Verlauf so auch löschen.
+5. **Entschieden am 02.01.2027:** Ist die PIN vergessen, legt man eine neue fest, die Daten bleiben.
 6. **Pausiert die Messung, bis das Kind den Hinweis bestätigt hat?** Heute läuft sie. Empfehlung: ja, und die bis dahin gesammelten `eltern`-Daten werden bei der Bestätigung gelöscht, weil das Kind nichts davon wusste. Preis: Ohne Bestätigung gibt es keine Daten. Sagen könnt ihr es dem Kind schon jetzt.
 
 ## 10. Phasen und Akzeptanzkriterien
@@ -167,7 +169,7 @@ Kriterien mit einer Frage gelten in der empfohlenen Form und werden angepasst, f
 **Phase 1, Messpunkte je Antwort: live**
 - Jede erfasste Antwort zählt genau einmal in `eltern.days`. Ein Fehler beim Verbuchen stört die Runde nie.
 - Ein Stand ohne `eltern` bleibt ladbar, die Sicherung nimmt das Feld an.
-- Ein ungültiger Tag landet nie im Stand. Bleibt die App über Nacht offen, zählen Antworten zum neuen Tag (höchstens eine Minute verzögert). Beides ist gebaut, aber noch nicht veröffentlicht (Branch `eltern-blick-spec`).
+- Ein ungültiger Tag landet nie im Stand. Bleibt die App über Nacht offen, zählen Antworten zum neuen Tag (höchstens eine Minute verzögert). Beides ist seit dem 02.01.2027 live.
 
 **Phase 2, Hinweis, Themen, Auswertung: offen**
 - Der Hinweis erscheint bis „Verstanden“ und danach nicht wieder. Vorher ändert sich `eltern` nicht, mit der Bestätigung ist es leer (Frage 6).
@@ -179,7 +181,7 @@ Kriterien mit einer Frage gelten in der empfohlenen Form und werden angepasst, f
 **Phase 3, PIN, Zugang, Ansicht: offen**
 - Ohne richtige PIN steht kein Wert des Bereichs im HTML der Seite. Nach 5 Minuten ohne Eingabe und nach Neuladen ist er gesperrt.
 - Die Sicherungsdatei enthält weder PIN noch Hash.
-- Zurücksetzen löscht PIN und `eltern` in allen Apps, Sterne und XP bleiben (Frage 5).
+- Über „PIN vergessen“ lässt sich eine neue PIN festlegen. `eltern`, Sterne und XP bleiben unverändert, und der Bereich zeigt das Datum der PIN.
 - Vor der Kalibrierung erscheint kein Status-Wort.
 - 375 px, hell und dunkel: kein horizontaler Überlauf, keine Konsolenfehler, Ziele mindestens 44 px, mit Tastatur bedienbar. Das wird von Hand geprüft, einen Browser-Testlauf hat das Projekt nicht.
 

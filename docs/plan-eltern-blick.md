@@ -6,19 +6,19 @@ Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare
 
 | Paket | Inhalt | Phase | Braucht | Umfang |
 |---|---|---|---|---|
-| P0 | Korrekturen an Phase 1 | 1 | Freigabe | **gebaut** |
+| P0 | Korrekturen an Phase 1 | 1 | – | **live** |
 | P1 | Hinweis für das Kind | 2 | Frage 6 | klein |
 | P2 | Messpunkte je Thema und Zeitverteilung | 2 | P1, Fragen 2 und 3 | mittel |
 | P3 | Auswertung | 2 | P2 | mittel |
 | P4 | PIN | 3 | – | klein |
-| P5 | Zugang, Sperre, Zurücksetzen | 3 | P4, Fragen 1 und 5 | mittel |
+| P5 | Zugang, Sperre, neue PIN | 3 | P4, Frage 1 | mittel |
 | P6 | Ansicht | 3 | P3, P5 | groß |
 | P7 | Kalibrierung | 4 | P2, 7 Übungstage, Frage 4 | klein |
 
 Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlene Antwort. Fällt sie anders aus, wird zuerst das Spec angepasst.
 
 **Veröffentlichungen**, jede nach Freigabe:
-1. **P0** kann sofort live gehen, es hängt an keiner Frage.
+1. **P0**: live seit dem 02.01.2027.
 2. **P1 und P2** zusammen. Danach beginnt die Pilotwoche, sie läuft, während P3 bis P6 entstehen.
 3. **P3 bis P6** zusammen: Der Eltern-Bereich erscheint, zuerst nur mit Zahlen.
 4. **P7**: Der Status erscheint.
@@ -29,7 +29,7 @@ Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlen
 
 ## Phase 1, Nachbesserung
 
-### P0 Korrekturen (gebaut, nicht veröffentlicht)
+### P0 Korrekturen (live)
 - **Ungültiger Tag:** `recordAnswer` lehnt ihn ab (`assertDay`). Im Stand hätte er beim nächsten Laden Sterne und XP gekostet.
 - **Tageswechsel:** Der Tag stand seit dem Laden der Seite fest. Blieb die App über Nacht offen, zählten XP, Serie, Auffrischen und `eltern` zum Vortag. Jetzt liefert `useDay` (`seiten/tag.js`) den laufenden Tag an alle Ansichten, auch an den Ferienplan. Geprüft wird jede Minute und beim Zurückkehren auf die Seite.
 - **Tests:** `SEITE-TAG`, `ELTERN: … ungültiger Tag`. Im Browser mit gestellter Uhr geprüft: eine Runde über Mitternacht verteilt ihre Antworten auf beide Tage.
@@ -72,17 +72,17 @@ Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlen
 
 ### P4 PIN
 - **Dateien:** `speicher/src/pin.js` (neu, nach dem Muster von `thema.js`), `speicher/index.js`
-- **Funktionen:** `hasPin`, `savePin(pin)`, `checkPin(pin)`, `clearPin`. Salz und PBKDF2 über `crypto.subtle`, Speicher als Parameter. Der Schlüssel heißt `lernwerkstatt-pin`: Mit dem Präfix `lernwerkstatt:` käme er in die Sicherung.
+- **Funktionen:** `hasPin`, `savePin(pin, day)` (überschreibt eine vorhandene PIN), `checkPin(pin)`, `pinSince()`. Salz und PBKDF2 über `crypto.subtle`, Speicher als Parameter. Der Schlüssel heißt `lernwerkstatt-pin`: Mit dem Präfix `lernwerkstatt:` käme er in die Sicherung.
 - **Tests:** `PIN:` richtig, falsch, nicht vier Ziffern, kein Klartext im Speicher, ohne Speicher kein Absturz. Dazu: Export enthält den Schlüssel nicht.
 - **Risiko:** `crypto.subtle` gibt es nur über HTTPS und auf localhost. Sonst meldet der Bereich, dass er nicht verfügbar ist.
 - **Fertig, wenn** kein Modul außerhalb von `speicher/` auf den PIN-Schlüssel zugreift.
 
-### P5 Zugang, Sperre, Zurücksetzen
+### P5 Zugang, Sperre, neue PIN
 - **Dateien:** `seiten/eltern.js` (neu), `seiten/startseite.js` (Link und Weiche in `Seiten`), `seiten/boot.js` (`route.view` aus `?ansicht=eltern`)
-- **Funktionen:** `Eltern({ state })` mit PIN festlegen, eingeben, entsperrt. Sperre nach `LOCK_MS` (5 Minuten) ohne Eingabe. `resetEltern(apps)` löscht `eltern` in jedem `appStore` und speichert, Ablauf zweistufig mit `resetStep`.
-- **Tests:** `SEITE-ELTERN`: Adresse führt zur PIN; gesperrt steht kein Wert im Markup; Zurücksetzen lässt Sterne und XP stehen; ohne Speicher steht die Meldung da.
+- **Funktionen:** `Eltern({ state })` mit PIN festlegen, eingeben, entsperrt. Sperre nach `LOCK_MS` (5 Minuten) ohne Eingabe. „PIN vergessen“ führt zum Festlegen einer neuen PIN, die Daten bleiben. Entsperrt steht oben „PIN gilt seit …“.
+- **Tests:** `SEITE-ELTERN`: Adresse führt zur PIN; gesperrt steht kein Wert im Markup; eine neue PIN lässt `eltern`, Sterne und XP unverändert; das Datum der PIN ist zu sehen; ohne Speicher steht die Meldung da.
 - **Risiko:** Ohne `?app=` lädt `boot.js` schon heute alle App-Stände. Das muss für die neue Adresse so bleiben.
-- **Fertig, wenn** die Kriterien zu PIN, Sperre und Zurücksetzen in Abschnitt 10 erfüllt sind.
+- **Fertig, wenn** die Kriterien zu PIN und Sperre in Abschnitt 10 erfüllt sind.
 
 ### P6 Ansicht
 - **Dateien:** `seiten/elternmodell.js` (neu, ohne React), `seiten/eltern.js`, `seiten/design/styles/eltern.css` (neu, Import in `app.css`)
