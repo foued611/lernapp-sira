@@ -30,7 +30,7 @@ Die Eltern wollen zwei Dinge wissen:
 
 ## 3. Metriken
 
-Alle Formeln sind reine Funktionen in `regeln/`. `heute` ist `boot.state.day`. „Die letzten D Tage“ sind heute und die D − 1 Tage davor. Spätere Tage (verstellte Uhr) zählen nicht. Tageszähler werden über alle Apps summiert.
+Alle Formeln sind reine Funktionen in `regeln/`. `heute` ist der laufende Kalendertag (`useDay` in `seiten/tag.js`), er wechselt auch in einer offenen App. „Die letzten D Tage“ sind heute und die D − 1 Tage davor. Spätere Tage (verstellte Uhr) zählen nicht. Tageszähler werden über alle Apps summiert.
 
 ### 3.1 Lernstand
 - **Geübt:** Seiten mit mindestens 1 Stern.
@@ -96,7 +96,6 @@ Alles liegt im App-Stand unter `eltern` (Schema: `speicher/src/schema.js`).
 - `topics[hash] = { u, s, d, n, ok? }` ersetzt `open`: `u` Seite, `s` Thema im Klartext, für die Anzeige auf 80 Zeichen gekürzt (Frage 3). Der Schlüssel ist `keyHash` aus Seite und **ungekürztem** Thema. Höchstens 150 je App: Beim Schreiben fallen zuerst Themen heraus, deren `ok` 14 Tage oder länger zurückliegt, dann die mit dem ältesten `d`.
 - `open` und `fixed` werden nicht mehr geschrieben. Alte Werte fließen nicht ein, ein Stand mit ihnen bleibt ladbar.
 - `times[fragetyp]`: sechs Paare `[Antworten, falsch]` mit den Grenzen 1, 2, 3, 4 und 6 s (ein Wert auf der Grenze gehört zur höheren Klasse). Nur damit lassen sich die Mindestzeiten prüfen. Nach der Kalibrierung entfällt das Feld.
-- Der Tag einer Antwort kommt aus dem Zeitpunkt der Antwort (`dayOf(now)`), nicht aus dem Laden der Seite. Sonst landen Antworten beim Vortag, wenn die App über Nacht offen bleibt.
 
 **PIN:** eigener Schlüssel in `localStorage`, wie das Farbschema, und damit nicht in der Sicherung. Gespeichert werden nur Salz und Hash.
 
@@ -168,7 +167,7 @@ Kriterien mit einer Frage gelten in der empfohlenen Form und werden angepasst, f
 **Phase 1, Messpunkte je Antwort: live**
 - Jede erfasste Antwort zählt genau einmal in `eltern.days`. Ein Fehler beim Verbuchen stört die Runde nie.
 - Ein Stand ohne `eltern` bleibt ladbar, die Sicherung nimmt das Feld an.
-- Ein ungültiger Tag landet nie im Stand (bisher nur auf dem Branch `eltern-blick-spec`).
+- Ein ungültiger Tag landet nie im Stand. Bleibt die App über Nacht offen, zählen Antworten zum neuen Tag (höchstens eine Minute verzögert). Beides ist gebaut, aber noch nicht veröffentlicht (Branch `eltern-blick-spec`).
 
 **Phase 2, Hinweis, Themen, Auswertung: offen**
 - Der Hinweis erscheint bis „Verstanden“ und danach nicht wieder. Vorher ändert sich `eltern` nicht, mit der Bestätigung ist es leer (Frage 6).

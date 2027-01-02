@@ -7,6 +7,7 @@ import { loadLogic, loadStyle } from '../apps/index.js';
 import { Seiten } from './startseite.js';
 import { setBrowserPorts } from './sicherung.js';
 import { setAddressPorts } from './adresse.js';
+import { setDayPorts } from './tag.js';
 import { applySavedTheme, setThemePorts } from './thema.js';
 // Design wie in Legacy (legacy/modulare/core/styles). Eine Quelle für alle Ansichten, siehe seiten/design/README.md.
 import './design/styles/app.css';
@@ -39,6 +40,19 @@ setAddressPorts({
   },
   scrollTop: () => window.scrollTo(0, 0),
   root: () => document
+});
+
+// Der Tag wird jede Minute geprüft und sofort, wenn die Seite wieder sichtbar wird (Tablet aufgeweckt, Tab gewechselt).
+setDayPorts({
+  now: () => Date.now(),
+  onWake: (check) => {
+    const timer = setInterval(check, 60 * 1000);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }
 });
 
 // Logik und Optik einer App kommen zusammen, erst wenn sie geöffnet wird.

@@ -13,6 +13,7 @@ import { Sicherung } from './sicherung.js';
 import { ThemeToggle } from './thema.js';
 import { Suche } from './suche.js';
 import { searchOf } from './adresse.js';
+import { useDay } from './tag.js';
 import { LIVE, SUBJECT_COLORS, beforeKlasse, inKlasse, klassenOf, subjectsOf } from './registry.js';
 import { DEFAULT_KLASSE } from './ablauf.js';
 import { MSG } from './boot.js';
@@ -368,8 +369,9 @@ function Notice({ title, message, href = './' }) {
 
 /** Die Wurzel. Ohne gültige Liste eine Meldung. Mit ?app=<id> die App, sonst die Startseite. */
 export function Seiten({ boot }) {
+  const day = useDay(boot.ok ? boot.state.day : '');
   if (!boot.ok) return h(Notice, { title: 'Das hat nicht geklappt', message: boot.message });
-  const { state } = boot;
+  const state = { ...boot.state, day };
   if (state.route.appId) {
     const app = state.apps.find((item) => item.entry.id === state.route.appId);
     if (!app || app.entry.status !== LIVE) return h(Notice, { title: 'Diese App gibt es nicht.', message: 'Wähle eine App auf der Startseite.' });

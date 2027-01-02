@@ -1,4 +1,4 @@
-# Plan: Eltern-Blick, Phase 2 bis 4
+# Plan: Eltern-Blick, Phase 1 (Nachbesserung) bis 4
 
 Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare-reimagined/`. Stand 02.01.2027.
 
@@ -6,6 +6,7 @@ Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare
 
 | Paket | Inhalt | Phase | Braucht | Umfang |
 |---|---|---|---|---|
+| P0 | Korrekturen an Phase 1 | 1 | Freigabe | **gebaut** |
 | P1 | Hinweis für das Kind | 2 | Frage 6 | klein |
 | P2 | Messpunkte je Thema und Zeitverteilung | 2 | P1, Fragen 2 und 3 | mittel |
 | P3 | Auswertung | 2 | P2 | mittel |
@@ -14,11 +15,24 @@ Grundlage: `docs/spec-eltern-blick.md`. Codepfade gelten ab `modernized/modulare
 | P6 | Ansicht | 3 | P3, P5 | groß |
 | P7 | Kalibrierung | 4 | P2, 7 Übungstage, Frage 4 | klein |
 
-Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlene Antwort. Fällt sie anders aus, wird zuerst das Spec angepasst. P1 und P2 zuerst und zusammen veröffentlichen: Was bis dahin nicht gemessen wird, fehlt der Pilotwoche. Die Pilotwoche läuft, während P3 bis P6 entstehen.
+Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlene Antwort. Fällt sie anders aus, wird zuerst das Spec angepasst.
+
+**Veröffentlichungen**, jede nach Freigabe:
+1. **P0** kann sofort live gehen, es hängt an keiner Frage.
+2. **P1 und P2** zusammen. Danach beginnt die Pilotwoche, sie läuft, während P3 bis P6 entstehen.
+3. **P3 bis P6** zusammen: Der Eltern-Bereich erscheint, zuerst nur mit Zahlen.
+4. **P7**: Der Status erscheint.
 
 **Für jedes Paket gilt (Definition of Done):** `npm test` und `npm run build` sind grün, neue Logik hat Tests, `AGENTS.md` (Abschnitt Speicher) und der Phasenstand im Spec (Abschnitt 10) stimmen wieder, keine Namen im Repo. Veröffentlicht wird nur nach Freigabe, denn ein Push auf `main` geht sofort live.
 
 **Testtitel:** in `seiten/tests/` immer `SEITE-ELTERN …` (steht schon in `PREFIXES` von `traceability.test.js`, die Kennung endet vor dem ersten Leerzeichen). In `regeln/tests/` wie bisher `ELTERN: …`, in `speicher/tests/` `SCHEMA: …` und `PIN: …`.
+
+## Phase 1, Nachbesserung
+
+### P0 Korrekturen (gebaut, nicht veröffentlicht)
+- **Ungültiger Tag:** `recordAnswer` lehnt ihn ab (`assertDay`). Im Stand hätte er beim nächsten Laden Sterne und XP gekostet.
+- **Tageswechsel:** Der Tag stand seit dem Laden der Seite fest. Blieb die App über Nacht offen, zählten XP, Serie, Auffrischen und `eltern` zum Vortag. Jetzt liefert `useDay` (`seiten/tag.js`) den laufenden Tag an alle Ansichten, auch an den Ferienplan. Geprüft wird jede Minute und beim Zurückkehren auf die Seite.
+- **Tests:** `SEITE-TAG`, `ELTERN: … ungültiger Tag`. Im Browser mit gestellter Uhr geprüft: eine Runde über Mitternacht verteilt ihre Antworten auf beide Tage.
 
 ## Phase 2
 
@@ -35,10 +49,9 @@ Die Fragen stehen in Abschnitt 9 des Specs. Die Pakete beschreiben die empfohlen
   - `recordAnswer` bekommt `unit` und `topic` statt `key` und pflegt `topics` nach der Tabelle in 3.4. Der Schlüssel entsteht aus dem ungekürzten Thema. Ohne `unit` (2-Minuten-Runde, Endgegner) bleibt `topics` unberührt. `open` und `fixed` entfallen beim Schreiben.
   - `recordTime(times, { kind, ms, wrong })` für die sechs Zeitklassen.
   - `noteAnswer` bekommt `unitId`. `rahmen.js` übergibt `question.unitId ?? session.unit?.id ?? null` (Kapitel-Test, Lektion, sonst). Thema ist `question.skill ?? question.label`, wie in `runde/src/round.js`.
-  - `noteAnswer` nimmt als Tag `dayOf(now)` statt `day`. Die vorhandenen Tests in `gemerkt.test.js` übergeben `now` als kleine Zahl und müssen mit.
   - Kommentare in `eltern.js` und `schema.js` sowie `AGENTS.md` sagen „kein Fragetext“. Das stimmt mit Themen im Klartext nicht mehr und wird angepasst.
   - Schema: `topics` und `times` prüfen, `open` und `fixed` weiter annehmen.
-- **Tests:** `ELTERN:` jede Zeile der Tabelle, verstellte Uhr, Obergrenze 150 mit Reihenfolge beim Entfernen, Zeitklassen auf der Grenze. `SCHEMA:` alte und neue Form. `SEITE-ELTERN`: zweiter Versuch baut nichts ab; Lektion und Kapitel-Test liefern die Seite; eine Antwort nach Mitternacht zählt zum neuen Tag.
+- **Tests:** `ELTERN:` jede Zeile der Tabelle, verstellte Uhr, Obergrenze 150 mit Reihenfolge beim Entfernen, Zeitklassen auf der Grenze. `SCHEMA:` alte und neue Form. `SEITE-ELTERN`: zweiter Versuch baut nichts ab; Lektion und Kapitel-Test liefern die Seite.
 - **Risiko:** Ein zu strenges Schema verwirft beim Laden den **ganzen** App-Stand (Sterne, XP), er bleibt nur als Rohkopie erhalten. Deshalb ein Test, der geschriebene Stände aus `noteAnswer` wieder durch `firstBadField` schickt.
 - **Fertig, wenn** ein Phase-1-Stand lädt und nach einer Runde `topics` statt `open` enthält.
 
